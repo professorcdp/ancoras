@@ -461,3 +461,40 @@ d08cf35c84f09c5218379395aa633d61da095316
   checking: chips rendering, the toolbar is pinned only on wide screens (it took a quarter of
   a phone screen), field names.
 - Decision 0016. #7 stays open until her answers are applied.
+
+## 2026-12-12 (advisor handover)
+From the retiring advisor chat. No code changes.
+
+**State:** v1 is complete (M0–M5) plus dark mode, step selection, an anchor for every cell, the
+Forms panel, and the native-speaker review page. Live at https://professorcdp.github.io/ancoras/.
+Nothing is in progress. The project is in the learner-feedback phase (SPEC §11): build nothing
+new until Jim reports back from practising.
+
+**Waiting on Jim (not recorded elsewhere):**
+1. Native review (#7): the review page went live 2026-10-26. As of 2026-12-12 no answers have
+   been imported (no review/answers-*.txt; 100 anchors still `needs_native_check`). Jim is to
+   check his WhatsApp thread with the reviewer for a paste starting "ÂNCORAS REVIEW". If found:
+   save it as review/incoming.txt and run the import as a dry run first. If not: nudge her; the
+   link still works and partial answers persist in her browser on the same device.
+2. #42 (Data page filter buried on phones): the coder's proposed fix is fine by the advisor;
+   it only needs Jim's go-ahead.
+3. GitHub Support purge of the 47 old commit IDs (list in the 2026-10-24 entry). Whether Jim
+   sent the request is unknown; ask him.
+4. Boring Phone (Jim's own Android launcher, a separate project) doesn't accept pinned
+   shortcuts, so no browser can add Âncoras to his Pixel's home screen. A feature brief was
+   given to that project's chat; status unknown. Until then he uses a browser bookmark. Nothing
+   to change in this repo.
+5. Practice feedback, which should drive #13 (109 of 142 cells use the bare Transfer prompt),
+   #29 (grid numbers invisible on phones) and the smaller "later" issues.
+
+**Lessons for the next advisor:**
+- Read anchors.json properly before prescribing data edits: a truncated grep led to a wrong
+  brief in #12, which the coder caught.
+- A built GitHub Pages config doesn't prove a site is served; fetch the address. The
+  professorcdp org is on the free plan, so Pages needs a public repo.
+- The repo is public. Keep email addresses, home-folder paths and the reviewer's name out of
+  every tracked file, the runlog included (two slips, both caught by review).
+- Progress is per browser and per address, and no browser syncs it; Export/Import is the only
+  way to move it. Changing the site address resets everyone's progress.
+- Jim's devices: Pixel (Android, Boring Phone launcher), Mac laptops, a Dell (Windows). On
+  Android Chrome the install item is now "Install and create shortcut", low in the ⋮ menu.
