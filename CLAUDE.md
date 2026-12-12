@@ -78,3 +78,17 @@
 - Never commit secrets: API keys, passwords, certificates, .p8 keys, .env files.
 - Before creating issues or pushing, check `gh auth status` matches the project's stamp.
 - The Claude account is chosen by the folder's `.claude-account` marker, never by signing in or out. `claude auth status` shows which account this folder is metered to.
+
+### Building with /lead
+- A chat started with `/lead` runs a stage-by-stage build: it writes one brief per slice in
+  docs/briefs/ (template: docs/briefs/0000-template.md) and runs the three helpers in
+  .claude/agents/ in turn (test-writer, builder, reviewer).
+- Questions for Jim go in DECISIONS-FOR-JIM.md, batched, so he can answer them in one go. Any
+  chat adds there rather than starting a second list; the runlog's "Waiting on Jim" notes point
+  to it.
+- Other chats don't edit an open brief, or code on a `slice/...` branch, while a /lead chat is
+  working on it.
+- Handover notes live in the runlog (docs/runlog.md) and "Current status" in PROJECT.md; the
+  lead updates both after each slice.
+- Nothing is being built with /lead yet (v1 is complete; learner-feedback phase). Use it when
+  the next stage starts (SPEC.md §12, "Planned, not in v1").
