@@ -412,7 +412,7 @@
    "pt": "De onde vens? — Venho do Porto.",
    "en": "Where are you coming from? — I come from Porto.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -439,7 +439,7 @@
    "pt": "Vens ou ficas?",
    "en": "Are you coming or staying?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -456,7 +456,7 @@
    "pt": "O autocarro nunca vem a horas.",
    "en": "The bus never comes on time.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -473,7 +473,7 @@
    "pt": "Vimos cá todos os anos.",
    "en": "We come here every year.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -490,7 +490,7 @@
    "pt": "Eles vêm jantar cá hoje.",
    "en": "They're coming for dinner today.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -530,7 +530,7 @@
    "pt": "Como vieste? — Vim a pé.",
    "en": "How did you get here? — I came on foot.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -574,7 +574,7 @@
    "pt": "Ninguém veio.",
    "en": "Nobody came.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -591,7 +591,7 @@
    "pt": "Viemos para ficar.",
    "en": "We came to stay.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -608,7 +608,7 @@
    "pt": "Eles já vieram? — Vieram.",
    "en": "Have they come? — Yes, they came.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -629,7 +629,7 @@
    "pt": "Não vejo nada!",
    "en": "I can't see a thing!",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ver",
@@ -737,7 +737,7 @@
    "pt": "Viste as minhas chaves? — Não vi.",
    "en": "Have you seen my keys? — No, I didn't see them.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ver",
@@ -787,7 +787,7 @@
    "pt": "Já vimos esse filme.",
    "en": "We've already seen that film.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ver",
@@ -804,7 +804,7 @@
    "pt": "Viram o jogo? — Vimos.",
    "en": "Did you all see the game? — We saw it.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ver",
@@ -831,7 +831,7 @@
    "pt": "Ele veio, viu e foi-se embora.",
    "en": "He came, saw, and left.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -860,7 +860,7 @@
    "pt": "Viemos cá ontem e vimos tudo.",
    "en": "We came here yesterday and saw everything.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -883,7 +883,7 @@
    "pt": "Vieram, viram e não gostaram.",
    "en": "They came, saw, and didn't like it.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -906,7 +906,7 @@
    "pt": "Venho cá e vejo sempre o mesmo.",
    "en": "I come here and always see the same thing.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -929,7 +929,7 @@
    "pt": "Ele vem cá e vê os netos.",
    "en": "He comes here and sees the grandkids.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -952,7 +952,7 @@
    "pt": "Eles vêm cá e veem o jogo connosco.",
    "en": "They come over and watch the game with us.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "vir",
@@ -992,7 +992,7 @@
    "pt": "Aonde vais?",
    "en": "Where are you off to?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ir",
@@ -1043,7 +1043,7 @@
    "pt": "Como vão as coisas?",
    "en": "How are things going?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ir",
@@ -1060,7 +1060,7 @@
    "pt": "Fui às compras.",
    "en": "I went shopping.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ir",
@@ -1077,7 +1077,7 @@
    "pt": "Foste ao Porto no fim de semana?",
    "en": "Did you go to Porto at the weekend?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ir",
@@ -1094,7 +1094,7 @@
    "pt": "Fomos e viemos no mesmo dia.",
    "en": "We went and came back the same day.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ir",
@@ -1151,7 +1151,7 @@
    "pt": "De onde és?",
    "en": "Where are you from?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ser",
@@ -1185,7 +1185,7 @@
    "pt": "Somos amigos há anos.",
    "en": "We've been friends for years.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ser",
@@ -1223,7 +1223,7 @@
    "pt": "Quem foi? — Fui eu.",
    "en": "Who was it? — It was me.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ser",
@@ -1250,7 +1250,7 @@
    "pt": "Foste tu? — Não fui eu, foi ele.",
    "en": "Was it you? — It wasn't me, it was him.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ser",
@@ -1283,7 +1283,7 @@
    "pt": "Como foi? — Foi ótimo.",
    "en": "How was it? — It was great.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ser",
@@ -1304,7 +1304,7 @@
    "pt": "Fomos vizinhos durante dez anos.",
    "en": "We were neighbours for ten years.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ser",
@@ -1321,7 +1321,7 @@
    "pt": "Foram só cinco minutos.",
    "en": "It was only five minutes.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ser",
@@ -1389,7 +1389,7 @@
    "pt": "Temos tempo.",
    "en": "We have time.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ter",
@@ -1406,7 +1406,7 @@
    "pt": "Eles não têm culpa.",
    "en": "It's not their fault.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ter",
@@ -1423,7 +1423,7 @@
    "pt": "Tive sorte.",
    "en": "I got lucky.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ter",
@@ -1474,7 +1474,7 @@
    "pt": "Tivemos um furo.",
    "en": "We got a flat tire.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ter",
@@ -1491,7 +1491,7 @@
    "pt": "Tiveram um bebé.",
    "en": "They had a baby.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "ter",
@@ -1576,7 +1576,7 @@
    "pt": "Estão todos bem?",
    "en": "Is everyone OK?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "estar",
@@ -1593,7 +1593,7 @@
    "pt": "Onde estiveste? — Estive em casa.",
    "en": "Where were you? — I was at home.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "estar",
@@ -1620,7 +1620,7 @@
    "pt": "Esteve cá o canalizador.",
    "en": "The plumber was here.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "estar",
@@ -1637,7 +1637,7 @@
    "pt": "Estivemos lá há dois anos.",
    "en": "We were there two years ago.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "estar",
@@ -1654,7 +1654,7 @@
    "pt": "Estiveram cá ontem.",
    "en": "They were here yesterday.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "estar",
@@ -1671,7 +1671,7 @@
    "pt": "Ele esteve doente e teve de ficar em casa.",
    "en": "He was ill and had to stay home.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "estar",
@@ -1694,7 +1694,7 @@
    "pt": "Onde ponho isto?",
    "en": "Where do I put this?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -1711,7 +1711,7 @@
    "pt": "Pões a mesa?",
    "en": "Will you set the table?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -1745,7 +1745,7 @@
    "pt": "Pomos a mesa às oito.",
    "en": "We set the table at eight.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -1762,7 +1762,7 @@
    "pt": "As galinhas põem ovos.",
    "en": "Hens lay eggs.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -1779,7 +1779,7 @@
    "pt": "Onde puseste as chaves? — Pus em cima da mesa.",
    "en": "Where did you put the keys? — I put them on the table.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -1823,7 +1823,7 @@
    "pt": "Pusemos tudo no carro.",
    "en": "We put everything in the car.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -1840,7 +1840,7 @@
    "pt": "Puseram a casa à venda.",
    "en": "They put the house up for sale.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -1874,7 +1874,7 @@
    "pt": "Podes repetir, por favor?",
    "en": "Can you repeat that, please?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "poder",
@@ -1908,7 +1908,7 @@
    "pt": "Hoje não podemos, fica para amanhã.",
    "en": "We can't today; let's leave it for tomorrow.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "poder",
@@ -1925,7 +1925,7 @@
    "pt": "Eles podem entrar sem bilhete.",
    "en": "They can go in without a ticket.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "poder",
@@ -1942,7 +1942,7 @@
    "pt": "Não pude ir.",
    "en": "I couldn't go.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "poder",
@@ -1959,7 +1959,7 @@
    "pt": "Não pudeste vir ontem?",
    "en": "Couldn't you come yesterday?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "poder",
@@ -1976,7 +1976,7 @@
    "pt": "Fez o que pôde.",
    "en": "He did what he could.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -1999,7 +1999,7 @@
    "pt": "Pus tudo onde pude.",
    "en": "I put everything wherever I could.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -2022,7 +2022,7 @@
    "pt": "Pôs tudo onde pôde.",
    "en": "He put everything wherever he could.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -2045,7 +2045,7 @@
    "pt": "Pusemos tudo onde pudemos.",
    "en": "We put everything wherever we could.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -2068,7 +2068,7 @@
    "pt": "Puseram tudo onde puderam.",
    "en": "They put everything wherever they could.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "pôr",
@@ -2091,7 +2091,7 @@
    "pt": "O que é que eu faço?",
    "en": "What do I do?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -2142,7 +2142,7 @@
    "pt": "Ao domingo fazemos sempre uma caminhada.",
    "en": "On Sundays we always go for a walk.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -2159,7 +2159,7 @@
    "pt": "Eles fazem muito barulho à noite.",
    "en": "They make a lot of noise at night.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -2176,7 +2176,7 @@
    "pt": "Fiz o que pude.",
    "en": "I did what I could.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -2199,7 +2199,7 @@
    "pt": "Fizeste tu? — Não fiz, fez ele.",
    "en": "Did you do it? — I didn't do it, he did.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -2266,7 +2266,7 @@
    "pt": "Fizemos o que pudemos.",
    "en": "We did what we could.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -2289,7 +2289,7 @@
    "pt": "Fizeram bem.",
    "en": "They did the right thing.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -2306,7 +2306,7 @@
    "pt": "Fizeram o que puderam.",
    "en": "They did what they could.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "fazer",
@@ -2329,7 +2329,7 @@
    "pt": "Não digo nada.",
    "en": "I'm not saying anything.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dizer",
@@ -2346,7 +2346,7 @@
    "pt": "Dizes sempre a mesma coisa.",
    "en": "You always say the same thing.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dizer",
@@ -2380,7 +2380,7 @@
    "pt": "Em Portugal dizemos «autocarro», não «ônibus».",
    "en": "In Portugal we say \"autocarro\", not \"ônibus\".",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dizer",
@@ -2431,7 +2431,7 @@
    "pt": "O que é que disseste?",
    "en": "What did you say?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dizer",
@@ -2448,7 +2448,7 @@
    "pt": "Quem disse isso?",
    "en": "Who said that?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dizer",
@@ -2465,7 +2465,7 @@
    "pt": "Foi o que dissemos.",
    "en": "That's what we said.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dizer",
@@ -2482,7 +2482,7 @@
    "pt": "Disseram-me que sim.",
    "en": "They told me yes.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dizer",
@@ -2550,7 +2550,7 @@
    "pt": "Queremos uma mesa para dois.",
    "en": "We'd like a table for two.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "querer",
@@ -2567,7 +2567,7 @@
    "pt": "Eles querem ficar mais uma noite.",
    "en": "They want to stay one more night.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "querer",
@@ -2584,7 +2584,7 @@
    "pt": "Eu não quis incomodar.",
    "en": "I didn't want to bother anyone.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "querer",
@@ -2601,7 +2601,7 @@
    "pt": "Avisei-te, mas não quiseste ouvir.",
    "en": "I warned you, but you didn't want to listen.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "querer",
@@ -2618,7 +2618,7 @@
    "pt": "Ele não quis saber.",
    "en": "He didn't want to know.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "querer",
@@ -2635,7 +2635,7 @@
    "pt": "Não quisemos acordar-te.",
    "en": "We didn't want to wake you.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "querer",
@@ -2652,7 +2652,7 @@
    "pt": "Não quiseram vir.",
    "en": "They didn't want to come.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "querer",
@@ -2686,7 +2686,7 @@
    "pt": "Sabes a que horas abre?",
    "en": "Do you know what time it opens?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "saber",
@@ -2720,7 +2720,7 @@
    "pt": "Não sabemos o caminho.",
    "en": "We don't know the way.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "saber",
@@ -2737,7 +2737,7 @@
    "pt": "Eles sabem nadar muito bem.",
    "en": "They can swim very well.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "saber",
@@ -2754,7 +2754,7 @@
    "pt": "Só soube ontem.",
    "en": "I only found out yesterday.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "saber",
@@ -2771,7 +2771,7 @@
    "pt": "Como é que soubeste?",
    "en": "How did you find out?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "saber",
@@ -2788,7 +2788,7 @@
    "pt": "Ninguém soube de nada.",
    "en": "Nobody found out anything.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "saber",
@@ -2805,7 +2805,7 @@
    "pt": "Nunca soubemos porquê.",
    "en": "We never found out why.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "saber",
@@ -2822,7 +2822,7 @@
    "pt": "Souberam pelo jornal.",
    "en": "They found out from the paper.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "saber",
@@ -2839,7 +2839,7 @@
    "pt": "Já trago a conta.",
    "en": "I'll bring the bill right away.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "trazer",
@@ -2856,7 +2856,7 @@
    "pt": "Trazes o vinho e eu trago a sobremesa.",
    "en": "You bring the wine and I'll bring the dessert.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "trazer",
@@ -2896,7 +2896,7 @@
    "pt": "Nós trazemos a comida, vocês trazem as bebidas.",
    "en": "We'll bring the food, you lot bring the drinks.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "trazer",
@@ -2919,7 +2919,7 @@
    "pt": "Trouxeste o guarda-chuva? — Trouxe.",
    "en": "Did you bring the umbrella? — Yes, I brought it.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "trazer",
@@ -2946,7 +2946,7 @@
    "pt": "Quem trouxe isto?",
    "en": "Who brought this?",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "trazer",
@@ -2963,7 +2963,7 @@
    "pt": "Trouxemos vinho.",
    "en": "We brought wine.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "trazer",
@@ -2980,7 +2980,7 @@
    "pt": "Trouxeram os miúdos.",
    "en": "They brought the kids.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "trazer",
@@ -2997,7 +2997,7 @@
    "pt": "Dou-te a minha palavra.",
    "en": "I give you my word.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dar",
@@ -3082,7 +3082,7 @@
    "pt": "Dei um passeio.",
    "en": "I went for a walk.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dar",
@@ -3133,7 +3133,7 @@
    "pt": "Demos uma volta.",
    "en": "We went for a walk.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "dar",
@@ -3184,7 +3184,7 @@
    "pt": "Houve um acidente.",
    "en": "There was an accident.",
    "established": false,
-   "needs_native_check": true,
+   "needs_native_check": false,
    "targets": [
     {
      "verb": "haver",
