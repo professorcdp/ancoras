@@ -135,7 +135,7 @@ the filter bar stays stuck to the top of the screen while scrolling.
 ## Record
 - **Started from commit:** ff4682d (main; 124 of 124 tests pass)
 - **Tests commit:** 554a33c. 13 new tests in test/data-filter.test.mjs, all failing (run by the lead: 137 tests, 124 pass, 13 fail): 8 logic tests with ERR_MODULE_NOT_FOUND for js/data-filter.js; 5 source-reading tests (index.html ids, clear button, wiring, style.css) because none of it exists yet. Points 8 and 9 are checked by reading the source for patterns only, so the lead's browser check carries them.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** 61c86bb. Changed: js/data-filter.js (new), js/data-view.js, index.html, style.css; tests untouched since the tests commit. Run by the lead: 137 tests, 137 pass, 0 fail; validate.mjs OK (15 verbs, 150 anchors, 142 cells). First try.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
