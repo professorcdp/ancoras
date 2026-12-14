@@ -67,7 +67,7 @@ longer relies on the real data still holding an unchecked anchor.
 - **Started from commit:** 65a2814 (main, after applying the review; 123 of 124 tests pass)
 - **Tests commit:** bc74516. Before: 123 of 124 pass, `apply OK: clears needs_native_check only` fails (false !== true). After: 124 of 124 pass (run by the lead). Two inputs changed to copies with the flag set true (OK test, CHANGE test); no test added, removed or loosened.
 - **Code commit:** none (no builder step)
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, first round. No blocking items, no other findings. All five judging points met; the reviewer ran the suite itself (124 of 124).
 - **Checked by the lead, not the reviewer:** none listed
 - **Issues opened:**
 - **Merged as:**
