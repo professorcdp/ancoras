@@ -498,3 +498,20 @@ new until Jim reports back from practising.
   way to move it. Changing the site address resets everyone's progress.
 - Jim's devices: Pixel (Android, Boring Phone launcher), Mac laptops, a Dell (Windows). On
   Android Chrome the install item is now "Install and create shortcut", low in the ⋮ menu.
+
+## 2026-12-14: Native review applied (#7); slice m-01 (first /lead chat)
+- The reviewer's answers arrived by email: 150 answers, all OK. Jim pasted them into the chat;
+  the lead saved them verbatim and ran `review-import.mjs` (dry run: 150 applied, 0 skipped,
+  0 flagged; then `--write`). Raw text kept as review/answers-2026-12-14.txt (f069fed, committed
+  before the data). anchors.json: 100 anchors went from `needs_native_check: true` to `false`,
+  nothing else changed (65a2814). `node validate.mjs` OK. #7 closed.
+- That broke one test, which assumed the real data still had an unchecked anchor. Slice
+  [m-01](briefs/m-01-review-test-own-data.md): the test-writer made two tests in
+  test/review.test.mjs build their own unchecked input; no builder step (no app code changed);
+  reviewer PASS first round, no findings. Merged as 6948e5a. `node --test` 124/124.
+- DECISIONS-FOR-JIM.md now holds the open questions from the 2026-12-12 handover; the #7
+  question is answered. Still open there: what to build first (lead recommends #42), the
+  go-ahead for #42, the GitHub Support purge request, practice feedback.
+- Not done, needs Jim's approval because it is SPEC.md: §13 still says "100 of 150" anchors
+  need a native check; it should now read as done.
+- Next: Jim's answers in DECISIONS-FOR-JIM.md. If #42 gets the go-ahead, the lead writes its brief.

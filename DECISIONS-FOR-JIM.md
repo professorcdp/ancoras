@@ -45,17 +45,6 @@ to the full list.
 **Recommended:** A.
 **Meanwhile:** not started.
 
-### Have the native reviewer's answers arrived (#7)?
-**Asked:** 2026-12-12 (carried over from the advisor handover)
-**Why it matters:** 100 of 150 anchors are still unchecked. Nothing has been imported.
-**Options:**
-- A: Jim has a paste starting "ÂNCORAS REVIEW": save it as review/incoming.txt and the lead
-  runs the import as a dry run first.
-- B: Nothing yet: Jim nudges the reviewer (the link still works; her partial answers are kept
-  in her browser on the same device).
-**Recommended:** whichever is true; this doesn't block #42.
-**Meanwhile:** #7 stays open.
-
 ### Was the GitHub Support purge request sent?
 **Asked:** 2026-12-12 (carried over from the advisor handover)
 **Why it matters:** 47 old commit IDs (listed in the runlog, 2026-10-24) may still be
@@ -78,3 +67,7 @@ which §12 idea comes next.
 
 <!-- ### [Short question]
 **Answered:** YYYY-MM-DD: Jim's answer, and where it was recorded. -->
+
+### Have the native reviewer's answers arrived (#7)?
+**Answered:** 2026-12-14: yes, by email; 150 answers, all OK. Imported the same day (raw text
+in review/answers-2026-12-14.txt; runlog 2026-12-14). #7 closed.

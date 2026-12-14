@@ -1,7 +1,7 @@
 # Brief m-01: the review tests stop depending on unchecked anchors in the real data
 
 **Stage:** maintenance after v1 (no SPEC.md stage; follows applying the native review, #7)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/m-01-review-test-own-data
 
 ## Goal
@@ -69,5 +69,5 @@ longer relies on the real data still holding an unchecked anchor.
 - **Code commit:** none (no builder step)
 - **Reviewer verdict:** PASS, first round. No blocking items, no other findings. All five judging points met; the reviewer ran the suite itself (124 of 124).
 - **Checked by the lead, not the reviewer:** none listed
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none (no other findings)
+- **Merged as:** 6948e5a
