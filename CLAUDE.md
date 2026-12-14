@@ -35,7 +35,8 @@
   Data view, and the Forms panel), `js/dom.js` (DOM helpers), `js/store.js` (saved
   progress in localStorage, "ancoras.progress"; written against a localStorage-like object so
   test/store.test.mjs can use a fake). Pure, tested modules: `js/validate.js`,
-  `js/grade.js`, `js/session.js`, `js/progress.js` (mastery rules, decision 0009).
+  `js/grade.js`, `js/session.js`, `js/progress.js` (mastery rules, decision 0009),
+  `js/data-filter.js` (the Data view's verb filter, `filterByVerb`; used by `js/data-view.js`).
   `js/audio.js` speaks pt-PT via speechSynthesis (decision 0010; voice choice is pure and
   tested); everything else calls only speak()/stop(), so recorded files can replace it.
   `validate.mjs` is the Node wrapper; `serve.mjs` the local server; `test/` holds the

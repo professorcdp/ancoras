@@ -527,8 +527,7 @@ new until Jim reports back from practising.
   in Chrome at 412×915 (vir 19 of 150, haver 2 of 150, bar still at the top after scrolling,
   clear button restores 15 verbs / 150 anchors), at 1280×800 (not sticky) and in dark theme
   (bar not see-through). `node --test` 137/137; `node validate.mjs` OK. Merged as 9fad07f; #42 closed.
-- Not done: CLAUDE.md's Layout list doesn't mention js/data-filter.js yet (the lead doesn't
-  edit CLAUDE.md; a one-line addition for Jim or a coding chat).
+- CLAUDE.md's Layout list now names js/data-filter.js (added by the lead at Jim's request).
 - Waiting on Jim (DECISIONS-FOR-JIM.md): the GitHub Support purge request; practice feedback.
   Jim to try the Data page on his Pixel.
 - Next: nothing planned. Back to the learner-feedback phase until Jim says what's next.
