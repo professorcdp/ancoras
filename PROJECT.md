@@ -50,9 +50,8 @@ calls, accounts/backend/sync/analytics, extra tenses in v1, or speech recognitio
 ## Current status
 2026-12-14: v1 is complete (M0–M5) plus dark mode, step selection, an anchor for every cell,
 the Forms panel and the native-speaker review page. Live at
-https://professorcdp.github.io/ancoras/ (BUSINESS, decision 0012). The native review is done
-(#7 closed): all 150 anchors checked and OK, none left `needs_native_check`. Nothing in
-progress; still in the learner-feedback phase (SPEC §11). Waiting on Jim, all listed in
-DECISIONS-FOR-JIM.md: what to build first (the lead recommends #42), the go-ahead for #42,
-whether the GitHub Support purge request was sent, and practice feedback to steer #13 and
-#29. Details: runlog, 2026-12-14.
+https://professorcdp.github.io/ancoras/ (BUSINESS, decision 0012). Done today: the native
+review (#7; all 150 anchors checked and OK) and the Data page filter on phones (#42, slice
+p-01, built with /lead). Nothing in progress; still in the learner-feedback phase (SPEC §11).
+Waiting on Jim, listed in DECISIONS-FOR-JIM.md: whether the GitHub Support purge request was
+sent, and practice feedback to steer #13 and #29. Details: runlog, 2026-12-14.

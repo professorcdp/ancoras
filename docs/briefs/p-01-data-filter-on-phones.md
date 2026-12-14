@@ -1,7 +1,7 @@
 # Brief p-01: the Data page's verb filter sits at the top, filters both sections, and has a way back
 
 **Stage:** phone fixes after v1 (no SPEC.md stage; issue #42, go-ahead from Jim 2026-12-14)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/p-01-data-filter-on-phones
 
 ## Goal
@@ -141,5 +141,5 @@ the filter bar stays stuck to the top of the screen while scrolling.
   - Phone size 412×915, touch: the bar is before the Verbs section. Start: 15 verb cards, 150 anchors, "150 of 150", clear button hidden, page 48,255 px tall. Choose vir: 1 card (vir), 19 anchors, "19 of 150", button visible, page 6,165 px, scrolled to the top of the Data view. Scrolled to the bottom (5,250 px): bar still at the top of the screen (top 0). Choose haver: 1 card, 2 anchors, "2 of 150". Tap "× Show all verbs" from the bottom: 15 cards, 150 anchors, button hidden again, back at the top. With all verbs, scrolled 20,000 px down: bar still at top 0. pôr: 13 of 150.
   - Laptop width 1280×800: bar at the top under the page heading, position static (scrolls away with the page), nothing overlapping.
   - Dark theme at phone size, scrolled: the stuck bar has a solid background; cards pass under it without showing through.
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** #44 (bug, later): choosing a verb whose value is not an object crashes the Verbs table
+- **Merged as:** 9fad07f

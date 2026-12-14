@@ -515,3 +515,20 @@ new until Jim reports back from practising.
 - Not done, needs Jim's approval because it is SPEC.md: §13 still says "100 of 150" anchors
   need a native check; it should now read as done.
 - Next: Jim's answers in DECISIONS-FOR-JIM.md. If #42 gets the go-ahead, the lead writes its brief.
+
+## 2026-12-14: Data page filter on phones (#42), slice p-01
+- Jim approved #42 and the SPEC.md §13 update (native check done; ff4682d).
+- Slice [p-01](briefs/p-01-data-filter-on-phones.md): the verb filter is now a bar at the top
+  of the Data page, filters both the Verbs and the Anchors sections, has a "× Show all verbs"
+  button, and stays stuck to the top of the screen on phones (≤700 px). New pure module
+  js/data-filter.js (`filterByVerb`), used by js/data-view.js; index.html and style.css changed.
+- Test-writer: 13 tests in test/data-filter.test.mjs, all shown failing first. Builder: passed
+  first try. Reviewer: PASS first round; one side finding, now #44 (bug, later). Lead: checked
+  in Chrome at 412×915 (vir 19 of 150, haver 2 of 150, bar still at the top after scrolling,
+  clear button restores 15 verbs / 150 anchors), at 1280×800 (not sticky) and in dark theme
+  (bar not see-through). `node --test` 137/137; `node validate.mjs` OK. Merged as 9fad07f; #42 closed.
+- Not done: CLAUDE.md's Layout list doesn't mention js/data-filter.js yet (the lead doesn't
+  edit CLAUDE.md; a one-line addition for Jim or a coding chat).
+- Waiting on Jim (DECISIONS-FOR-JIM.md): the GitHub Support purge request; practice feedback.
+  Jim to try the Data page on his Pixel.
+- Next: nothing planned. Back to the learner-feedback phase until Jim says what's next.
