@@ -136,7 +136,7 @@ the filter bar stays stuck to the top of the screen while scrolling.
 - **Started from commit:** ff4682d (main; 124 of 124 tests pass)
 - **Tests commit:** 554a33c. 13 new tests in test/data-filter.test.mjs, all failing (run by the lead: 137 tests, 124 pass, 13 fail): 8 logic tests with ERR_MODULE_NOT_FOUND for js/data-filter.js; 5 source-reading tests (index.html ids, clear button, wiring, style.css) because none of it exists yet. Points 8 and 9 are checked by reading the source for patterns only, so the lead's browser check carries them.
 - **Code commit:** 61c86bb. Changed: js/data-filter.js (new), js/data-view.js, index.html, style.css; tests untouched since the tests commit. Run by the lead: 137 tests, 137 pass, 0 fail; validate.mjs OK (15 verbs, 150 anchors, 142 cells). First try.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, first round. No blocking items; all 11 judging points met (8 and 9 from reading the code; the lead's browser check covers them at runtime). One other finding, not blocking: if anchors.json had a verb whose value is not an object (e.g. `"ir": null`), it still gets an option in the select, and choosing it makes renderVerbs read `.gloss` on null and throw; before this slice such verbs were dropped. Real data is fine. To become an issue (bug, later).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
