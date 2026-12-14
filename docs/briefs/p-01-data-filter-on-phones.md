@@ -1,7 +1,7 @@
 # Brief p-01: the Data page's verb filter sits at the top, filters both sections, and has a way back
 
 **Stage:** phone fixes after v1 (no SPEC.md stage; issue #42, go-ahead from Jim 2026-12-14)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/p-01-data-filter-on-phones
 
 ## Goal
@@ -133,7 +133,7 @@ the filter bar stays stuck to the top of the screen while scrolling.
 ## Rework
 
 ## Record
-- **Started from commit:**
+- **Started from commit:** ff4682d (main; 124 of 124 tests pass)
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
