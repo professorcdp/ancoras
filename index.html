@@ -43,6 +43,14 @@
     <section id="data-view" hidden>
       <p class="sub">Data check: verbs and anchors from <code>anchors.json</code></p>
 
+      <div id="data-filter" class="controls filter-bar">
+        <label>Verb
+          <select id="verb-filter"><option value="">All verbs</option></select>
+        </label>
+        <button type="button" id="verb-filter-clear" hidden>× Show all verbs</button>
+        <span id="anchor-count" class="count"></span>
+      </div>
+
       <section id="verbs-section" hidden>
         <h2>Verbs</h2>
         <p class="legend">
@@ -58,12 +66,6 @@
 
       <section id="anchors-section" hidden>
         <h2>Anchors</h2>
-        <div class="controls">
-          <label>Verb
-            <select id="verb-filter"><option value="">All verbs</option></select>
-          </label>
-          <span id="anchor-count" class="count"></span>
-        </div>
         <table id="anchors-table" class="anchors"></table>
       </section>
     </section>

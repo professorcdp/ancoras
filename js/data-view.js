@@ -3,15 +3,34 @@
 import { isObject } from './validate.js';
 import { $, el, highlight } from './dom.js';
 import { formsGrid } from './forms.js';
+import { filterByVerb } from './data-filter.js';
 
 export function renderDataView(data, result) {
-  renderVerbs(data, result);
-  renderAnchors(data);
+  const select = $('verb-filter');
+  const clear = $('verb-filter-clear');
+  // Options are added once.
+  for (const verb of Object.keys(isObject(data.verbs) ? data.verbs : {})) {
+    select.append(el('option', { value: verb }, verb));
+  }
+  const draw = () => {
+    const f = filterByVerb(data, select.value);
+    select.value = f.verb;
+    clear.hidden = !f.filtered;
+    renderVerbs(data, result, f.verbs);
+    renderAnchors(f);
+  };
+  const redraw = () => {
+    draw();
+    $('data-view').scrollIntoView({ block: 'start' });
+  };
+  select.addEventListener('change', redraw);
+  clear.addEventListener('click', () => { select.value = ''; redraw(); });
+  draw();
 }
 
-function renderVerbs(data, { covered }) {
+function renderVerbs(data, { covered }, shownVerbs) {
   const uncovered = new Set(Array.isArray(data.uncovered_cells) ? data.uncovered_cells : []);
-  const verbs = Object.entries(isObject(data.verbs) ? data.verbs : {}).filter(([, v]) => isObject(v));
+  const verbs = shownVerbs.map(k => [k, data.verbs[k]]);
 
   const statusOf = (key, form) => {
     const ids = covered.get(key);
@@ -36,13 +55,8 @@ function renderVerbs(data, { covered }) {
   $('verbs-section').hidden = false;
 }
 
-function renderAnchors(data) {
-  const anchors = (Array.isArray(data.anchors) ? data.anchors : []).filter(isObject);
+function renderAnchors({ anchors, total }) {
   const targetsOf = a => (Array.isArray(a.targets) ? a.targets : []).filter(isObject);
-  const select = $('verb-filter');
-  for (const verb of Object.keys(isObject(data.verbs) ? data.verbs : {})) {
-    select.append(el('option', { value: verb }, verb));
-  }
 
   const cols = ['Id', 'Kind', 'Portuguese', 'English', 'Targets', 'Flags'];
   const row = a => {
@@ -64,17 +78,10 @@ function renderAnchors(data) {
     );
   };
 
-  const table = $('anchors-table');
-  const draw = () => {
-    const verb = select.value;
-    const shown = verb ? anchors.filter(a => targetsOf(a).some(t => t.verb === verb)) : anchors;
-    $('anchor-count').textContent = `${shown.length} of ${anchors.length}`;
-    table.replaceChildren(
-      el('thead', {}, el('tr', {}, cols.map(h => el('th', { scope: 'col' }, h)))),
-      el('tbody', {}, shown.map(row)),
-    );
-  };
-  select.addEventListener('change', draw);
-  draw();
+  $('anchor-count').textContent = `${anchors.length} of ${total}`;
+  $('anchors-table').replaceChildren(
+    el('thead', {}, el('tr', {}, cols.map(h => el('th', { scope: 'col' }, h)))),
+    el('tbody', {}, anchors.map(row)),
+  );
   $('anchors-section').hidden = false;
 }
