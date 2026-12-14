@@ -65,7 +65,7 @@ longer relies on the real data still holding an unchecked anchor.
 
 ## Record
 - **Started from commit:** 65a2814 (main, after applying the review; 123 of 124 tests pass)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** bc74516. Before: 123 of 124 pass, `apply OK: clears needs_native_check only` fails (false !== true). After: 124 of 124 pass (run by the lead). Two inputs changed to copies with the flag set true (OK test, CHANGE test); no test added, removed or loosened.
 - **Code commit:** none (no builder step)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** none listed
