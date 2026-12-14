@@ -64,7 +64,8 @@ test('stale rule: an answer given on different Portuguese is "Updated" and never
 });
 
 test('apply OK: clears needs_native_check only', () => {
-  const a = byId('poder-pres-tu-1');
+  // The real data is fully reviewed now, so build an unchecked input here.
+  const a = { ...byId('poder-pres-tu-1'), needs_native_check: true };
   const r = applyAnswer(a, { id: a.id, verdict: 'OK' });
   assert.equal(r.status, 'applied');
   assert.deepEqual(r.anchor, { ...a, needs_native_check: false });
@@ -72,7 +73,7 @@ test('apply OK: clears needs_native_check only', () => {
 });
 
 test('apply CHANGE: new pt and en; skipped if a target form is gone', () => {
-  const a = byId('poder-pps-tu-1'); // target: pudeste
+  const a = { ...byId('poder-pps-tu-1'), needs_native_check: true }; // target: pudeste
   const ok = applyAnswer(a, { id: a.id, verdict: 'CHANGE', pt: 'Ontem não pudeste vir?', en: 'Couldn\'t you come yesterday?' });
   assert.equal(ok.status, 'applied');
   assert.equal(ok.anchor.pt, 'Ontem não pudeste vir?');
