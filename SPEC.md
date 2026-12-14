@@ -178,7 +178,9 @@ Stop after M5 and get the learner's feedback before adding anything.
 
 ## 13. Open items for the learner
 
-- Have a native speaker check anchors with `needs_native_check: true` (100 of 150).
+- ~~Have a native speaker check anchors with `needs_native_check: true` (100 of 150).~~
+  Done 2026-12-14: a native speaker reviewed all 150 anchors, all OK; none is left
+  `needs_native_check` (decision 0016). New or edited anchors start unchecked again.
 - Replace anchors that don't stick with sentences true of his own life.
 - ~~Decide whether `uncovered_cells` need anchors or just bare-form transfer items.~~
   Decided: every cell gets an anchor (decision 0013).
