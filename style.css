@@ -166,6 +166,12 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
 
 /* Both tables stack into cards on phones. */
 @media (max-width: 700px) {
+  /* Data page: the verb filter bar stays at the top while scrolling. */
+  .filter-bar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    padding: 8px 0;
+  }
   table.verbs { min-width: 0; }
   table.verbs > thead { display: none; }
   table.verbs, table.verbs > tbody, table.verbs > tbody > tr,
