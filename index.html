@@ -47,9 +47,12 @@
         <label>Verb
           <select id="verb-filter"><option value="">All verbs</option></select>
         </label>
-        <button type="button" id="verb-filter-clear" hidden>× Show all verbs</button>
+        <input type="search" id="text-filter" aria-label="Search Portuguese or English"
+          placeholder="Search Portuguese or English" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button type="button" id="verb-filter-clear" hidden>× Show all</button>
         <span id="anchor-count" class="count"></span>
       </div>
+      <p id="filter-empty" class="muted" hidden>No matches.</p>
 
       <section id="verbs-section" hidden>
         <h2>Verbs</h2>

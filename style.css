@@ -154,6 +154,7 @@ table.forms th { color: var(--muted); font-weight: 500; }
 
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px; }
 select { font: inherit; padding: 4px 6px; margin-left: 6px; }
+#text-filter { font: inherit; padding: 4px 8px; flex: 1 1 14rem; min-width: 0; max-width: 100%; box-sizing: border-box; }
 .count { color: var(--muted); font-size: 0.9rem; }
 
 .anchors .id { font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem; white-space: nowrap; }
@@ -172,6 +173,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
     background: var(--bg);
     padding: 8px 0;
   }
+  #text-filter { font-size: 16px; }
   table.verbs { min-width: 0; }
   table.verbs > thead { display: none; }
   table.verbs, table.verbs > tbody, table.verbs > tbody > tr,

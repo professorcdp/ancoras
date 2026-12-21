@@ -3,28 +3,34 @@
 import { isObject } from './validate.js';
 import { $, el, highlight } from './dom.js';
 import { formsGrid } from './forms.js';
-import { filterByVerb } from './data-filter.js';
+import { filterData } from './data-filter.js';
 
 export function renderDataView(data, result) {
   const select = $('verb-filter');
   const clear = $('verb-filter-clear');
+  const input = $('text-filter');
   // Options are added once.
   for (const verb of Object.keys(isObject(data.verbs) ? data.verbs : {})) {
     select.append(el('option', { value: verb }, verb));
   }
   const draw = () => {
-    const f = filterByVerb(data, select.value);
+    const f = filterData(data, { verb: select.value, query: input.value });
     select.value = f.verb;
     clear.hidden = !f.filtered;
     renderVerbs(data, result, f.verbs);
     renderAnchors(f);
+    $('verbs-section').hidden = f.verbs.length === 0;
+    $('anchors-section').hidden = f.anchors.length === 0;
+    $('filter-empty').hidden = f.verbs.length > 0 || f.anchors.length > 0;
   };
   const redraw = () => {
     draw();
     $('data-view').scrollIntoView({ block: 'start' });
   };
   select.addEventListener('change', redraw);
-  clear.addEventListener('click', () => { select.value = ''; redraw(); });
+  // Typing redraws only; no scroll jump and the box keeps focus.
+  input.addEventListener('input', draw);
+  clear.addEventListener('click', () => { select.value = ''; input.value = ''; redraw(); });
   draw();
 }
 
