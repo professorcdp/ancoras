@@ -47,8 +47,9 @@ affected. Issue #49, decision 0021.
     left is pushed: a read-only copy of what it showed (the step line, the card, the typed
     answer, the feedback), its `keys`, and its `audio`. Keys: the session cell's key plus
     the keys of every target cell that screen showed (Meet and Recall: the Meet anchor's
-    targets; Echo: the echo anchor's targets; Transfer: the cell and the Meet anchor's
-    targets, since the hint shows that anchor; Discriminate: the item's `key`). Audio:
+    targets; Echo: the echo anchor's targets; Transfer: the cell, plus the Meet anchor's
+    targets only when the answer was a miss (wrong or almost), because only then is the hint
+    with that anchor shown (corrected by the lead 2026-12-20, see Rework); Discriminate: the item's `key`). Audio:
     Meet → the anchor phrase it played; Recall, Echo, Transfer → `step.spoken(cell)`;
     Discriminate → `null`.
   - The top bar gets a third button between the other two: text `‹ Back`, `aria-label`
@@ -148,7 +149,16 @@ In Chrome at phone size (412×915), local server, separate browser profile, with
 **Blocks this slice:** any point above not met; a failing, fake or weakened test; a file changed outside the lists above; a security, privacy or data-loss risk; a secret in the code.
 
 ## Rework
-Filled in by the lead only if the reviewer blocked the slice: the blocking items, and who fixes each.
+- 2026-12-20, found by the lead's browser check after the reviewer's PASS (a lead-only step
+  failed; the fault is in this brief's rule, which the builder followed). In a Transfer
+  session of vir · PPS · tu and eu: tu answered correctly (its screen showed only "vir · PPS ·
+  tu → vieste"), then with eu pending the learner looked back at the tu screen and came
+  forward; the eu answer was marked "looked up" although *vim* was never on the tu screen.
+  Cause: a Transfer record's keys always included the Meet anchor's targets (tu's anchor
+  "Como vieste? — Vim a pé." also targets eu), but that anchor is only shown as the hint
+  after a miss. Fix (builder, js/practice.js only): a Transfer record's keys are the cell's
+  key, plus the Meet anchor's target keys only when that Transfer answer was a miss. No test
+  can cover it (DOM); a fresh reviewer reads the change and the lead repeats the check.
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
