@@ -190,6 +190,33 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   Round 2 (2026-12-20, a fresh reviewer, after the lead's rework): **PASS**. No blocking items.
   The rework matches the corrected rule (a correct "tu" Transfer gives keys ["vir.pps.tu"], so
   a pending "eu" is not marked). Same two other findings as round 1, nothing new.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** 2026-12-20, Chrome at 412×915 (phone, touch), local
+  server, separate browser profile, `speechSynthesis.speak` replaced by a counter. First
+  pass (before the rework) found the over-broad peek rule (see Rework); everything else
+  below held then too. Second pass, page reloaded after the rework commit:
+  - Top bar: "← End session", "‹ Back" (aria-label "Back to the previous screen"), "Forms",
+    on one line, no sideways scroll. Back disabled on the first screen (Meet · 1 of 1),
+    enabled from the second; the summary's top bar has only End session and Forms.
+  - Meet → Recall answered "x" → second try with "Vim, vi" half typed → Back: "Looking back ·
+    2 of 2", the copy shows "Recall · 1 of 1", the typed "x" (disabled) and the feedback
+    "✗ Not quite. Check vim, vi.", 0 enabled controls in the copy. Back again: "Looking back ·
+    1 of 2", the Meet screen, the bar's Back disabled. Forward twice: the live screen, the
+    very same input element, still "Vim, vi", focus in the box, nothing spoken on return.
+  - Speech: each copy shown asked for speech once ("Vim, vi e venci."; "vieste" for a bare
+    Transfer); the bar's Play did too. A Discriminate copy has no Play.
+  - Progress: `localStorage` "ancoras.progress" identical before and after every look back
+    and forward; the live step line unchanged.
+  - Peek rule: second try with the first try looked at → "✓ Correct looked up", saved progress
+    unchanged by that answer; the summary row shows "looked up". tu answered wrong (hint
+    "Como vieste? — Vim a pé." shown), looked at with eu pending → eu "looked up". tu answered
+    correctly (screen shows only "vieste"), looked at with eu pending → eu "✓ Correct" with no
+    tag, and it counted (the case that failed before the rework).
+  - Discriminate: right after a correct tap Back is disabled and a forced click does
+    nothing; 0.8 s later the next item ("2 of 10") shows and Back works. After a wrong tap:
+    look back, forward, focus on Next, Next moves on; the session reached the summary.
+  - End session while looking back: asks, then goes home. Forms while looking back: opens,
+    one block (vir).
+  - Dark theme screenshot looked at: the look-back bar has a dashed green border, the copy
+    is dimmed with a bar down its left side; clear in light theme too (first pass).
 - **Issues opened:**
 - **Merged as:**
