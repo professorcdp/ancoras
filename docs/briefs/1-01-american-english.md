@@ -113,7 +113,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `✖ no visible file contains "practis" in any case`, `+ '(tick at least one step)' - '(choose
   at least one step)'`, `+ "We've already seen that film." - "...that movie."`. Only the two
   test files changed. Point 8 (seven changed lines) has no test: checked with `git diff`.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** ff19809. Builder changed index.html, js/picker.js, js/practice.js, js/session.js,
+  js/progress.js and anchors.json. First try left one failure (a "practised" in a js/progress.js
+  comment, a file the brief had not listed; the lead added it to the brief, 2nd try passed).
+  Lead ran `node --test`: 145 tests, 145 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
+  verbs, 150 anchors, 142 cells covered". Test files unchanged since the tests commit.
+  `git diff` of anchors.json: exactly seven changed lines, all `"en":` (point 8).
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
