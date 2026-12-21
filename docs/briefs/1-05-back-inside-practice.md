@@ -187,6 +187,9 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   look-back view is shown (nothing gets focus; returning to live is fine), chore/later;
   (2) the frozen copy keeps the feedback's `aria-live`, so a screen reader may re-read old
   feedback each time a copy is shown, bug/later.
+  Round 2 (2026-12-20, a fresh reviewer, after the lead's rework): **PASS**. No blocking items.
+  The rework matches the corrected rule (a correct "tu" Transfer gives keys ["vir.pps.tu"], so
+  a pending "eu" is not marked). Same two other findings as round 1, nothing new.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
