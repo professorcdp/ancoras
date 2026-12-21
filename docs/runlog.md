@@ -531,3 +531,27 @@ new until Jim reports back from practising.
 - Waiting on Jim (DECISIONS-FOR-JIM.md): the GitHub Support purge request; practice feedback.
   Jim to try the Data page on his Pixel.
 - Next: nothing planned. Back to the learner-feedback phase until Jim says what's next.
+
+## 2026-12-20: Practice feedback, roadmap, Stage 1 started (second /lead chat)
+- Jim gave practice feedback and agreed a staged roadmap with the advisor. Recorded as
+  decisions 0017 (Discriminate needs both verbs of a pair in the session; amends 0008), 0018
+  (Forms panel shows only the session's verbs; amends 0015), 0019 (American English) and 0020
+  (roadmap, stages 1–5, with Stage 1's exit). SPEC §6 step 4 and its Forms sentence updated.
+  CLAUDE.md has the American English rule.
+- Issues: #45–#49 are Stage 1 (priority: now); #50–#53 Stage 2 (next); #54–#60 Stages 3–5
+  (later). #13 retitled "109 of 142" and noted as a Stage 2 item.
+- Housekeeping: PROJECT.md now says the GitHub purge request was sent (2026-12-19).
+- DECISIONS-FOR-JIM.md: practice feedback answered; one open note listing the small
+  assumptions the lead made for Stage 1 (gloss wording, the home screen's Forms button, etc.).
+- **Stage 1 slices, smallest first:** 1-01 American English (#47), 1-02 Discriminate needs
+  both verbs (#45), 1-03 Forms panel session verbs only (#46), 1-04 Data page text search
+  (#48), 1-05 Back inside practice steps (#49, with #21 where it overlaps).
+- **Slice [1-01](briefs/1-01-american-english.md), merged as 168644b:** "Practise" → "Practice"
+  everywhere visible, "tick" → "choose", "come round" → "come around", and seven English
+  glosses reworded; Portuguese untouched and all 150 anchors still checked. Test-writer: 8
+  tests (6 failing first, 2 guards) plus one changed assertion. Builder: second try (the
+  brief had missed a comment in js/progress.js; the lead fixed the brief). Reviewer: PASS
+  first round, no findings. Lead: checked in Chrome at 412×915. `node --test` 145/145;
+  `node validate.mjs` OK. #47 closed.
+- Do not start Stage 2: the advisor and Jim design it first.
+- Next: slice 1-02.

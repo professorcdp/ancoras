@@ -1,7 +1,7 @@
 # Brief 1-01: American English in visible text and English glosses
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/1-01-american-english
 
 ## Goal
@@ -129,5 +129,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   native check" flags. A one-cell Transfer session (dar · present · eu): after a wrong answer
   the note reads "This one will come around again."; the summary's button reads "Practice
   again". No "practis" anywhere in the page text on any of these screens.
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none
+- **Merged as:** 168644b (2026-12-20). #47 closed.
