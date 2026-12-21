@@ -1,7 +1,7 @@
 # Brief 1-05: A Back control inside practice steps
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/1-05-back-inside-practice
 
 ## Goal
@@ -47,8 +47,9 @@ affected. Issue #49, decision 0021.
     left is pushed: a read-only copy of what it showed (the step line, the card, the typed
     answer, the feedback), its `keys`, and its `audio`. Keys: the session cell's key plus
     the keys of every target cell that screen showed (Meet and Recall: the Meet anchor's
-    targets; Echo: the echo anchor's targets; Transfer: the cell and the Meet anchor's
-    targets, since the hint shows that anchor; Discriminate: the item's `key`). Audio:
+    targets; Echo: the echo anchor's targets; Transfer: the cell, plus the Meet anchor's
+    targets only when the answer was a miss (wrong or almost), because only then is the hint
+    with that anchor shown (corrected by the lead 2026-12-20, see Rework); Discriminate: the item's `key`). Audio:
     Meet → the anchor phrase it played; Recall, Echo, Transfer → `step.spoken(cell)`;
     Discriminate → `null`.
   - The top bar gets a third button between the other two: text `‹ Back`, `aria-label`
@@ -148,14 +149,74 @@ In Chrome at phone size (412×915), local server, separate browser profile, with
 **Blocks this slice:** any point above not met; a failing, fake or weakened test; a file changed outside the lists above; a security, privacy or data-loss risk; a secret in the code.
 
 ## Rework
-Filled in by the lead only if the reviewer blocked the slice: the blocking items, and who fixes each.
+- 2026-12-20, found by the lead's browser check after the reviewer's PASS (a lead-only step
+  failed; the fault is in this brief's rule, which the builder followed). In a Transfer
+  session of vir · PPS · tu and eu: tu answered correctly (its screen showed only "vir · PPS ·
+  tu → vieste"), then with eu pending the learner looked back at the tu screen and came
+  forward; the eu answer was marked "looked up" although *vim* was never on the tu screen.
+  Cause: a Transfer record's keys always included the Meet anchor's targets (tu's anchor
+  "Como vieste? — Vim a pé." also targets eu), but that anchor is only shown as the hint
+  after a miss. Fix (builder, js/practice.js only): a Transfer record's keys are the cell's
+  key, plus the Meet anchor's target keys only when that Transfer answer was a miss. No test
+  can cover it (DOM); a fresh reviewer reads the change and the lead repeats the check.
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
-- **Tests commit:** (and the failing output, trimmed)
-- **Code commit:** (and the passing output, trimmed)
-- **Reviewer verdict:** (the round if reworked, and any findings)
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Started from commit:** 3bf2612
+- **Tests commit:** 2376452. Test-writer: 13 tests in test/trail.test.mjs (new), covering points 1–9.
+  Lead ran `node --test`: 205 tests, 192 pass, 13 fail, all new: eleven with
+  `ERR_MODULE_NOT_FOUND … js/trail.js`, one `ENOENT` reading js/trail.js, one because
+  practice.js has no trail import yet. A fourteenth test for point 10, pinned to the starting
+  commit's hash, was removed at the lead's request (it would fail after any later change to
+  js/session.js); point 10 is checked with `git diff` by the reviewer and the lead. The
+  behaviour inside practice.js (copies, peek rule, Discriminate lock, focus) has no tests:
+  it needs a DOM, so it rests on the reviewer's reading and the lead's browser checks.
+- **Code commit:** e1c4f4e. Builder added js/trail.js and changed js/practice.js and style.css, first
+  try; js/main.js, js/session.js and the test file untouched (`git diff` empty). Lead ran
+  `node --test`: 205 tests, 205 pass, 0 fail; `node validate.mjs`: "anchors.json OK". The
+  builder did not run a browser and named what it was unsure of (focus on return, layout at
+  412px, dark theme): covered by the lead's checks below.
+- **Rework commit:** c781dee (js/practice.js only): a graded screen's record keys are now worked
+  out when the screen is left, from the answer given there; Transfer gives the cell's key,
+  plus the Meet anchor's targets only after a miss. Lead ran `node --check` on every js file
+  (all pass), `node --test`: 205/205, `node validate.mjs` OK. No new tests (DOM behaviour).
+- **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items; all 11 points met; the
+  practice.js flows traced by hand against the brief (copies, top-bar Back, look-back bar,
+  nothing graded, coming forward, peek rule, Discriminate lock, End session and Forms,
+  summary). Two other findings, to become issues: (1) keyboard focus is dropped when a
+  look-back view is shown (nothing gets focus; returning to live is fine), chore/later;
+  (2) the frozen copy keeps the feedback's `aria-live`, so a screen reader may re-read old
+  feedback each time a copy is shown, bug/later.
+  Round 2 (2026-12-20, a fresh reviewer, after the lead's rework): **PASS**. No blocking items.
+  The rework matches the corrected rule (a correct "tu" Transfer gives keys ["vir.pps.tu"], so
+  a pending "eu" is not marked). Same two other findings as round 1, nothing new.
+- **Checked by the lead, not the reviewer:** 2026-12-20, Chrome at 412×915 (phone, touch), local
+  server, separate browser profile, `speechSynthesis.speak` replaced by a counter. First
+  pass (before the rework) found the over-broad peek rule (see Rework); everything else
+  below held then too. Second pass, page reloaded after the rework commit:
+  - Top bar: "← End session", "‹ Back" (aria-label "Back to the previous screen"), "Forms",
+    on one line, no sideways scroll. Back disabled on the first screen (Meet · 1 of 1),
+    enabled from the second; the summary's top bar has only End session and Forms.
+  - Meet → Recall answered "x" → second try with "Vim, vi" half typed → Back: "Looking back ·
+    2 of 2", the copy shows "Recall · 1 of 1", the typed "x" (disabled) and the feedback
+    "✗ Not quite. Check vim, vi.", 0 enabled controls in the copy. Back again: "Looking back ·
+    1 of 2", the Meet screen, the bar's Back disabled. Forward twice: the live screen, the
+    very same input element, still "Vim, vi", focus in the box, nothing spoken on return.
+  - Speech: each copy shown asked for speech once ("Vim, vi e venci."; "vieste" for a bare
+    Transfer); the bar's Play did too. A Discriminate copy has no Play.
+  - Progress: `localStorage` "ancoras.progress" identical before and after every look back
+    and forward; the live step line unchanged.
+  - Peek rule: second try with the first try looked at → "✓ Correct looked up", saved progress
+    unchanged by that answer; the summary row shows "looked up". tu answered wrong (hint
+    "Como vieste? — Vim a pé." shown), looked at with eu pending → eu "looked up". tu answered
+    correctly (screen shows only "vieste"), looked at with eu pending → eu "✓ Correct" with no
+    tag, and it counted (the case that failed before the rework).
+  - Discriminate: right after a correct tap Back is disabled and a forced click does
+    nothing; 0.8 s later the next item ("2 of 10") shows and Back works. After a wrong tap:
+    look back, forward, focus on Next, Next moves on; the session reached the summary.
+  - End session while looking back: asks, then goes home. Forms while looking back: opens,
+    one block (vir).
+  - Dark theme screenshot looked at: the look-back bar has a dashed green border, the copy
+    is dimmed with a bar down its left side; clear in light theme too (first pass).
 - **Issues opened:**
 - **Merged as:**

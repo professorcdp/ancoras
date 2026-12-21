@@ -2,11 +2,14 @@
 // then Recall, then Echo (cells whose form is in an echo answer), then Transfer, then a
 // summary. In the graded steps a miss comes round once more. Nothing is stored yet (M4, #5).
 
-import { isObject, ECHO_SEPARATOR } from './validate.js';
+import { isObject, ECHO_SEPARATOR, cellKey } from './validate.js';
 import { $, el, highlight } from './dom.js';
 import { gradeForm, gradePhrase, normalize, CORRECT, ALMOST } from './grade.js';
 import { speak, stop } from './audio.js';
 import { openFormsPanel, formsPanelOpen } from './forms.js';
+import {
+  emptyTrail, trailPush, trailBack, trailForward, trailReturn, trailView, canLookBack, lookBackPeeks,
+} from './trail.js';
 import { cellRecord, cellStatus, isScored } from './progress.js';
 import {
   buildCells, pickMeetAnchor, pickTransfer, pickEchoAnchor, targetsIn, orderCells, requeue,
@@ -19,6 +22,7 @@ const BLANK = '____';
 const AUTO_ADVANCE_MS = 600; // Discriminate: pause on a correct tap before the next item
 const targetForms = a => (Array.isArray(a?.targets) ? a.targets : []).filter(isObject).map(t => t.form);
 const targetCells = a => (Array.isArray(a?.targets) ? a.targets : []).filter(isObject);
+const targetKeys = a => targetCells(a).map(t => cellKey(t.verb, t.tense, t.person));
 
 // Returns a controller: inProgress() is true until the summary screen is reached.
 // `progress` is the store: every scored answer is recorded (and saved) as it happens.
@@ -63,14 +67,91 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
   const lookedUpTag = () => el('span', { class: 'looked-tag', title: 'Forms panel opened before answering: not counted toward progress' }, 'looked up');
 
   const root = $('practice');
-  const show = (...children) => {
-    stop(); // whatever was playing belongs to the previous screen
-    root.replaceChildren(
-      el('div', { class: 'practice-top' },
-        el('button', { type: 'button', class: 'link', onclick: onHome }, '← End session'),
-        el('button', { type: 'button', class: 'forms-btn', onclick: openForms, 'aria-haspopup': 'dialog' }, 'Forms')),
-      ...children.filter(c => c != null));
+
+  // Look-back (decision 0021). `live` is the screen being answered: its real nodes (kept, with
+  // their handlers, while the learner looks back) and `meta` { keys, audio, pending, back }:
+  // `pending()` gives the key of the unanswered item, or null; `back: false` on the summary.
+  // When a live screen is replaced, a read-only copy of it joins `trail`.
+  let trail = emptyTrail();
+  let live = null;
+  let backLocked = false; // Discriminate: a correct tap is about to move on by itself
+  let topBack = null;
+
+  // A read-only copy of the screen's nodes: typed text kept, inputs and buttons disabled,
+  // Play / Next / Check removed (the look-back bar has its own Play).
+  const freeze = nodes => {
+    const copy = el('div', { class: 'look-copy' });
+    for (const n of nodes) {
+      const c = n.cloneNode(true);
+      const from = n.querySelectorAll('input'), to = c.querySelectorAll('input');
+      from.forEach((inp, k) => { to[k].value = inp.value; });
+      c.querySelectorAll('button.play, button.primary').forEach(b => b.remove());
+      c.querySelectorAll('input, button').forEach(b => { b.disabled = true; });
+      copy.append(c);
+    }
+    return copy;
+  };
+
+  const topBar = () => {
+    topBack = live?.meta.back
+      ? el('button', {
+        type: 'button', class: 'back-btn', 'aria-label': 'Back to the previous screen',
+        disabled: !canLookBack(trail) || backLocked, onclick: () => go(trailBack(trail)),
+      }, '‹ Back')
+      : null;
+    return el('div', { class: 'practice-top' },
+      el('button', { type: 'button', class: 'link', onclick: onHome }, '← End session'),
+      topBack,
+      el('button', { type: 'button', class: 'forms-btn', onclick: openForms, 'aria-haspopup': 'dialog' }, 'Forms'));
+  };
+
+  const lookBar = ({ record, index, total, canBack }) => el('div', { class: 'look-bar' },
+    el('span', { class: 'look-label' }, `Looking back · ${index + 1} of ${total}`),
+    el('div', { class: 'look-actions' },
+      el('button', { type: 'button', disabled: !canBack, onclick: () => go(trailBack(trail)) }, '‹ Back'),
+      record.audio != null ? playButton(record.audio) : null,
+      el('button', { type: 'button', onclick: () => go(trailForward(trail)) }, 'Forward ›')));
+
+  const render = () => {
+    const view = trailView(trail);
+    root.replaceChildren(topBar(), ...(view ? [lookBar(view), view.record.nodes] : live.nodes));
     window.scrollTo(0, 0);
+  };
+
+  // Put the keyboard where the learner types next: the answer box, else Next, else an option.
+  const focusLive = () => {
+    for (const sel of ['input:not(:disabled)', 'button.primary', 'button.option:not(:disabled)']) {
+      for (const n of live.nodes) {
+        const t = n.matches(sel) ? n : n.querySelector(sel);
+        if (t) return t.focus();
+      }
+    }
+  };
+
+  // Move along the trail. Nothing is graded or recorded here.
+  function go(next) {
+    trail = next;
+    const view = trailView(trail);
+    stop();
+    render();
+    if (!view) return focusLive(); // the very same live screen again; no replay
+    const pending = live.meta.pending?.();
+    if (pending && lookBackPeeks(view.record, [pending])) focus.onPeek?.(); // like opening Forms
+    if (view.record.audio != null) speak(view.record.audio);
+  }
+
+  const lockBack = () => { backLocked = true; if (topBack) topBack.disabled = true; };
+
+  const show = (meta, ...children) => {
+    stop(); // whatever was playing belongs to the previous screen
+    if (live) {
+      const { keys } = live.meta; // a function when it depends on the answer given
+      trail = trailPush(trail, { keys: typeof keys === 'function' ? keys() : keys, audio: live.meta.audio, nodes: freeze(live.nodes) });
+    }
+    trail = trailReturn(trail);
+    backLocked = false;
+    live = { nodes: children.filter(c => c != null), meta };
+    render();
   };
 
   const cueText = cell => `${cell.verb} · ${tenseLabel(cell.tense)} · ${cell.person}`;
@@ -118,7 +199,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     if (i >= order.length) return next(order.at(-1));
     const cell = order[i];
     const nextBtn = el('button', { type: 'button', class: 'primary', onclick: () => meet(order, i + 1, next) }, 'Next');
-    show(
+    show({ keys: [cell.key, ...targetKeys(cell.meet)], audio: spokenPhrase(cell.meet), pending: null, back: true },
       el('p', { class: 'step' }, `Meet · ${i + 1} of ${order.length}`),
       el('div', { class: 'card' },
         el('span', { class: 'kind' }, cell.meet.kind),
@@ -165,6 +246,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
       const form = el('form', { class: 'answer-form' }, el('div', { class: 'answer-row' }, input, check));
       // Forms opened before this attempt was answered, or still open as the item appears.
       let peeked = formsPanelOpen();
+      let answered = null; // the grade given on this screen, for the look-back keys
 
       form.addEventListener('submit', e => {
         e.preventDefault();
@@ -176,6 +258,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         }
         const outcome = step.grade(cell, input.value);
         const { result } = outcome;
+        answered = result;
         input.disabled = true;
         keys.forEach(k => { k.disabled = true; });
         const map = results[step.key];
@@ -200,7 +283,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         nextBtn.focus();
       });
 
-      show(
+      show({ keys: () => step.keys(cell, answered), audio: step.spoken(cell), pending: () => (input.disabled ? null : cell.key), back: true },
         el('p', { class: 'step' },
           `${step.name} · ${done + 1} of ${done + queue.length}`, item.attempt > 1 ? ' · second try' : ''),
         el('div', { class: 'card' }, ...step.prompt(cell).filter(c => c != null),
@@ -236,6 +319,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     ],
     grade: (cell, answer) => gradePhrase(answer, cell.recallTargets.map(t => t.form)),
     focusCells: cell => [cell, ...cell.recallTargets],
+    keys: cell => [cell.key, ...targetKeys(cell.meet)],
     feedback: (cell, outcome) => phraseFeedback(outcome, phrase(cell.meet)),
     spoken: cell => spokenPhrase(cell.meet),
   };
@@ -252,6 +336,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     ],
     grade: (cell, answer) => gradePhrase(answer, cell.echoTargets.map(t => t.form)),
     focusCells: cell => [cell, ...targetCells(cell.echo)], // the whole exchange is shown after
+    keys: cell => [cell.key, ...targetKeys(cell.echo)],
     feedback: (cell, outcome) => phraseFeedback(outcome, phrase(cell.echo)),
     spoken: cell => spokenPhrase(cell.echo),
     onShow: cell => speak(cell.echo.turns[0]), // Echo plays its question when shown
@@ -266,6 +351,8 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     ],
     grade: (cell, answer) => ({ result: gradeForm(answer, cell.form) }),
     focusCells: cell => [cell],
+    // The Meet anchor is shown (as the hint) only after a miss, so only then does it count.
+    keys: (cell, result) => (result === CORRECT || result == null ? [cell.key] : [cell.key, ...targetKeys(cell.meet)]),
     spoken: cell => (cell.transfer.source === 'bare' ? cell.form : cell.transfer.pt),
     feedback: (cell, { result }) => result === CORRECT
       ? [el('p', {}, el('strong', {}, '✓ Correct')), sentence(cell, true)]
@@ -309,6 +396,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
           else if (b.textContent === opt) b.classList.add('wrong');
         }
         if (right) {
+          lockBack(); // Back stays unusable until the next item shows
           // Only advance if this screen is still showing (the learner may have left).
           setTimeout(() => { if (buttons[0].isConnected) advance(); }, AUTO_ADVANCE_MS);
           return;
@@ -322,7 +410,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         el('div', { class: 'actions' }, nextBtn));
         nextBtn.focus();
       }
-      show(
+      show({ keys: [item.key], audio: null, pending: () => (buttons.some(b => b.disabled) ? null : item.key), back: true },
         el('p', { class: 'step' }, `Discriminate · ${i + 1} of ${items.length}`),
         el('div', { class: 'card' },
           item.kind === 'verb'
@@ -389,7 +477,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         r.almost ? el('span', { class: 'almost-tag' }, 'almost') : null,
         lookedUp[key].has(plan[i].key) ? lookedUpTag() : null);
     };
-    show(
+    show({ keys: [], audio: null, pending: null, back: false },
       el('h2', {}, 'Done'),
       el('p', {}, steps.includes('transfer')
         ? `${firstTry} of ${plan.length} right first time in Transfer.`
