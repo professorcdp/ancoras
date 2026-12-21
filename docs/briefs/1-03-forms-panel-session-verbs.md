@@ -1,7 +1,7 @@
 # Brief 1-03: The Forms panel shows only the verbs in the session
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/1-03-forms-panel-session-verbs
 
 ## Goal
@@ -124,5 +124,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   *vi* highlighted on the shared Meet anchor; the summary showed vir and ver. (c) Home screen:
   the vir row's Forms button showed vir alone with nothing ticked, and vir and ver once ver
   was ticked.
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none
+- **Merged as:** 585094b (2026-12-20). #46 closed.

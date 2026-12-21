@@ -561,5 +561,12 @@ new until Jim reports back from practising.
   comparisons). Lead: in Chrome at 412×915, a vir-only session had no Discriminate screens,
   vir+ver had 20, and vir with only Discriminate chosen cannot start. `node --test` 155/155.
   #45 closed.
+- **Slice [1-03](briefs/1-03-forms-panel-session-verbs.md), merged as 585094b:** the Forms panel
+  shows only the session's verbs (`formsFocus` takes `sessionVerbs`; without it no partner is
+  added). On the home screen a row's button shows that verb plus its partner only if the
+  partner is ticked. Test-writer: the four old `formsFocus:` tests replaced by 10 (9 failing
+  first). Builder: first try. Reviewer: PASS first round, no findings. Lead: checked in
+  Chrome at 412×915 in vir-only and vir+ver sessions and on the home screen. `node --test`
+  161/161. #46 closed.
 - Do not start Stage 2: the advisor and Jim design it first.
-- Next: slice 1-03.
+- Next: slice 1-04.
