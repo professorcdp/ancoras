@@ -39,7 +39,9 @@ export function filterData(data, { verb, query } = {}) {
   const verbsObj = isObj(data) && isObj(data.verbs) ? data.verbs : {};
   const verbs = base.verbs.filter(k => {
     const v = verbsObj[k];
-    if (has(k) || has(v.gloss) || targeted.has(k)) return true;
+    if (has(k) || targeted.has(k)) return true;
+    if (!isObj(v)) return false;
+    if (has(v.gloss)) return true;
     const forms = isObj(v.forms) ? v.forms : {};
     return Object.values(forms).some(tense => isObj(tense) && Object.values(tense).some(has));
   });
