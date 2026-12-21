@@ -132,7 +132,12 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** a4363f5
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 4b83b0a. Test-writer: 28 new tests in test/data-filter.test.mjs and one changed
+  (the clear button's label, now "× Show all"); the other 12 old tests untouched. Lead ran
+  `node --test`: 189 tests, 160 pass, 29 fail, all new or the changed one, mostly
+  `TypeError: … foldText is not a function` / `filterData is not a function`, plus
+  `#text-filter` and `#filter-empty` missing from index.html. Only the test file changed.
+  No tests for the CSS or for focus and section hiding: those are in the lead's browser check.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
