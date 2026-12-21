@@ -144,7 +144,10 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
 
   const show = (meta, ...children) => {
     stop(); // whatever was playing belongs to the previous screen
-    if (live) trail = trailPush(trail, { keys: live.meta.keys, audio: live.meta.audio, nodes: freeze(live.nodes) });
+    if (live) {
+      const { keys } = live.meta; // a function when it depends on the answer given
+      trail = trailPush(trail, { keys: typeof keys === 'function' ? keys() : keys, audio: live.meta.audio, nodes: freeze(live.nodes) });
+    }
     trail = trailReturn(trail);
     backLocked = false;
     live = { nodes: children.filter(c => c != null), meta };
@@ -243,6 +246,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
       const form = el('form', { class: 'answer-form' }, el('div', { class: 'answer-row' }, input, check));
       // Forms opened before this attempt was answered, or still open as the item appears.
       let peeked = formsPanelOpen();
+      let answered = null; // the grade given on this screen, for the look-back keys
 
       form.addEventListener('submit', e => {
         e.preventDefault();
@@ -254,6 +258,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         }
         const outcome = step.grade(cell, input.value);
         const { result } = outcome;
+        answered = result;
         input.disabled = true;
         keys.forEach(k => { k.disabled = true; });
         const map = results[step.key];
@@ -278,7 +283,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         nextBtn.focus();
       });
 
-      show({ keys: step.keys(cell), audio: step.spoken(cell), pending: () => (input.disabled ? null : cell.key), back: true },
+      show({ keys: () => step.keys(cell, answered), audio: step.spoken(cell), pending: () => (input.disabled ? null : cell.key), back: true },
         el('p', { class: 'step' },
           `${step.name} · ${done + 1} of ${done + queue.length}`, item.attempt > 1 ? ' · second try' : ''),
         el('div', { class: 'card' }, ...step.prompt(cell).filter(c => c != null),
@@ -346,7 +351,8 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     ],
     grade: (cell, answer) => ({ result: gradeForm(answer, cell.form) }),
     focusCells: cell => [cell],
-    keys: cell => [cell.key, ...targetKeys(cell.meet)], // the hint shows the Meet anchor
+    // The Meet anchor is shown (as the hint) only after a miss, so only then does it count.
+    keys: (cell, result) => (result === CORRECT || result == null ? [cell.key] : [cell.key, ...targetKeys(cell.meet)]),
     spoken: cell => (cell.transfer.source === 'bare' ? cell.form : cell.transfer.pt),
     feedback: (cell, { result }) => result === CORRECT
       ? [el('p', {}, el('strong', {}, '✓ Correct')), sentence(cell, true)]
