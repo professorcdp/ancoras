@@ -405,34 +405,79 @@ test('~0 screens happens for real selections: Echo only for fazer, Discriminate 
   assert.ok(screenCount(data, sel(['fazer']), ['echo']) > 0);              // fazer-pps-tu-1 is an echo pair
 });
 
-// Forms panel (decision 0015).
-test('formsFocus: the cell\'s verb first, then its confusion set; the cell highlighted', () => {
-  const f = formsFocus(data, [{ verb: 'ver', tense: 'pps', person: 'nós' }]);
+// Forms panel (decisions 0015, 0018): only verbs that are in the session.
+test('formsFocus: a ver-only session shows ver alone, the cell highlighted', () => {
+  const f = formsFocus(data, [{ verb: 'ver', tense: 'pps', person: 'nós' }], { sessionVerbs: ['ver'] });
+  assert.deepEqual(f.verbs, ['ver']);
+  assert.deepEqual([...f.highlight], ['ver.pps.nós']);
+});
+
+test('formsFocus: with both verbs in the session, the cell\'s verb comes first, then its partner', () => {
+  const f = formsFocus(data, [{ verb: 'ver', tense: 'pps', person: 'nós' }], { sessionVerbs: ['vir', 'ver'] });
   assert.deepEqual(f.verbs, ['ver', 'vir']);
   assert.deepEqual([...f.highlight], ['ver.pps.nós']);
 });
 
-test('formsFocus: an echo pair highlights every target cell shown', () => {
+test('formsFocus: a contrast anchor aimed at a verb outside the session adds no block and no highlight', () => {
+  const vim = data.anchors.find(a => a.id === 'vir-pps-eu-1'); // Vim, vi e venci.
+  const cells = [{ verb: 'vir', tense: 'pps', person: 'eu' }, ...vim.targets];
+  const alone = formsFocus(data, cells, { sessionVerbs: ['vir'] });
+  assert.deepEqual(alone.verbs, ['vir']);
+  assert.deepEqual([...alone.highlight], ['vir.pps.eu']);
+  const both = formsFocus(data, cells, { sessionVerbs: ['vir', 'ver'] });
+  assert.deepEqual(both.verbs, ['vir', 'ver']);
+  assert.deepEqual([...both.highlight].sort(), ['ver.pps.eu', 'vir.pps.eu']);
+});
+
+test('formsFocus: an echo pair whose targets are all in the session highlights every target cell', () => {
   const echo = data.anchors.find(a => a.id === 'vir-pres-tu-1'); // De onde vens? — Venho do Porto.
-  const f = formsFocus(data, [{ verb: 'vir', tense: 'pres', person: 'tu' }, ...echo.targets]);
-  assert.deepEqual(f.verbs, ['vir', 'ver']);
+  const cells = [{ verb: 'vir', tense: 'pres', person: 'tu' }, ...echo.targets];
+  const f = formsFocus(data, cells, { sessionVerbs: ['vir'] });
+  assert.deepEqual(f.verbs, ['vir']);
   assert.deepEqual([...f.highlight].sort(), ['vir.pres.eu', 'vir.pres.tu']);
 });
 
-test('formsFocus: a contrast across verbs shows both; a verb without a set shows alone', () => {
-  const vim = data.anchors.find(a => a.id === 'vir-pps-eu-1'); // Vim, vi e venci.
-  const f = formsFocus(data, [{ verb: 'vir', tense: 'pps', person: 'eu' }, ...vim.targets]);
-  assert.deepEqual(f.verbs, ['vir', 'ver']);
-  assert.deepEqual([...f.highlight].sort(), ['ver.pps.eu', 'vir.pps.eu']);
-  assert.deepEqual(formsFocus(data, [{ verb: 'fazer', tense: 'pps', person: 'eu' }]).verbs, ['fazer']);
+test('formsFocus: the summary of a vir + fazer session shows exactly those two, never ver', () => {
+  const cells = buildCells(data, { ...defaultSelection(data), verbs: ['vir', 'fazer'] }).cells;
+  assert.ok(cells.filter(c => c.verb === 'vir').length > 1 && cells.filter(c => c.verb === 'fazer').length > 1);
+  const f = formsFocus(data, cells, { sessionVerbs: ['vir', 'fazer'] });
+  assert.deepEqual(f.verbs, ['vir', 'fazer']);
+  assert.ok(![...f.highlight].some(k => k.startsWith('ver.')));
 });
 
-test('formsFocus: the picker shows a verb with nothing highlighted; unknown verbs are ignored', () => {
-  const f = formsFocus(data, [{ verb: 'ir' }], { highlight: false });
-  assert.deepEqual(f.verbs, ['ir', 'ser']);
-  assert.equal(f.highlight.size, 0);
-  assert.deepEqual(formsFocus(data, [{ verb: 'nope' }]).verbs, []);
+test('formsFocus: leaving out sessionVerbs (or a non-array) never adds the partner', () => {
+  for (const opts of [{ highlight: false }, { highlight: false, sessionVerbs: 'ir' }, { highlight: false, sessionVerbs: null }]) {
+    const f = formsFocus(data, [{ verb: 'ir' }], opts);
+    assert.deepEqual(f.verbs, ['ir']);
+    assert.equal(f.highlight.size, 0);
+  }
+  const g = formsFocus(data, [{ verb: 'ver', tense: 'pps', person: 'nós' }]);
+  assert.deepEqual(g.verbs, ['ver']);
+});
+
+test('formsFocus: the picker shows the row verb plus its partner only when the partner is ticked', () => {
+  const opts = sessionVerbs => ({ highlight: false, sessionVerbs });
+  const withPartner = formsFocus(data, [{ verb: 'ir' }], opts(['ir', 'ser', 'vir']));
+  assert.deepEqual(withPartner.verbs, ['ir', 'ser']);
+  assert.equal(withPartner.highlight.size, 0);
+  assert.deepEqual(formsFocus(data, [{ verb: 'ir' }], opts(['ir', 'vir'])).verbs, ['ir']);
+});
+
+test('formsFocus: unknown verbs are ignored, empty input gives nothing, and an unknown sessionVerbs entry adds nothing', () => {
+  assert.deepEqual(formsFocus(data, [{ verb: 'nope' }], { sessionVerbs: ['nope'] }).verbs, []);
   assert.deepEqual(formsFocus(data, []).verbs, []);
+  assert.deepEqual(formsFocus(data, [], { sessionVerbs: ['vir'] }).verbs, []);
+  assert.deepEqual(formsFocus(data, [{ verb: 'ir' }], { highlight: false, sessionVerbs: ['ir', 'nope'] }).verbs, ['ir']);
+});
+
+test('the practice screen hands formsFocus sessionVerbs: sessionVerbsOf(builtCells)', () => {
+  const practice = readFileSync(new URL('../js/practice.js', import.meta.url), 'utf8');
+  assert.match(practice, /formsFocus\([^;]*sessionVerbs:\s*sessionVerbsOf\(builtCells\)/s);
+});
+
+test('the picker\'s verb-row Forms button hands formsFocus a sessionVerbs option', () => {
+  const picker = readFileSync(new URL('../js/picker.js', import.meta.url), 'utf8');
+  assert.match(picker, /formsFocus\([^;]*sessionVerbs/s);
 });
 
 // Discriminate needs both verbs of a pair in the session (#45, decision 0017).
