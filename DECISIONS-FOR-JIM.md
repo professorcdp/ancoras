@@ -34,6 +34,15 @@ to change later, so the lead picked the plain reading rather than stop.
   targets a verb that is not in the session (e.g. "He came, saw, and left" in a vir-only
   session), that other verb's forms are not shown.
 - **"In the session" (#45, brief 1-02)** means the verb has at least one cell in the session.
+- **Back inside practice (#49, brief 1-05, decision 0021).** Three readings:
+  (1) Back is a look-back: it shows earlier screens read-only and you come forward again to
+  where you were; it never lets you change an answer. (2) If you look back at a screen that
+  showed the very form you are about to answer (e.g. the first try's feedback just before
+  the second try), that one answer is marked "looked up" and not counted, like opening
+  Forms; looking back at other forms changes nothing. (3) The phone's own back gesture and
+  the browser's Back button still ask "End this session?"; with this design nothing in #21
+  overlaps, so #21 stays open as it is. If you would rather the phone's back gesture looked
+  back instead, say so: it is a bigger change to how the session handles history.
 **Recommended:** leave as is.
 **Meanwhile:** building on these assumptions.
 

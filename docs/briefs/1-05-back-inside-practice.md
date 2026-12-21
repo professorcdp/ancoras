@@ -1,0 +1,161 @@
+# Brief 1-05: A Back control inside practice steps
+
+**Stage:** 1, quick fixes (decision 0020)
+**Status:** draft
+**Branch:** slice/1-05-back-inside-practice
+
+## Goal
+During a session, a "‹ Back" button re-shows the previous screen as it was left (read-only)
+and plays its audio again; the learner can go further back and come forward again to the
+live screen, which is exactly as they left it. Nothing is re-graded and progress is not
+affected. Issue #49, decision 0021.
+
+## Facts
+- Decision 0021, in full, is the design: read `docs/decisions/0021-look-back-inside-practice.md`.
+- `js/practice.js`, `startSession(...)`: every screen is drawn by `show(...children)`, which
+  calls `stop()` (audio), replaces `#practice`'s children with a top bar (`.practice-top`:
+  "← End session" and the "Forms" button) plus the screen's children, and scrolls to the top.
+  Screens: `meet` (plays its anchor with `speak(spokenPhrase(cell.meet))`), the three graded
+  steps through `graded(step, …)` (Recall, Echo, Transfer; after an answer the feedback has
+  a Play button for `step.spoken(cell)`), `discriminate` (no audio; after a **correct** tap it
+  moves on by itself after `AUTO_ADVANCE_MS` = 600 ms with
+  `setTimeout(() => { if (buttons[0].isConnected) advance(); }, …)`), and `summary`.
+  Each screen calls `setFocus(cells, onPeek)`: `onPeek()` marks the unanswered attempt as
+  looked up (decision 0015) and is what the Forms button calls before opening the panel.
+  `speak(text)` and `stop()` come from `js/audio.js`.
+- **New pure module `js/trail.js`** (no DOM, no imports from DOM modules). A trail is a plain
+  object `{ records: [...], at: null | number }`; `at` is `null` on the live screen, else the
+  index of the record being looked at. A record is `{ keys, audio, ... }`: `keys` is an
+  array of cell keys (strings like `"vir.pps.eu"`) the screen showed; `audio` is the text to
+  speak or `null`; other fields (e.g. the saved page nodes) are carried along untouched. No
+  function may change its arguments. Exports:
+  - `emptyTrail()` → `{ records: [], at: null }`.
+  - `trailPush(trail, record)` → a new trail with `record` added at the end; `at` unchanged.
+  - `trailBack(trail)` → from live (`at` null) with records: `at` = last index; from
+    `at` > 0: `at - 1`; from `at` 0, or with no records: the trail unchanged in value.
+  - `trailForward(trail)` → from `at` below the last index: `at + 1`; from the last index:
+    `at` null (the live screen); from live: unchanged in value.
+  - `trailReturn(trail)` → `at` null, whatever it was.
+  - `trailView(trail)` → `null` on the live screen; else
+    `{ record, index, total, canBack }` with `index` = `at`, `total` = number of records,
+    `canBack` = `index > 0`.
+  - `canLookBack(trail)` → true when there are records and (`at` is null or `at` > 0).
+  - `lookBackPeeks(record, keys)` → true when `record.keys` and `keys` share at least one
+    string; false if either is missing, not an array, or empty.
+- **Behaviour in `js/practice.js`:**
+  - When a live screen is replaced by the next live screen, a record of the screen being
+    left is pushed: a read-only copy of what it showed (the step line, the card, the typed
+    answer, the feedback), its `keys`, and its `audio`. Keys: the session cell's key plus
+    the keys of every target cell that screen showed (Meet and Recall: the Meet anchor's
+    targets; Echo: the echo anchor's targets; Transfer: the cell and the Meet anchor's
+    targets, since the hint shows that anchor; Discriminate: the item's `key`). Audio:
+    Meet → the anchor phrase it played; Recall, Echo, Transfer → `step.spoken(cell)`;
+    Discriminate → `null`.
+  - The top bar gets a third button between the other two: text `‹ Back`, `aria-label`
+    "Back to the previous screen", disabled when `canLookBack` is false. It is not shown on
+    the summary.
+  - Pressing it shows the previous record: the top bar, then a look-back bar, then the
+    copy. The look-back bar holds: the text `Looking back · N of M` (N = `index + 1`,
+    M = `total`); a `‹ Back` button (disabled when `canBack` is false); a `▶ Play` button
+    with class `play` that speaks the record's audio (left out when `audio` is null); and a
+    `Forward ›` button (`trailForward`: the next record, or the live screen after the last).
+  - Showing a record calls `stop()`, then `speak(record.audio)` when it is not null. (Audio
+    is silent anyway when there is no pt-PT voice; `speak` handles that.)
+  - In a copy nothing can be typed, tapped or graded: its inputs and buttons are disabled
+    (its own Play and Next buttons may be removed instead). Looking back never calls
+    `recordEvent`, never touches `results`, `taps` or the queue.
+  - Coming forward to the live screen puts back the very same live screen: the same
+    elements with their handlers, a half-typed answer intact, and keyboard focus in the
+    answer box (or on Next if the item is already answered). It calls `stop()` and does not
+    replay the live screen's audio.
+  - The peek rule (decision 0021): if, while an attempt is pending, the learner views a
+    record for which `lookBackPeeks(record, [key of the pending cell or item])` is true,
+    the pending attempt is marked looked up by calling the screen's existing `onPeek` (the
+    same thing the Forms button does). Viewing records about other cells calls nothing.
+  - A correct Discriminate tap must never strand the learner: the `‹ Back` button must be
+    unusable from that tap until the next item is showing (for example disabled for those
+    600 ms), so the auto-advance always happens on a connected screen.
+  - "← End session" and the Forms button keep working while looking back, as on the live
+    screen. Leaving the session from a look-back works as from the live screen.
+- **Style (`style.css`):** the look-back bar must be clearly different from a live screen
+  (so the learner knows the copy cannot be answered) in both light and dark themes, using
+  the existing color variables; the three top-bar buttons must fit on one line at 412px.
+- `js/main.js` and the browser-history handling are not changed (decision 0021).
+- Run the tests with `node --test` in the project folder. No dependencies.
+
+## Files it may touch
+### Tests (test-writer)
+- `test/trail.test.mjs` (new)
+### Code (builder)
+- `js/trail.js` (new)
+- `js/practice.js`
+- `style.css` (rules for the Back button and the look-back bar only)
+### Read only (for reference)
+- `docs/decisions/0021-look-back-inside-practice.md`, `docs/decisions/0015-forms-reference-peeks-dont-score.md`
+- `js/session.js`, `js/audio.js`, `js/forms.js`, `js/dom.js`, `js/main.js`
+
+## Out of scope
+- Changing an answer, re-grading, or undoing anything.
+- The browser's Back/Forward buttons, `beforeunload`, `confirm()` (#21 stays as it is).
+- Back on the summary; keyboard shortcuts; remembering the trail after the session ends.
+- Any change to grading, progress rules, the session order or `js/session.js`.
+
+## How it will be judged
+1. `emptyTrail()` is `{ records: [], at: null }`; `trailView` of it is `null`; `canLookBack`
+   is false; `trailBack` and `trailForward` of it leave it equal.
+2. After three pushes: `trailBack` gives `at` 2, again 1, again 0, again still 0;
+   `canLookBack` is true at live, 2 and 1, false at 0.
+3. `trailForward` from 0 gives 1, then 2, then `null`; from `null` it stays `null`.
+   `trailReturn` gives `null` from any position.
+4. `trailView` at `at` 1 of three gives that record with `index` 1, `total` 3, `canBack`
+   true; at 0, `canBack` false.
+5. `trailPush` while looking back (e.g. `at` 1) adds the record and keeps `at` 1.
+6. No function changes its arguments (trails and records passed in are deep-equal to their
+   earlier copies afterwards), and records come back as the same objects that were pushed
+   (extra fields untouched).
+7. `lookBackPeeks({keys:['vir.pps.eu','ver.pps.eu']}, ['ver.pps.eu'])` is true; with
+   `['ir.pps.eu']` false; with a missing, non-array or empty `keys` on either side, false.
+8. `js/trail.js` has no DOM use and imports nothing from `dom.js`, `forms.js`, `audio.js`
+   or `practice.js`.
+9. `js/practice.js` imports from `./trail.js` and uses `trailPush`, `trailBack`,
+   `trailForward`, `trailView`, `canLookBack` and `lookBackPeeks`; it contains the texts
+   `‹ Back`, `Forward ›`, `Looking back` and the aria-label "Back to the previous screen"
+   (source-text tests are acceptable, since practice.js needs a DOM).
+10. `js/main.js` and `js/session.js` are unchanged from the starting commit.
+11. `node --test` passes in full; `node validate.mjs` prints "anchors.json OK".
+
+## Done or checked by the lead
+In Chrome at phone size (412×915), local server, separate browser profile, with
+`speechSynthesis.speak` counted by a script. Evidence for each, written in the Record:
+- Back is disabled on the first screen and enabled from the second; not on the summary.
+- After Meet → Recall (answered wrong) → next screen: Back shows the Recall screen with the
+  typed answer and its feedback, read-only, "Looking back · 2 of 2"; Back again shows the
+  Meet screen; Forward twice returns to the live screen with a half-typed answer intact and
+  focus in the box.
+- Showing a Meet or graded copy asks for speech (the speak counter goes up); Play on the
+  look-back bar does too.
+- Saved progress (`localStorage` "ancoras.progress") is identical before and after looking
+  back and forward; the step line of the live screen ("Transfer · 2 of 4") is unchanged.
+- Peek rule: Transfer answered wrong, Next, second try pending, look back at the first try,
+  come forward, answer correctly → the feedback and summary show "looked up" and the cell's
+  saved record did not gain from it. Looking back at a different cell's screen and then
+  answering → no "looked up".
+- Discriminate: after a correct tap Back cannot be pressed until the next item shows; the
+  session never gets stuck after a look-back.
+- End session and Forms work while looking back. Light and dark themes; the top bar fits on
+  one line.
+
+**Blocks this slice:** any point above not met; a failing, fake or weakened test; a file changed outside the lists above; a security, privacy or data-loss risk; a secret in the code.
+
+## Rework
+Filled in by the lead only if the reviewer blocked the slice: the blocking items, and who fixes each.
+
+## Record
+Filled in by the lead as each step finishes, and committed each time, not at the end.
+- **Started from commit:**
+- **Tests commit:** (and the failing output, trimmed)
+- **Code commit:** (and the passing output, trimmed)
+- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Issues opened:**
+- **Merged as:**
