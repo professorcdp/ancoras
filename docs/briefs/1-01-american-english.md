@@ -122,6 +122,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
 - **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items, no other findings.
   All nine points met; the reviewer recomputed the Portuguese fingerprint from the starting
   commit and got the value the guard test holds; `git diff fb34f93 -- test/` empty; 145/145.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** 2026-12-20, Chrome at 412×915 (phone, touch), local
+  server, in a separate browser profile so Jim's saved progress was not touched. Home heading
+  reads "Practice". Data page link reads "← Practice"; the seven anchors show the new glosses
+  (movie, over the weekend, neighbors, sick, the check, you guys, a ride); 150 rows, 0 "needs
+  native check" flags. A one-cell Transfer session (dar · present · eu): after a wrong answer
+  the note reads "This one will come around again."; the summary's button reads "Practice
+  again". No "practis" anywhere in the page text on any of these screens.
 - **Issues opened:**
 - **Merged as:**
