@@ -106,8 +106,12 @@ tables to what matches, in Portuguese or English, ignoring accents and capitals 
 6. `filterData` does not change its input and does not throw on malformed data (null
    anchors, anchors with non-string `pt`/`en`, `turns` that is not an array, verbs that are
    not objects, a missing `data`).
-7. `filterByVerb`'s existing tests still pass unchanged, except the label test, which now
-   expects `× Show all`.
+7. `filterByVerb`'s existing tests still pass unchanged, except two: the label test, which
+   now expects `× Show all`, and (added by the lead 2026-12-20, after the builder found the
+   conflict) the old wiring test "data-filter.js is pure and data-view.js uses it for both
+   tables", which must now require `js/data-view.js` to import and call `filterData`, not
+   `filterByVerb`. Its other assertions (no DOM in data-filter.js, no second copy of the
+   filtering rule in data-view.js) stay.
 8. `index.html`: `#text-filter` exists once, is `type="search"`, sits inside the bar between
    `#verb-filter` and `#verb-filter-clear`, and has the placeholder above;
    `#filter-empty` exists once, after the bar, with `hidden`.
@@ -127,7 +131,10 @@ tables to what matches, in Portuguese or English, ignoring accents and capitals 
 **Blocks this slice:** any point above not met; a failing, fake or weakened test; a file changed outside the lists above; a security, privacy or data-loss risk; a secret in the code.
 
 ## Rework
-Filled in by the lead only if the reviewer blocked the slice: the blocking items, and who fixes each.
+- 2026-12-20, before review (found by the builder, not the reviewer): an old test required
+  `data-view.js` to import and call `filterByVerb`, which contradicts this brief (`draw()`
+  uses `filterData`). The brief's point 7 was wrong to call that test unchanged. Fix: the
+  test-writer updates those two assertions to `filterData`; the builder's code stays as is.
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
