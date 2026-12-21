@@ -58,7 +58,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
   const setFocus = (cells, onPeek = null) => { focus = { cells, onPeek }; };
   const openForms = () => {
     focus.onPeek?.();
-    openFormsPanel(data, formsFocus(data, focus.cells, { highlight: !finished }));
+    openFormsPanel(data, formsFocus(data, focus.cells, { highlight: !finished, sessionVerbs: sessionVerbsOf(builtCells) }));
   };
   const lookedUpTag = () => el('span', { class: 'looked-tag', title: 'Forms panel opened before answering: not counted toward progress' }, 'looked up');
 

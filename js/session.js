@@ -394,17 +394,20 @@ export function startBlocker({ ok, cells, steps, screens }) {
 // What the Forms panel shows for a screen (decision 0015): the verbs to show, each as its own
 // block, and the cells to highlight. `cells` are the cell(s) being practiced or shown (e.g. an
 // echo pair's targets). The first cell's verb comes first, then its confusion set, then any
-// other verb among the cells. Nothing is highlighted when `highlight` is false (the picker).
-export function formsFocus(data, cells, { highlight = true } = {}) {
+// other verb among the cells; with `sessionVerbs` (an array) only those verbs are kept, and
+// without it no confusion-set partner is added (decision 0018). Nothing is highlighted when `highlight` is false (the picker).
+export function formsFocus(data, cells, { highlight = true, sessionVerbs } = {}) {
   const verbs = verbsOf(data);
   const shown = list(cells).filter(c => isObject(c) && c.verb in verbs);
   const order = [];
   const add = v => { if (v in verbs && !order.includes(v)) order.push(v); };
+  const limited = Array.isArray(sessionVerbs);
   if (shown.length) {
     add(shown[0].verb);
-    list(verbs[shown[0].verb]?.confusion_set).forEach(add);
+    if (limited) list(verbs[shown[0].verb]?.confusion_set).forEach(add);
     shown.forEach(c => add(c.verb));
   }
-  const keys = highlight ? shown.filter(c => c.tense && c.person).map(c => cellKey(c.verb, c.tense, c.person)) : [];
-  return { verbs: order, highlight: new Set(keys) };
+  const kept = limited ? order.filter(v => sessionVerbs.includes(v)) : order;
+  const keys = highlight ? shown.filter(c => kept.includes(c.verb)).filter(c => c.tense && c.person).map(c => cellKey(c.verb, c.tense, c.person)) : [];
+  return { verbs: kept, highlight: new Set(keys) };
 }

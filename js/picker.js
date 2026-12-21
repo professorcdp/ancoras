@@ -140,7 +140,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
     grids.set(verb, { grid, badges });
     const formsBtn = el('button', {
       type: 'button', class: 'forms-btn small-btn', 'aria-haspopup': 'dialog', 'aria-label': `Forms of ${verb}`,
-      onclick: () => openFormsPanel(data, formsFocus(data, [{ verb }], { highlight: false })),
+      onclick: () => openFormsPanel(data, formsFocus(data, [{ verb }], { highlight: false, sessionVerbs: [verb, ...read().verbs] })),
     }, 'Forms');
     return el('div', { class: 'verb-row' },
       checkbox('verbs', verb, el('b', { lang: 'pt-PT' }, verb), ' ',
