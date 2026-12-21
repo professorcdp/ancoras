@@ -5,7 +5,7 @@
 //         every Transfer attempt); any miss, including "almost", resets it to 0.
 // days    distinct local dates on which Transfer's FIRST attempt was correct
 //         (SPEC's sessions_correct = days.length).
-// events  how many scored answers the cell has had (0 = never practised: 'new').
+// events  how many scored answers the cell has had (0 = never practiced: 'new').
 // Mastered is derived, never stored: streak ≥ 3 and at least 2 days.
 
 import { CORRECT } from './grade.js';

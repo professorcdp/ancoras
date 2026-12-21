@@ -785,7 +785,7 @@
    "id": "ver-pps-nós-1",
    "kind": "sentence",
    "pt": "Já vimos esse filme.",
-   "en": "We've already seen that film.",
+   "en": "We've already seen that movie.",
    "established": false,
    "needs_native_check": false,
    "targets": [
@@ -1075,7 +1075,7 @@
    "id": "ir-pps-tu-1",
    "kind": "sentence",
    "pt": "Foste ao Porto no fim de semana?",
-   "en": "Did you go to Porto at the weekend?",
+   "en": "Did you go to Porto over the weekend?",
    "established": false,
    "needs_native_check": false,
    "targets": [
@@ -1302,7 +1302,7 @@
    "id": "ser-pps-nós-1",
    "kind": "sentence",
    "pt": "Fomos vizinhos durante dez anos.",
-   "en": "We were neighbours for ten years.",
+   "en": "We were neighbors for ten years.",
    "established": false,
    "needs_native_check": false,
    "targets": [
@@ -1669,7 +1669,7 @@
    "id": "estar-pps-ele-2",
    "kind": "contrast",
    "pt": "Ele esteve doente e teve de ficar em casa.",
-   "en": "He was ill and had to stay home.",
+   "en": "He was sick and had to stay home.",
    "established": false,
    "needs_native_check": false,
    "targets": [
@@ -2837,7 +2837,7 @@
    "id": "trazer-pres-eu-1",
    "kind": "sentence",
    "pt": "Já trago a conta.",
-   "en": "I'll bring the bill right away.",
+   "en": "I'll bring the check right away.",
    "established": false,
    "needs_native_check": false,
    "targets": [
@@ -2894,7 +2894,7 @@
    "id": "trazer-pres-nós-1",
    "kind": "sentence",
    "pt": "Nós trazemos a comida, vocês trazem as bebidas.",
-   "en": "We'll bring the food, you lot bring the drinks.",
+   "en": "We'll bring the food, you guys bring the drinks.",
    "established": false,
    "needs_native_check": false,
    "targets": [
@@ -3012,7 +3012,7 @@
    "id": "dar-pres-tu-1",
    "kind": "formula",
    "pt": "Dás-me boleia?",
-   "en": "Can you give me a lift?",
+   "en": "Can you give me a ride?",
    "established": true,
    "needs_native_check": false,
    "targets": [
