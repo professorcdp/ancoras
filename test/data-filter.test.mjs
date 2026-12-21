@@ -146,8 +146,8 @@ test('data-filter.js is pure and data-view.js uses it for both tables', () => {
   assert.ok(!/from\s+['"]\.\/dom\.js['"]/.test(mod), 'no import of dom.js');
   assert.ok(!/\bdocument\b|\bwindow\b/.test(mod), 'no DOM globals');
   const view = read('../js/data-view.js');
-  assert.match(view, /import\s*\{[^}]*\bfilterByVerb\b[^}]*\}\s*from\s*['"]\.\/data-filter\.js['"]/);
-  assert.match(view, /filterByVerb\(/);
+  assert.match(view, /import\s*\{[^}]*\bfilterData\b[^}]*\}\s*from\s*['"]\.\/data-filter\.js['"]/);
+  assert.match(view, /filterData\(/);
   assert.ok(!/\.some\(\s*t\s*=>\s*t\.verb\s*===/.test(view), 'no second copy of the filtering rule');
 });
 
