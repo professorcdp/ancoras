@@ -1,7 +1,7 @@
 # Brief 1-01: American English in visible text and English glosses
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/1-01-american-english
 
 ## Goal
@@ -102,7 +102,7 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
+- **Started from commit:** 2430a23
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
