@@ -57,6 +57,9 @@ no anchor goes back to "needs native check". Issue #47, decision 0019.
 - `js/practice.js`
 - `js/session.js`
 - `anchors.json` (the seven `en` values only)
+- `js/progress.js` (added by the lead 2026-12-20: only the word "practised" → "practiced" in the
+  comment on line 8, because judging point 1 scans whole files, comments included; the same
+  goes for the one comment in `js/session.js`)
 ### Read only (for reference)
 - `docs/decisions/0019-american-english.md`
 - `review/` (the review page; it has no British spelling, do not change it)
