@@ -103,7 +103,13 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 2430a23
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** fb34f93. Test-writer: 8 new tests in test/american-english.test.mjs (6
+  failing, 2 guards that pass before and after: all 150 anchors unchecked-flag false, and the
+  Portuguese fingerprint) and one changed line in test/session.test.mjs. Lead ran `node --test`:
+  145 tests, 138 pass, 7 fail, for the reasons given, e.g.
+  `✖ no visible file contains "practis" in any case`, `+ '(tick at least one step)' - '(choose
+  at least one step)'`, `+ "We've already seen that film." - "...that movie."`. Only the two
+  test files changed. Point 8 (seven changed lines) has no test: checked with `git diff`.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
