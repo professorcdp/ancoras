@@ -439,3 +439,28 @@ test('data-filter.js still has no DOM use after the search is added', () => {
   assert.match(m, /export\s+function\s+foldText/);
   assert.match(m, /export\s+function\s+filterData/);
 });
+
+// Rework (reviewer round 1): a chosen verb whose value is not an object, with a search active
+test('a chosen verb that is not an object, with a search that matches nothing, does not throw and shows nothing', async () => {
+  const r = await filterData({ verbs: { a: null }, anchors: [] }, { verb: 'a', query: 'zzz' });
+  assert.deepEqual(r.anchors, []);
+  assert.deepEqual(r.verbs, []);
+});
+
+test('a chosen verb that is not an object is still listed when the search matches its key', async () => {
+  for (const bad of [null, 'x', 5, []]) {
+    const r = await filterData({ verbs: { ser: bad }, anchors: [] }, { verb: 'ser', query: 'ser' });
+    assert.deepEqual(r.verbs, ['ser']);
+    assert.deepEqual(r.anchors, []);
+  }
+});
+
+test('a chosen verb that is not an object is still listed when a matching anchor targets it', async () => {
+  const data = {
+    verbs: { ser: null, ir: { gloss: 'go' } },
+    anchors: [{ id: 'm1', pt: 'Eu sou', en: 'I am', targets: [t('ser')] }, { id: 'm2', pt: 'Eu vou', en: 'I go', targets: [t('ir')] }],
+  };
+  const r = await filterData(data, { verb: 'ser', query: 'sou' });
+  assert.deepEqual(mids(r), ['m1']);
+  assert.deepEqual(r.verbs, ['ser']);
+});
