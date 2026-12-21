@@ -115,6 +115,14 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   "anchors.json OK". Test file unchanged since the tests commit.
 - **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items, no other findings. All
   nine points met; test file unchanged since the tests commit; 161/161.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** 2026-12-20, Chrome at 412×915 (phone, touch), local
+  server, separate browser profile, page reloaded after the code commit. (a) vir-only session
+  (eu, PPS, Meet + Transfer): on the Meet screen for "Vim, vi e venci." (which also targets
+  ver) the panel showed one block, "vir to come", with only *vim* highlighted; the same on
+  both Transfer screens; on the summary one block, vir, nothing highlighted. (b) vir+ver
+  session: every screen's panel showed both blocks, the verb on screen first, with *vim* and
+  *vi* highlighted on the shared Meet anchor; the summary showed vir and ver. (c) Home screen:
+  the vir row's Forms button showed vir alone with nothing ticked, and vir and ver once ver
+  was ticked.
 - **Issues opened:**
 - **Merged as:**
