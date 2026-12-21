@@ -125,6 +125,14 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   pair over 10 seeds (800 comparisons, 0 differences), so the `formAt(cell.verb)` change is
   neutral on real data. One cosmetic note, no issue needed: the comment on the practice.js
   call still says "empty: no confusion set (or no item)" and doesn't mention the new reason.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** 2026-12-20, Chrome at 412×915 (phone, touch), local
+  server, separate browser profile, page reloaded after the code commit; sessions driven
+  through every screen with person eu, both tenses, all steps. (a) vir only: "2 cells · ~8
+  screens"; screens seen were Meet, Recall, Echo, Transfer only, no Discriminate; the
+  summary's Discriminate column showed "—" for both cells. (b) vir+ver: "4 cells · ~35
+  screens"; 20 Discriminate screens; the summary showed figures like "1/4 (+1/1 practice)".
+  (c) vir only with Discriminate as the only step: Start is off, "~0 screens", with the
+  message "(nothing to practice: none of these cells has the chosen steps — Echo needs a
+  question-and-answer anchor, Discriminate both verbs of a confusable pair)".
 - **Issues opened:**
 - **Merged as:**
