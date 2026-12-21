@@ -103,7 +103,12 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 77b77d4
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** a30c0cb. Test-writer replaced the four old `formsFocus:` tests (which asserted
+  the partner is always shown) with 10 tests in test/session.test.mjs. Lead ran `node --test`:
+  161 tests, 152 pass, 9 fail, all new, e.g. `✖ formsFocus: a ver-only session shows ver alone`,
+  `✖ formsFocus: the picker shows the row verb plus its partner only when the partner is
+  ticked`. One new test passes already (both verbs in the session: same answer as the old
+  rule; it guards against over-filtering). Only test/session.test.mjs changed.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
