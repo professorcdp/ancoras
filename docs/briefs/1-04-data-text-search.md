@@ -145,7 +145,13 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `TypeError: … foldText is not a function` / `filterData is not a function`, plus
   `#text-filter` and `#filter-empty` missing from index.html. Only the test file changed.
   No tests for the CSS or for focus and section hiding: those are in the lead's browser check.
-- **Code commit:** (and the passing output, trimmed)
+- **Tests commit, second:** 15c0f7f. The test-writer changed two assertions in the old wiring test from
+  `filterByVerb` to `filterData` (see Rework); nothing else. The reviewer should take 15c0f7f as
+  the tests commit.
+- **Code commit:** 976c8b8. Builder changed js/data-filter.js, js/data-view.js, index.html and style.css,
+  one try; it stopped at 188/189 on the old wiring test rather than add a dead call, which
+  led to the brief correction above. Lead ran `node --test`: 189 tests, 189 pass, 0 fail;
+  `node validate.mjs`: "anchors.json OK". Test file unchanged since 15c0f7f.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
