@@ -119,7 +119,9 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   Lead ran `node --test`: 145 tests, 145 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
   verbs, 150 anchors, 142 cells covered". Test files unchanged since the tests commit.
   `git diff` of anchors.json: exactly seven changed lines, all `"en":` (point 8).
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items, no other findings.
+  All nine points met; the reviewer recomputed the Portuguese fingerprint from the starting
+  commit and got the value the guard test holds; `git diff fb34f93 -- test/` empty; 145/145.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
