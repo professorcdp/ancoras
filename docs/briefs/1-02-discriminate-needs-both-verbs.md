@@ -114,7 +114,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `✖ sessionVerbsOf: distinct verbs in first-seen order`, `✖ Discriminate: with only vir in the
   session, no vir cell gets items`, `✖ screenCount: vir alone with only Discriminate is 0`
   (got 50). Only test/session.test.mjs changed.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** 95f8c06. Builder changed js/session.js and js/practice.js, first try. One thing
+  beyond the brief's wording: a "which form?" item's `answer` is now looked up from the data
+  (`formAt(cell.verb)`) instead of `cell.form`, because a test's made-up cell has no `form`;
+  for real cells the two are the same value (`buildCells` sets `form` from that same lookup).
+  Lead ran `node --test`: 155 tests, 155 pass, 0 fail; `node validate.mjs`: "anchors.json OK".
+  Test file unchanged since the tests commit.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
