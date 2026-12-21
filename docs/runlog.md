@@ -593,3 +593,16 @@ new until Jim reports back from practising.
   phone's back gesture should look back. Also the GitHub purge ticket (25 more IDs to add).
 - Do not start Stage 2 (#50–#53, #13): the advisor and Jim design it first.
 - Next: Jim reads the Stage 1 report and tries the five changes on his Pixel.
+
+## 2026-12-20: Stage 1 closed
+- Jim read the Stage 1 report (docs/evidence/stage-1.md), said the assumptions are fine, and
+  closed Stage 1. DECISIONS-FOR-JIM.md has nothing open; decisions 0018 and 0021 now say the
+  lead's readings were confirmed.
+- Still not proven, as the report says: nothing was tried on a real phone, and the audio
+  replay was not heard. Jim to try the five changes on his Pixel when he practices next.
+- Open from Stage 1: #61, #62, #63 (later); #21 and #44 unchanged.
+- Waiting on Jim: the GitHub purge ticket (25 more commit IDs to add by replying; then the
+  lead re-checks that all 26 addresses return 404).
+- Next: Stage 2 (#50–#53, #13) waits for its design by the advisor and Jim; once it is in
+  SPEC.md with an exit, start a fresh /lead chat.
+

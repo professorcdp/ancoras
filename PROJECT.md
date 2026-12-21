@@ -50,12 +50,12 @@ calls, accounts/backend/sync/analytics, extra tenses in v1, or speech recognitio
 ## Current status
 2026-12-20: v1 is complete (M0–M5) and live at https://professorcdp.github.io/ancoras/
 (BUSINESS, decision 0012). Jim gave practice feedback and agreed a staged roadmap with the
-advisor (decision 0020). **Stage 1 (quick fixes) is built and live**, five slices with /lead:
-American English (#47), Discriminate only when both verbs of a pair are in the session (#45),
-the Forms panel shows only the session's verbs (#46), text search on the Data page (#48), and
-a Back control inside practice (#49, decision 0021). Report: docs/evidence/stage-1.md. The
-stage is closed once Jim has read the report and said so. Waiting on Jim
-(DECISIONS-FOR-JIM.md): the small assumptions made in Stage 1. Stage 2 (#50–#53, #13) is
-**not** to be started: the advisor and Jim design it first. The GitHub Support purge request
-was sent 2026-12-19 (one commit address; 25 more IDs to add by replying to the ticket); when
-GitHub reports it done, re-check that all 26 commit addresses return 404.
+advisor (decision 0020). **Stage 1 (quick fixes) is built, live and closed** (report:
+docs/evidence/stage-1.md): American English (#47), Discriminate only when both verbs of a
+pair are in the session (#45), the Forms panel shows only the session's verbs (#46), text
+search on the Data page (#48), and a Back control inside practice (#49, decision 0021).
+Nothing is in progress. **Stage 2 (#50–#53, #13) is not to be started** until the advisor and
+Jim have designed it and it is in SPEC.md with an exit. Nothing is open in
+DECISIONS-FOR-JIM.md. The GitHub Support purge request was sent 2026-12-19 (one commit
+address; 25 more IDs to add by replying to the ticket); when GitHub reports it done, re-check
+that all 26 commit addresses return 404.

@@ -1,6 +1,8 @@
 # Stage 1 report: quick fixes
 
 **Date:** 2026-12-20. **Stage:** 1 of the roadmap in decision 0020.
+**Closed:** 2026-12-20. Jim read this report, confirmed the assumptions listed below, and
+closed the stage.
 **Exit, as agreed:** `node --test` and `node validate.mjs` pass, each item has been checked in
 the browser at phone size, the runlog entry is written, and it is pushed.
 

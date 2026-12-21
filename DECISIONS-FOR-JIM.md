@@ -18,7 +18,12 @@ When a question is answered, it moves to "Answered" with the date. A lasting dec
 **Meanwhile:** what the lead is doing until Jim answers (the safe assumption it's working on, or "this blocks [slice]").
 -->
 
-### Stage 1 assumptions the lead is working on (say if any is wrong)
+## Answered
+
+<!-- ### [Short question]
+**Answered:** YYYY-MM-DD: Jim's answer, and where it was recorded. -->
+
+### Stage 1 assumptions the lead worked on
 **Asked:** 2026-12-20, while planning Stage 1 (briefs 1-01 to 1-05)
 **Why it matters:** the roadmap note left a few details open; each one below is small and easy
 to change later, so the lead picked the plain reading rather than stop.
@@ -43,13 +48,8 @@ to change later, so the lead picked the plain reading rather than stop.
   the browser's Back button still ask "End this session?"; with this design nothing in #21
   overlaps, so #21 stays open as it is. If you would rather the phone's back gesture looked
   back instead, say so: it is a bigger change to how the session handles history.
-**Recommended:** leave as is.
-**Meanwhile:** building on these assumptions.
-
-## Answered
-
-<!-- ### [Short question]
-**Answered:** YYYY-MM-DD: Jim's answer, and where it was recorded. -->
+**Answered:** 2026-12-20: Jim said the assumptions are fine and closed Stage 1. They stand as
+built (decisions 0017, 0018, 0019, 0021). The phone's back gesture stays as it is; #21 stays open.
 
 ### Practice feedback so far?
 **Answered:** 2026-12-20: Jim gave feedback and agreed a staged roadmap with the advisor.

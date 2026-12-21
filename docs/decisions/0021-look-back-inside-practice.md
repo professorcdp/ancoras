@@ -1,8 +1,8 @@
 # 0021. Back inside practice is a look-back, not an undo
 
 - **Date:** 2026-12-20
-- **Status:** accepted for building (Jim asked for the control with the advisor, #49; the details
-  marked "lead's reading" are in DECISIONS-FOR-JIM.md for him to confirm or change)
+- **Status:** accepted (Jim asked for the control with the advisor, #49; the details marked
+  "lead's reading" were confirmed by Jim on 2026-12-20)
 
 ## Context
 Jim asked for a Back control inside the practice steps "that re-shows the previous screen and
@@ -29,5 +29,6 @@ overlaps.
 
 ## Consequences
 - The copies are kept in memory for the length of a session only.
-- Whether the phone's back gesture should look back instead of asking to end the session is
-  an open question for Jim; it would mean reworking the session's history handling (#21).
+- The phone's back gesture and the browser's Back button keep asking to end the session
+  (confirmed by Jim 2026-12-20). Changing that would mean reworking the session's history
+  handling (#21).

@@ -14,8 +14,8 @@ to an anchor that targets a verb outside the session (a contrast line or an echo
 verb's block is not shown.
 
 On the home screen, a verb row's Forms button shows that verb, plus its partner only if the
-partner is ticked in the picker (the lead's reading of "only if it was selected"; noted in
-DECISIONS-FOR-JIM.md).
+partner is ticked in the picker (the lead's reading of "only if it was selected"; confirmed
+by Jim 2026-12-20).
 
 Everything else in 0015 is unchanged: where the button is, what is highlighted, and that a
 peek before answering makes the attempt "looked up".
