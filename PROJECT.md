@@ -48,10 +48,12 @@ calls, accounts/backend/sync/analytics, extra tenses in v1, or speech recognitio
 - ~~Where to host once it works~~ Resolved 2026-10-10: GitHub Pages (decision 0011); since 2026-10-11 https://professorcdp.github.io/ancoras/ (decision 0012)
 
 ## Current status
-2026-12-14: v1 is complete (M0–M5) plus dark mode, step selection, an anchor for every cell,
-the Forms panel and the native-speaker review page. Live at
-https://professorcdp.github.io/ancoras/ (BUSINESS, decision 0012). Done today: the native
-review (#7; all 150 anchors checked and OK) and the Data page filter on phones (#42, slice
-p-01, built with /lead). Nothing in progress; still in the learner-feedback phase (SPEC §11).
-Waiting on Jim, listed in DECISIONS-FOR-JIM.md: whether the GitHub Support purge request was
-sent, and practice feedback to steer #13 and #29. Details: runlog, 2026-12-14.
+2026-12-20: v1 is complete (M0–M5) and live at https://professorcdp.github.io/ancoras/
+(BUSINESS, decision 0012). Jim gave practice feedback and agreed a staged roadmap with the
+advisor (decision 0020). **Stage 1 (quick fixes) is being built with /lead**, one slice per
+issue, smallest first: #47 American English, #45 Discriminate needs both verbs, #46 Forms
+panel shows session verbs only, #48 Data page text search, #49 Back inside practice steps.
+Briefs are in docs/briefs/ (named 1-nn-…); the runlog says which are merged. Stage 2 (#50–#53,
+#13) is **not** to be started: the advisor and Jim design it first. The GitHub Support purge
+request was sent 2026-12-19 (one commit address; 25 more IDs to add by replying to the
+ticket); when GitHub reports it done, re-check that all 26 commit addresses return 404.

@@ -95,18 +95,21 @@ the bare form.
    show the question; the learner types the answer, and the answer turn's targets are graded.
    Cells whose form appears only in the question turn (or in no echo anchor) skip this step;
    Recall and Transfer still cover them. See decision 0006.
-4. **Discriminate.** Only for verbs with a non-empty confusion set. Show a form; the learner
-   picks the verb, or shows an English cue ("we saw") and the learner picks between the two
-   confusable forms (*vimos* / *viemos*). Fast, tap-based, about 5 items per cell. In v1 the
-   cue for picking a form is person + verb + gloss + tense ("nós · ver (to see) · PPS"), since
-   the data has no English per cell (decision 0008).
+4. **Discriminate.** Only for a cell whose verb and at least one verb of its confusion set
+   are both in the session (decision 0017, amending 0008); a session with only one verb of a
+   pair skips this step. Show a form; the learner picks the verb, or shows an English cue
+   ("we saw") and the learner picks between the two confusable forms (*vimos* / *viemos*).
+   Fast, tap-based, about 5 items per cell. In v1 the cue for picking a form is person + verb
+   + gloss + tense ("nós · ver (to see) · PPS"), since the data has no English per cell
+   (decision 0008).
 5. **Transfer.** Show a sentence with the target form blanked, plus person and infinitive as
    the cue. The learner types the form. In v1, draw the sentence from another anchor that
    targets the same cell when one exists, otherwise from `transfer`; if neither exists, fall
    back to a bare prompt (`vir · PPS · eles → ____`). On a miss, show the anchor as the hint.
 
 Interleave cells within a step, so the learner never answers the same cell twice in a row.
-A Forms button on every screen shows the verb's paradigm (and its confusion set's) from
+A Forms button on every screen shows the paradigm of the verb on screen, and of its
+confusable partner only when that verb is in the session too (decision 0018), from
 `anchors.json`; an answer given after opening it is graded as usual but marked "looked up"
 and not counted toward mastery (decision 0015).
 

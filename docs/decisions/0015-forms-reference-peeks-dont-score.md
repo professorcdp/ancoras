@@ -36,3 +36,7 @@ learner is never punished for choosing to learn rather than guess.
 A learner who peeks often will see their grid move more slowly, but never backwards because
 of a peek. Peeking is free on Meet and after answering, so the panel also works as a plain
 reference.
+
+## Amendment, 2026-12-20: only the session's verbs (#46)
+See decision 0018: the panel shows only verbs in the session; a confusable partner appears
+only if it was selected too.

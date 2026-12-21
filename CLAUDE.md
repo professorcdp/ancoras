@@ -53,6 +53,9 @@
 - Keep to the spec's non-goals (SPEC.md §2). Build milestones in order and stop after M5 for
   learner feedback.
 - Never fall back to a pt-BR voice.
+- **American English** in everything a learner sees (page text, messages, English glosses in
+  `anchors.json`) and in new comments and docs (decision 0019). Changing only an English gloss
+  does not send an anchor back for a native check; changing its Portuguese does.
 
 ## 2nd brain workflow
 

@@ -60,3 +60,7 @@ different cell would move its mastery on weaker evidence.
 
 Consequence: a cell whose own form is shared within its set (e.g. ver.pps.nós, *vimos*)
 gets no scored "which verb?" items; its "which form?" items still count.
+
+## Amendment, 2026-12-20: both verbs must be in the session (#45)
+See decision 0017: Discriminate runs for a cell only when its verb and at least one verb of
+its confusion set are both in the session, and items use only the set's verbs in the session.

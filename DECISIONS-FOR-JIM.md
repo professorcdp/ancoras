@@ -18,18 +18,35 @@ When a question is answered, it moves to "Answered" with the date. A lasting dec
 **Meanwhile:** what the lead is doing until Jim answers (the safe assumption it's working on, or "this blocks [slice]").
 -->
 
-### Practice feedback so far?
-**Asked:** 2026-12-12 (carried over from the advisor handover)
-**Why it matters:** it decides #13 (109 of 142 cells use the bare Transfer prompt), #29 and
-which §12 idea comes next.
-**Options:** free text: what stuck, what annoyed, what's missing.
-**Recommended:** a few lines is enough.
-**Meanwhile:** #13 and #29 wait.
+### Stage 1 assumptions the lead is working on (say if any is wrong)
+**Asked:** 2026-12-20, while planning Stage 1 (briefs 1-01 to 1-05)
+**Why it matters:** the roadmap note left a few details open; each one below is small and easy
+to change later, so the lead picked the plain reading rather than stop.
+**Options:** leave as is, or say which to change.
+- **English gloss wording (#47, brief 1-01).** Besides spelling, seven glosses use British
+  words. New wording: "that movie" (was film), "over the weekend" (was at the weekend),
+  "neighbors", "He was sick" (was ill), "bring the check" (was the bill, in a restaurant),
+  "you guys bring the drinks" (was you lot), "give me a ride" (was a lift). Also "tick a
+  step" becomes "choose a step" and "come round again" becomes "come around again".
+- **Forms button on the home screen (#46, brief 1-03).** A verb row's Forms button shows that
+  verb, plus its partner only if the partner is ticked in the picker.
+- **Forms panel and anchors that mention another verb (#46).** If a phrase on screen also
+  targets a verb that is not in the session (e.g. "He came, saw, and left" in a vir-only
+  session), that other verb's forms are not shown.
+- **"In the session" (#45, brief 1-02)** means the verb has at least one cell in the session.
+**Recommended:** leave as is.
+**Meanwhile:** building on these assumptions.
 
 ## Answered
 
 <!-- ### [Short question]
 **Answered:** YYYY-MM-DD: Jim's answer, and where it was recorded. -->
+
+### Practice feedback so far?
+**Answered:** 2026-12-20: Jim gave feedback and agreed a staged roadmap with the advisor.
+Recorded in decisions 0017 (Discriminate), 0018 (Forms panel), 0019 (American English) and
+0020 (roadmap, stages 1–5); issues #45–#60. Stage 1 is being built; Stage 2 waits for its
+design.
 
 ### Have the native reviewer's answers arrived (#7)?
 **Answered:** 2026-12-14: yes, by email; 150 answers, all OK. Imported the same day (raw text
