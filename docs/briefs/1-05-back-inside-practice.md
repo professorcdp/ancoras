@@ -166,7 +166,13 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `node --test`: 205 tests, 205 pass, 0 fail; `node validate.mjs`: "anchors.json OK". The
   builder did not run a browser and named what it was unsure of (focus on return, layout at
   412px, dark theme): covered by the lead's checks below.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items; all 11 points met; the
+  practice.js flows traced by hand against the brief (copies, top-bar Back, look-back bar,
+  nothing graded, coming forward, peek rule, Discriminate lock, End session and Forms,
+  summary). Two other findings, to become issues: (1) keyboard focus is dropped when a
+  look-back view is shown (nothing gets focus; returning to live is fine), chore/later;
+  (2) the frozen copy keeps the feedback's `aria-live`, so a screen reader may re-read old
+  feedback each time a copy is shown, bug/later.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
