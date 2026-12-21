@@ -109,7 +109,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `✖ formsFocus: the picker shows the row verb plus its partner only when the partner is
   ticked`. One new test passes already (both verbs in the session: same answer as the old
   rule; it guards against over-filtering). Only test/session.test.mjs changed.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** d7602c4. Builder changed js/session.js (`formsFocus`), js/practice.js (`openForms`)
+  and js/picker.js (the row button passes the row's verb plus the boxes ticked at click
+  time), first try. Lead ran `node --test`: 161 tests, 161 pass, 0 fail; `node validate.mjs`:
+  "anchors.json OK". Test file unchanged since the tests commit.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
