@@ -113,7 +113,8 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   and js/picker.js (the row button passes the row's verb plus the boxes ticked at click
   time), first try. Lead ran `node --test`: 161 tests, 161 pass, 0 fail; `node validate.mjs`:
   "anchors.json OK". Test file unchanged since the tests commit.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items, no other findings. All
+  nine points met; test file unchanged since the tests commit; 161/161.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
