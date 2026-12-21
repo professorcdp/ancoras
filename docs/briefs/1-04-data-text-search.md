@@ -135,6 +135,12 @@ tables to what matches, in Portuguese or English, ignoring accents and capitals 
   `data-view.js` to import and call `filterByVerb`, which contradicts this brief (`draw()`
   uses `filterData`). The brief's point 7 was wrong to call that test unchanged. Fix: the
   test-writer updates those two assertions to `filterData`; the builder's code stays as is.
+- 2026-12-20, reviewer round 1, blocking: `filterData` must not throw for a chosen verb whose
+  value is not an object while a search is active. (1) Test-writer: add a failing case to the
+  malformed-data tests, e.g. `{verbs:{a:null}, anchors:[]}` with `{verb:'a', query:'zzz'}`,
+  and a non-object verb chosen with a query that matches its key (expected: no throw; the
+  verb may be listed only if its key matches or a matching anchor targets it). (2) Builder:
+  guard `v` in js/data-filter.js before reading `gloss` and `forms`.
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
@@ -152,7 +158,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   one try; it stopped at 188/189 on the old wiring test rather than add a dead call, which
   led to the brief correction above. Lead ran `node --test`: 189 tests, 189 pass, 0 fail;
   `node validate.mjs`: "anchors.json OK". Test file unchanged since 15c0f7f.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** Round 1 (2026-12-20): **BLOCKED**, one item. `filterData` throws when a
+  chosen verb's value is not an object and a search is active
+  (`filterData({verbs:{a:null}, anchors:[]}, {verb:'a', query:'zzz'})` → TypeError reading
+  'gloss', js/data-filter.js line 42), breaking point 6; `filterByVerb` does not throw there.
+  The malformed-data test missed it because it only chooses a well-formed verb. Points 1–5 and
+  7–10 met. Other finding: none new (the page-level crash for such a verb is already #44).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
