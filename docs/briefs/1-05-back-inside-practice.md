@@ -176,6 +176,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `node --test`: 205 tests, 205 pass, 0 fail; `node validate.mjs`: "anchors.json OK". The
   builder did not run a browser and named what it was unsure of (focus on return, layout at
   412px, dark theme): covered by the lead's checks below.
+- **Rework commit:** c781dee (js/practice.js only): a graded screen's record keys are now worked
+  out when the screen is left, from the answer given there; Transfer gives the cell's key,
+  plus the Meet anchor's targets only after a miss. Lead ran `node --check` on every js file
+  (all pass), `node --test`: 205/205, `node validate.mjs` OK. No new tests (DOM behaviour).
 - **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items; all 11 points met; the
   practice.js flows traced by hand against the brief (copies, top-bar Back, look-back bar,
   nothing graded, coming forward, peek rule, Discriminate lock, End session and Forms,
