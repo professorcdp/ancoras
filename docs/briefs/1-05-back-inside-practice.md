@@ -153,7 +153,14 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 3bf2612
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 2376452. Test-writer: 13 tests in test/trail.test.mjs (new), covering points 1–9.
+  Lead ran `node --test`: 205 tests, 192 pass, 13 fail, all new: eleven with
+  `ERR_MODULE_NOT_FOUND … js/trail.js`, one `ENOENT` reading js/trail.js, one because
+  practice.js has no trail import yet. A fourteenth test for point 10, pinned to the starting
+  commit's hash, was removed at the lead's request (it would fail after any later change to
+  js/session.js); point 10 is checked with `git diff` by the reviewer and the lead. The
+  behaviour inside practice.js (copies, peek rule, Discriminate lock, focus) has no tests:
+  it needs a DOM, so it rests on the reviewer's reading and the lead's browser checks.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
