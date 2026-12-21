@@ -36,7 +36,9 @@
   progress in localStorage, "ancoras.progress"; written against a localStorage-like object so
   test/store.test.mjs can use a fake). Pure, tested modules: `js/validate.js`,
   `js/grade.js`, `js/session.js`, `js/progress.js` (mastery rules, decision 0009),
-  `js/data-filter.js` (the Data view's verb filter, `filterByVerb`; used by `js/data-view.js`).
+  `js/data-filter.js` (the Data view's verb filter and text search, `filterByVerb`,
+  `filterData`, `foldText`; used by `js/data-view.js`), `js/trail.js` (the look-back trail behind
+  the Back button inside practice, decision 0021; used by `js/practice.js`).
   `js/audio.js` speaks pt-PT via speechSynthesis (decision 0010; voice choice is pure and
   tested); everything else calls only speak()/stop(), so recorded files can replace it.
   `validate.mjs` is the Node wrapper; `serve.mjs` the local server; `test/` holds the

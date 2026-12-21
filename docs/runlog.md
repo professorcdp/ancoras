@@ -577,5 +577,19 @@ new until Jim reports back from practising.
   BLOCKED (a crash on a chosen verb with a broken entry while searching), fixed, round 2 PASS
   by a fresh reviewer. Lead: checked in Chrome at 412×915 (dark) and 1280×800 (light).
   `node --test` 192/192. #48 closed.
-- Do not start Stage 2: the advisor and Jim design it first.
-- Next: slice 1-05 (Back inside practice steps, #49).
+- **Slice [1-05](briefs/1-05-back-inside-practice.md), merged as 514e398:** a "‹ Back" button inside
+  practice (decision 0021): a look-back trail of read-only copies with audio replay, Forward
+  back to the untouched live screen, no grading, no effect on progress; looking back at a
+  screen that showed the pending form marks that attempt "looked up". New pure js/trail.js.
+  Test-writer: 13 tests. Builder: first try. Reviewer: PASS; then the lead's browser check
+  found the brief's peek rule too broad for Transfer (an answer marked "looked up" after
+  looking at a screen that never showed the form); brief corrected, builder reworked, a fresh
+  reviewer PASS, check repeated and passed. `node --test` 205/205. #49 closed. Issues #61,
+  #62 (reviewer's findings) and #63 (no test loads the DOM modules). #21 left as it is, with
+  a comment: nothing overlapped.
+- **Stage 1 exit:** all five slices merged; report in [evidence/stage-1.md](evidence/stage-1.md).
+  The stage is closed only when Jim has read it and said so.
+- Waiting on Jim (DECISIONS-FOR-JIM.md): the Stage 1 assumptions, including whether the
+  phone's back gesture should look back. Also the GitHub purge ticket (25 more IDs to add).
+- Do not start Stage 2 (#50–#53, #13): the advisor and Jim design it first.
+- Next: Jim reads the Stage 1 report and tries the five changes on his Pixel.

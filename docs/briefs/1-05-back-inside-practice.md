@@ -1,7 +1,7 @@
 # Brief 1-05: A Back control inside practice steps
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/1-05-back-inside-practice
 
 ## Goal
@@ -218,5 +218,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
     one block (vir).
   - Dark theme screenshot looked at: the look-back bar has a dashed green border, the copy
     is dimmed with a bar down its left side; clear in light theme too (first pass).
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** #61 (focus dropped in a look-back view), #62 (aria-live kept in the copy), #63 (no test loads the DOM modules)
+- **Merged as:** 514e398 (2026-12-20). #49 closed.
