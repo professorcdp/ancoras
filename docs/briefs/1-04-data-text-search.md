@@ -158,6 +158,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   one try; it stopped at 188/189 on the old wiring test rather than add a dead call, which
   led to the brief correction above. Lead ran `node --test`: 189 tests, 189 pass, 0 fail;
   `node validate.mjs`: "anchors.json OK". Test file unchanged since 15c0f7f.
+- **Rework commits:** tests a066651 (3 tests for a non-object verb with a search; 2 failed with the
+  reviewer's TypeError, 1 guards the key-match rule) and code 363d38d (js/data-filter.js only:
+  `gloss` and `forms` are read only when the verb's value is an object). Lead ran `node --test`:
+  192 tests, 192 pass, 0 fail; `node validate.mjs` OK. Final tests commit for review: a066651.
 - **Reviewer verdict:** Round 1 (2026-12-20): **BLOCKED**, one item. `filterData` throws when a
   chosen verb's value is not an object and a search is active
   (`filterData({verbs:{a:null}, anchors:[]}, {verb:'a', query:'zzz'})` → TypeError reading
