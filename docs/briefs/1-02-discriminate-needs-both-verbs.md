@@ -120,7 +120,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   for real cells the two are the same value (`buildCells` sets `form` from that same lookup).
   Lead ran `node --test`: 155 tests, 155 pass, 0 fail; `node validate.mjs`: "anchors.json OK".
   Test file unchanged since the tests commit.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items. All 11 points met. The
+  reviewer compared old and new `discriminateItemsFor` output for every cell of every real
+  pair over 10 seeds (800 comparisons, 0 differences), so the `formAt(cell.verb)` change is
+  neutral on real data. One cosmetic note, no issue needed: the comment on the practice.js
+  call still says "empty: no confusion set (or no item)" and doesn't mention the new reason.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
