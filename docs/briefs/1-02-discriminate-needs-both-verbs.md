@@ -107,7 +107,13 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 4692fc3
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 6ccf05d. Test-writer: 10 new tests and one extended test (startBlocker's exact
+  message) in test/session.test.mjs; existing Discriminate tests changed only to pass the
+  session's verbs (helpers `itemsFor`, `itemsOf`, the `vimos` check, the interleave test).
+  Lead ran `node --test`: 155 tests, 144 pass, 11 fail, all the new ones, e.g.
+  `✖ sessionVerbsOf: distinct verbs in first-seen order`, `✖ Discriminate: with only vir in the
+  session, no vir cell gets items`, `✖ screenCount: vir alone with only Discriminate is 0`
+  (got 50). Only test/session.test.mjs changed.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
