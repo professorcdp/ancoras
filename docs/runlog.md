@@ -568,5 +568,14 @@ new until Jim reports back from practising.
   first). Builder: first try. Reviewer: PASS first round, no findings. Lead: checked in
   Chrome at 412×915 in vir-only and vir+ver sessions and on the home screen. `node --test`
   161/161. #46 closed.
+- **Slice [1-04](briefs/1-04-data-text-search.md), merged as 9a65df1:** a search box in the Data
+  page's filter bar: matches the Portuguese and English of anchors (any part of the text,
+  accents and capitals ignored), combines with the verb filter, "× Show all" clears both,
+  "No matches." when nothing fits. New pure `foldText` and `filterData` in js/data-filter.js.
+  Test-writer: 28 tests, then 3 more in rework. Builder stopped at one old test that
+  contradicted the brief (the lead's mistake; brief and test corrected). Reviewer: round 1
+  BLOCKED (a crash on a chosen verb with a broken entry while searching), fixed, round 2 PASS
+  by a fresh reviewer. Lead: checked in Chrome at 412×915 (dark) and 1280×800 (light).
+  `node --test` 192/192. #48 closed.
 - Do not start Stage 2: the advisor and Jim design it first.
-- Next: slice 1-04.
+- Next: slice 1-05 (Back inside practice steps, #49).

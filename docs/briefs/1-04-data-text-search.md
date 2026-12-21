@@ -1,7 +1,7 @@
 # Brief 1-04: Text search on the Data page
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/1-04-data-text-search
 
 ## Goal
@@ -180,5 +180,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   the dark theme (screenshot looked at). No sideways scroll (page width 412 = screen width).
   Box font size 16px. "× Show all" restored 15 verbs and 150 anchors and emptied the box and
   the select. At 1280×800, light theme: the bar is not sticky, one line, no sideways scroll.
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none (the reviewer's side note is already #44)
+- **Merged as:** 9a65df1 (2026-12-20). #48 closed.
