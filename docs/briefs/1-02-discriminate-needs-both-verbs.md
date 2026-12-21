@@ -1,7 +1,7 @@
 # Brief 1-02: Discriminate runs only when both verbs of a pair are in the session
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/1-02-discriminate-needs-both-verbs
 
 ## Goal
@@ -134,5 +134,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   (c) vir only with Discriminate as the only step: Start is off, "~0 screens", with the
   message "(nothing to practice: none of these cells has the chosen steps — Echo needs a
   question-and-answer anchor, Discriminate both verbs of a confusable pair)".
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none
+- **Merged as:** e1a7c16 (2026-12-20). #45 closed.

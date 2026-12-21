@@ -553,5 +553,13 @@ new until Jim reports back from practising.
   brief had missed a comment in js/progress.js; the lead fixed the brief). Reviewer: PASS
   first round, no findings. Lead: checked in Chrome at 412×915. `node --test` 145/145;
   `node validate.mjs` OK. #47 closed.
+- **Slice [1-02](briefs/1-02-discriminate-needs-both-verbs.md), merged as e1a7c16:** Discriminate
+  now runs only for cells whose verb and its confusable partner are both in the session (new
+  `sessionVerbsOf`; `discriminateItemsFor` takes the session's verbs and gives nothing
+  without them). Test-writer: 10 new tests and one extended, all failing first. Builder:
+  first try. Reviewer: PASS first round (old and new output identical for full pairs, 800
+  comparisons). Lead: in Chrome at 412×915, a vir-only session had no Discriminate screens,
+  vir+ver had 20, and vir with only Discriminate chosen cannot start. `node --test` 155/155.
+  #45 closed.
 - Do not start Stage 2: the advisor and Jim design it first.
-- Next: slice 1-02.
+- Next: slice 1-03.
