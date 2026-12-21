@@ -168,6 +168,8 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   'gloss', js/data-filter.js line 42), breaking point 6; `filterByVerb` does not throw there.
   The malformed-data test missed it because it only chooses a well-formed verb. Points 1–5 and
   7–10 met. Other finding: none new (the page-level crash for such a verb is already #44).
+  Round 2 (2026-12-20, a fresh reviewer): **PASS**. No blocking items, no other findings; the
+  round 1 block is fixed; all ten points met; test file unchanged since a066651; 192/192.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
