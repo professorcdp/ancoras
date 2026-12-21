@@ -170,6 +170,15 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   7–10 met. Other finding: none new (the page-level crash for such a verb is already #44).
   Round 2 (2026-12-20, a fresh reviewer): **PASS**. No blocking items, no other findings; the
   round 1 block is fixed; all ten points met; test file unchanged since a066651; 192/192.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** 2026-12-20, Chrome at 412×915 (phone, touch), local
+  server, separate browser profile, page reloaded after the rework commit. Typing `ja`: "7 of
+  150", first row "Já venho!", Verbs rows vir, ver, ir, pôr, trazer. `movie`: "1 of 150"
+  ("Já vimos esse filme."), Verbs shows only ver. Verb vir + `porto`: "1 of 150". `zzz`: "0 of
+  150", "No matches." shown, both sections hidden. The box kept focus after every keystroke.
+  Scrolled 3000px down: the bar stayed at the top (sticky, about 103px tall: the verb select
+  and the box on one line, "× Show all" and the count on the next), opaque over the tables in
+  the dark theme (screenshot looked at). No sideways scroll (page width 412 = screen width).
+  Box font size 16px. "× Show all" restored 15 verbs and 150 anchors and emptied the box and
+  the select. At 1280×800, light theme: the bar is not sticky, one line, no sideways scroll.
 - **Issues opened:**
 - **Merged as:**
