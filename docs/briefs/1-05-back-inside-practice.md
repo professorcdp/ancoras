@@ -161,7 +161,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   js/session.js); point 10 is checked with `git diff` by the reviewer and the lead. The
   behaviour inside practice.js (copies, peek rule, Discriminate lock, focus) has no tests:
   it needs a DOM, so it rests on the reviewer's reading and the lead's browser checks.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** e1c4f4e. Builder added js/trail.js and changed js/practice.js and style.css, first
+  try; js/main.js, js/session.js and the test file untouched (`git diff` empty). Lead ran
+  `node --test`: 205 tests, 205 pass, 0 fail; `node validate.mjs`: "anchors.json OK". The
+  builder did not run a browser and named what it was unsure of (focus on return, layout at
+  412px, dark theme): covered by the lead's checks below.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
