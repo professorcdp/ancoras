@@ -371,11 +371,11 @@ export function interleave(lists, keyOf, rng = Math.random, prevKey = null) {
 export function startBlocker({ ok, cells, steps, screens }) {
   if (!ok) return { reason: 'data', message: '' };
   if (!cells) return { reason: 'no-cells', message: '' };
-  if (!steps) return { reason: 'no-steps', message: '(tick at least one step)' };
+  if (!steps) return { reason: 'no-steps', message: '(choose at least one step)' };
   if (!screens) {
     return {
       reason: 'no-screens',
-      message: '(nothing to practise: none of these cells has the ticked steps — Echo needs a ' +
+      message: '(nothing to practice: none of these cells has the chosen steps — Echo needs a ' +
         'question-and-answer anchor, Discriminate a verb with a confusion set)',
     };
   }
@@ -383,7 +383,7 @@ export function startBlocker({ ok, cells, steps, screens }) {
 }
 
 // What the Forms panel shows for a screen (decision 0015): the verbs to show, each as its own
-// block, and the cells to highlight. `cells` are the cell(s) being practised or shown (e.g. an
+// block, and the cells to highlight. `cells` are the cell(s) being practiced or shown (e.g. an
 // echo pair's targets). The first cell's verb comes first, then its confusion set, then any
 // other verb among the cells. Nothing is highlighted when `highlight` is false (the picker).
 export function formsFocus(data, cells, { highlight = true } = {}) {

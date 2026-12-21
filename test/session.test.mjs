@@ -390,7 +390,7 @@ test('startBlocker: Start is off for bad data, no cells, no steps, or ~0 screens
   assert.equal(startBlocker({ ...go, steps: 0, screens: 0 }).reason, 'no-steps');
   const none = startBlocker({ ...go, screens: 0 });
   assert.equal(none.reason, 'no-screens');
-  assert.match(none.message, /nothing to practise/);
+  assert.match(none.message, /nothing to practice/);
 });
 
 test('~0 screens happens for real selections: Echo only for fazer, Discriminate only for dizer', () => {

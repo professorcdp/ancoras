@@ -119,7 +119,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
       const form = isObject(forms[t]) ? forms[t][person] : undefined;
       const key = cellKey(verb, t, person);
       if (typeof form !== 'string') return el('span', { class: 'sq none', title: `${verb} · ${tenseLabel(t)} · ${person}: no form` });
-      if (!byCell.has(key)) return el('span', { class: 'sq uncovered', title: `${key} (${form}): uncovered, not practised in v1` });
+      if (!byCell.has(key)) return el('span', { class: 'sq uncovered', title: `${key} (${form}): uncovered, not practiced in v1` });
       const status = cellStatus(p, key);
       const rec = cellRecord(p, key);
       return el('span', {
@@ -234,7 +234,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
       group.join(' + ')));
 
   $('picker').replaceChildren(el('div', {},
-    el('h2', {}, 'Practise'),
+    el('h2', {}, 'Practice'),
     legend,
     el('fieldset', {},
       el('legend', {}, 'Verbs'),

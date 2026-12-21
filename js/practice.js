@@ -187,7 +187,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         const nextBtn = el('button', { type: 'button', class: 'primary', onclick: ask }, 'Next');
         check.replaceWith(nextBtn);
         const retryNote = result !== CORRECT && item.attempt === 1
-          ? el('p', { class: 'muted' }, 'This one will come round again.') : null;
+          ? el('p', { class: 'muted' }, 'This one will come around again.') : null;
         feedback.className = `feedback ${result}`;
         const shown = step.feedback(cell, outcome);
         if (peeked) shown[0].append(' ', lookedUpTag()); // verdict line, e.g. "✓ Correct looked up"
@@ -406,7 +406,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
             el('td', { lang: 'pt-PT' }, el('b', {}, cell.form)),
             columns.map(([, key]) => status(key, i)), progressCell(cell)))))),
       el('div', { class: 'actions' },
-        el('button', { type: 'button', class: 'primary', onclick: onAgain }, 'Practise again'),
+        el('button', { type: 'button', class: 'primary', onclick: onAgain }, 'Practice again'),
         el('button', { type: 'button', onclick: onHome }, 'Home')),
     );
     setFocus(plan); // the session's verbs; nothing highlighted once finished

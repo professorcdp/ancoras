@@ -1,7 +1,7 @@
 # Brief 1-01: American English in visible text and English glosses
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/1-01-american-english
 
 ## Goal
@@ -57,6 +57,9 @@ no anchor goes back to "needs native check". Issue #47, decision 0019.
 - `js/practice.js`
 - `js/session.js`
 - `anchors.json` (the seven `en` values only)
+- `js/progress.js` (added by the lead 2026-12-20: only the word "practised" → "practiced" in the
+  comment on line 8, because judging point 1 scans whole files, comments included; the same
+  goes for the one comment in `js/session.js`)
 ### Read only (for reference)
 - `docs/decisions/0019-american-english.md`
 - `review/` (the review page; it has no British spelling, do not change it)
@@ -102,10 +105,29 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
-- **Tests commit:** (and the failing output, trimmed)
-- **Code commit:** (and the passing output, trimmed)
-- **Reviewer verdict:** (the round if reworked, and any findings)
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Started from commit:** 2430a23
+- **Tests commit:** fb34f93. Test-writer: 8 new tests in test/american-english.test.mjs (6
+  failing, 2 guards that pass before and after: all 150 anchors unchecked-flag false, and the
+  Portuguese fingerprint) and one changed line in test/session.test.mjs. Lead ran `node --test`:
+  145 tests, 138 pass, 7 fail, for the reasons given, e.g.
+  `✖ no visible file contains "practis" in any case`, `+ '(tick at least one step)' - '(choose
+  at least one step)'`, `+ "We've already seen that film." - "...that movie."`. Only the two
+  test files changed. Point 8 (seven changed lines) has no test: checked with `git diff`.
+- **Code commit:** ff19809. Builder changed index.html, js/picker.js, js/practice.js, js/session.js,
+  js/progress.js and anchors.json. First try left one failure (a "practised" in a js/progress.js
+  comment, a file the brief had not listed; the lead added it to the brief, 2nd try passed).
+  Lead ran `node --test`: 145 tests, 145 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
+  verbs, 150 anchors, 142 cells covered". Test files unchanged since the tests commit.
+  `git diff` of anchors.json: exactly seven changed lines, all `"en":` (point 8).
+- **Reviewer verdict:** PASS, first round (2026-12-20). No blocking items, no other findings.
+  All nine points met; the reviewer recomputed the Portuguese fingerprint from the starting
+  commit and got the value the guard test holds; `git diff fb34f93 -- test/` empty; 145/145.
+- **Checked by the lead, not the reviewer:** 2026-12-20, Chrome at 412×915 (phone, touch), local
+  server, in a separate browser profile so Jim's saved progress was not touched. Home heading
+  reads "Practice". Data page link reads "← Practice"; the seven anchors show the new glosses
+  (movie, over the weekend, neighbors, sick, the check, you guys, a ride); 150 rows, 0 "needs
+  native check" flags. A one-cell Transfer session (dar · present · eu): after a wrong answer
+  the note reads "This one will come around again."; the summary's button reads "Practice
+  again". No "practis" anywhere in the page text on any of these screens.
 - **Issues opened:**
 - **Merged as:**
