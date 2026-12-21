@@ -9,6 +9,8 @@ import {
   planPhases, runPhases, decideLeave, discriminateItemsFor, interleave, DISCRIMINATE_ITEMS,
   tallyDiscriminate, screenCount, startBlocker, formsFocus,
 } from '../js/session.js';
+import * as session from '../js/session.js';   // for sessionVerbsOf, so a missing export fails one test, not the file
+import { prepareCells } from '../js/session.js';
 
 const data = JSON.parse(readFileSync(new URL('../anchors.json', import.meta.url), 'utf8'));
 
@@ -246,7 +248,7 @@ test('decideLeave: from the summary, leave without asking', () => {
 
 // Discriminate (decision 0008).
 const cellsFor = verbs => buildCells(data, { ...defaultSelection(data), verbs }).cells;
-const itemsFor = verbs => cellsFor(verbs).map(c => ({ cell: c, items: discriminateItemsFor(data, c, rng(7)) }));
+const itemsFor = verbs => cellsFor(verbs).map(c => ({ cell: c, items: discriminateItemsFor(data, c, rng(7), verbs) }));
 
 test('Discriminate: never a "which verb?" item for a form shared within the set', () => {
   // Derived independently: every form that appears in two verbs of one confusion set.
@@ -298,7 +300,7 @@ test('Discriminate: a "which verb?" item names the verb its form belongs to', ()
       assert.ok(Object.values(data.verbs[it.answer].forms).flatMap(Object.values).includes(it.form));
     }
   }
-  const vimos = itemsFor(['vir']).find(x => x.cell.key === 'vir.pres.nós').items;
+  const vimos = itemsFor(['vir', 'ver']).find(x => x.cell.key === 'vir.pres.nós').items;
   assert.ok(vimos.filter(x => x.kind === 'verb').every(x => x.form === 'vemos'));
 });
 
@@ -310,7 +312,7 @@ test('Discriminate: verbs without a confusion set yield no items', () => {
 
 test('interleave: no cell twice in a row when avoidable, nothing lost', () => {
   for (let seed = 1; seed <= 30; seed++) {
-    const lists = cellsFor(['ter', 'estar']).slice(0, 6).map(c => discriminateItemsFor(data, c, rng(seed)));
+    const lists = cellsFor(['ter', 'estar']).slice(0, 6).map(c => discriminateItemsFor(data, c, rng(seed), ['ter', 'estar']));
     const out = interleave(lists, it => it.key, rng(seed), lists[0][0].key);
     assert.equal(out.length, lists.flat().length);
     assert.notEqual(out[0].key, lists[0][0].key);
@@ -320,7 +322,7 @@ test('interleave: no cell twice in a row when avoidable, nothing lost', () => {
 });
 
 // Which Discriminate items count toward a cell's mastery (#23).
-const itemsOf = key => itemsFor([key.split('.')[0]]).find(x => x.cell.key === key).items;
+const itemsOf = key => itemsFor(presets(data).find(p => p.includes(key.split('.')[0]))).find(x => x.cell.key === key).items;
 
 test('Discriminate counts: ver.pps.nós has no scored "which verb?" items, its "which form?" items are scored', () => {
   const items = itemsOf('ver.pps.nós');
@@ -391,6 +393,8 @@ test('startBlocker: Start is off for bad data, no cells, no steps, or ~0 screens
   const none = startBlocker({ ...go, screens: 0 });
   assert.equal(none.reason, 'no-screens');
   assert.match(none.message, /nothing to practice/);
+  assert.equal(none.message, '(nothing to practice: none of these cells has the chosen steps — ' +
+    'Echo needs a question-and-answer anchor, Discriminate both verbs of a confusable pair)');
 });
 
 test('~0 screens happens for real selections: Echo only for fazer, Discriminate only for dizer', () => {
@@ -429,4 +433,101 @@ test('formsFocus: the picker shows a verb with nothing highlighted; unknown verb
   assert.equal(f.highlight.size, 0);
   assert.deepEqual(formsFocus(data, [{ verb: 'nope' }]).verbs, []);
   assert.deepEqual(formsFocus(data, []).verbs, []);
+});
+
+// Discriminate needs both verbs of a pair in the session (#45, decision 0017).
+const virCells = () => cellsFor(['vir']);
+
+test('sessionVerbsOf: distinct verbs in first-seen order; a non-array gives []', () => {
+  assert.equal(typeof session.sessionVerbsOf, 'function');
+  assert.deepEqual(session.sessionVerbsOf([{ verb: 'vir' }, { verb: 'ver' }, { verb: 'vir' }]), ['vir', 'ver']);
+  assert.deepEqual(session.sessionVerbsOf(undefined), []);
+  assert.deepEqual(session.sessionVerbsOf('vir'), []);
+  assert.deepEqual(session.sessionVerbsOf([]), []);
+});
+
+test('Discriminate: with only vir in the session, no vir cell gets items; with vir+ver all do as before', () => {
+  assert.equal(virCells().length, 10);
+  for (const c of virCells()) {
+    assert.deepEqual(discriminateItemsFor(data, c, rng(7), ['vir']), [], c.key);
+    const both = discriminateItemsFor(data, c, rng(7), ['vir', 'ver']);
+    assert.equal(both.length, DISCRIMINATE_ITEMS, c.key);
+    assert.ok(both.every(it => it.options.length === 2), c.key);
+  }
+  const tu = virCells().find(c => c.key === 'vir.pres.tu');
+  assert.equal(discriminateItemsFor(data, tu, rng(7), ['vir', 'ver']).length, 5);
+});
+
+test('Discriminate: a call that forgets the session verbs, or passes a non-array, gets no items', () => {
+  for (const c of cellsFor(['vir', 'ver', 'ter', 'estar'])) {
+    assert.deepEqual(discriminateItemsFor(data, c, rng(7)), [], c.key);
+    assert.deepEqual(discriminateItemsFor(data, c, rng(7), undefined), [], c.key);
+    assert.deepEqual(discriminateItemsFor(data, c, rng(7), 'vir,ver'), [], c.key);
+    assert.deepEqual(discriminateItemsFor(data, c, rng(7), null), [], c.key);
+  }
+});
+
+test('Discriminate: verbs from different pairs (vir and ir) do not trigger it', () => {
+  for (const c of cellsFor(['vir', 'ir'])) {
+    assert.deepEqual(discriminateItemsFor(data, c, rng(7), ['vir', 'ir']), [], c.key);
+  }
+});
+
+test('Discriminate in a ter+estar+vir session: ter and estar cells get items, vir cells none', () => {
+  const prepared = prepareCells(data, cellsFor(['ter', 'estar', 'vir']), rng(7));
+  for (const c of prepared) {
+    if (c.verb === 'vir') assert.deepEqual(c.discriminate, [], c.key);
+    else assert.equal(c.discriminate.length, DISCRIMINATE_ITEMS, c.key);
+  }
+  assert.ok(prepared.some(c => c.verb === 'vir') && prepared.some(c => c.verb === 'estar'));
+});
+
+test('Discriminate: with a made-up set a:[b,c] and session a+b, nothing from c is ever shown', () => {
+  const forms = (x, y) => ({ pres: { eu: x, tu: y } });
+  const fake = { verbs: {
+    a: { confusion_set: ['b', 'c'], forms: forms('aeu', 'atu') },
+    b: { confusion_set: ['a', 'c'], forms: forms('beu', 'btu') },
+    c: { confusion_set: ['a', 'b'], forms: forms('ceu', 'ctu') },
+  } };
+  const allowed = new Set(['a', 'b', 'aeu', 'atu', 'beu', 'btu']);
+  let total = 0;
+  for (let seed = 1; seed <= 20; seed++) {
+    for (const person of ['eu', 'tu']) {
+      const items = discriminateItemsFor(fake, { verb: 'a', tense: 'pres', person, key: 'a' }, rng(seed), ['a', 'b']);
+      for (const it of items) {
+        total++;
+        assert.ok(it.options.every(o => allowed.has(o)), JSON.stringify(it));
+        assert.ok(allowed.has(it.form) || it.form === undefined, JSON.stringify(it));
+        assert.ok(allowed.has(it.answer), JSON.stringify(it));
+      }
+    }
+  }
+  assert.ok(total > 0, 'a and b together should still give items');
+});
+
+test('Discriminate: a session verb missing from the data does not make a pair', () => {
+  const c = virCells()[0];
+  assert.deepEqual(discriminateItemsFor(data, c, rng(7), ['vir', 'nope']), []);
+});
+
+test('screenCount: vir alone with only Discriminate is 0; vir+ver is still 100 Discriminate screens', () => {
+  const vir = cellsFor(['vir']);
+  assert.equal(screenCount(data, vir, ['discriminate']), 0);
+  assert.equal(screenCount(data, cellsFor(['vir', 'ver']), ['discriminate']), 100);
+  assert.equal(screenCount(data, cellsFor(['ter', 'estar', 'vir']), ['discriminate']), 100);
+});
+
+test('planPhases: a vir-only session has no discriminate phase, vir+ver has one', () => {
+  const phaseNames = cells => planPhases(prepareCells(data, cells, rng(7))).map(p => p.name);
+  assert.ok(!phaseNames(cellsFor(['vir'])).includes('discriminate'));
+  assert.ok(phaseNames(cellsFor(['vir', 'ver'])).includes('discriminate'));
+});
+
+test('js/practice.js imports sessionVerbsOf and passes it to discriminateItemsFor', () => {
+  const src = readFileSync(new URL('../js/practice.js', import.meta.url), 'utf8');
+  assert.match(src, /import\s*\{[^}]*\bsessionVerbsOf\b[^}]*\}\s*from\s*'\.\/session\.js'/);
+  const at = src.indexOf('discriminateItemsFor(data');
+  assert.ok(at >= 0);
+  const call = src.slice(at, src.indexOf(')', src.indexOf('sessionVerbsOf', at) + 1) + 1);
+  assert.match(call, /^discriminateItemsFor\(data,\s*cell,\s*[^,]+,\s*[^)]*sessionVerbsOf\(/);
 });

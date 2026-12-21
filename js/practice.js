@@ -11,7 +11,7 @@ import { cellRecord, cellStatus, isScored } from './progress.js';
 import {
   buildCells, pickMeetAnchor, pickTransfer, pickEchoAnchor, targetsIn, orderCells, requeue,
   splitOnForm, summarize, describeCells, tenseLabel, planPhases, runPhases,
-  discriminateItemsFor, interleave, tallyDiscriminate, PHASES, formsFocus,
+  discriminateItemsFor, sessionVerbsOf, interleave, tallyDiscriminate, PHASES, formsFocus,
 } from './session.js';
 
 const ACCENTS = ['á', 'à', 'â', 'ã', 'é', 'ê', 'í', 'ó', 'ô', 'õ', 'ú', 'ç'];
@@ -24,7 +24,8 @@ const targetCells = a => (Array.isArray(a?.targets) ? a.targets : []).filter(isO
 // `progress` is the store: every scored answer is recorded (and saved) as it happens.
 export function startSession(data, selection, { onHome, onAgain, progress }) {
   const notes = isObject(data.person_notes) ? data.person_notes : {};
-  const plan = buildCells(data, selection).cells.map(cell => {
+  const builtCells = buildCells(data, selection).cells;
+  const plan = builtCells.map(cell => {
     const meet = pickMeetAnchor(cell.anchors);
     const echo = pickEchoAnchor(cell, meet);
     const meetTargets = (Array.isArray(meet.targets) ? meet.targets : []).filter(isObject);
@@ -34,7 +35,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
       echo,
       recallTargets: meetTargets, // Recall grades every target of the Meet anchor
       echoTargets: echo ? targetsIn(echo, echo.turns[1]) : [], // Echo grades the answer's
-      discriminate: discriminateItemsFor(data, cell), // empty: no confusion set (or no item)
+      discriminate: discriminateItemsFor(data, cell, Math.random, sessionVerbsOf(builtCells)), // empty: no confusion set (or no item)
     };
   });
   const results = { recall: new Map(), echo: new Map(), transfer: new Map() }; // key -> grades

@@ -242,9 +242,10 @@ export function planPhases(cells, enabled = PHASES) {
 // Give each cell what the phase plan needs: its Meet anchor, Echo anchor and Discriminate
 // items. (Recall uses the Meet anchor even when Meet is switched off.)
 export function prepareCells(data, cells, rng = Math.random) {
+  const inSession = sessionVerbsOf(cells);
   return cells.map(cell => {
     const meet = pickMeetAnchor(cell.anchors);
-    return { ...cell, meet, echo: pickEchoAnchor(cell, meet), discriminate: discriminateItemsFor(data, cell, rng) };
+    return { ...cell, meet, echo: pickEchoAnchor(cell, meet), discriminate: discriminateItemsFor(data, cell, rng, inSession) };
   });
 }
 
@@ -292,9 +293,17 @@ export const DISCRIMINATE_ITEMS = 5;
 
 const formKey = f => String(f).normalize('NFC').toLowerCase();
 
-export function discriminateItemsFor(data, cell, rng = Math.random) {
+// The distinct verbs of a list of cells, in first-seen order (decision 0017).
+export function sessionVerbsOf(cells) {
+  return Array.isArray(cells) ? [...new Set(cells.map(c => c?.verb))] : [];
+}
+
+// Only verbs that are in the session (`sessionVerbs`) take part (decision 0017); without
+// that list there are no items.
+export function discriminateItemsFor(data, cell, rng = Math.random, sessionVerbs) {
+  if (!Array.isArray(sessionVerbs)) return [];
   const verbs = verbsOf(data);
-  const set = [cell.verb, ...list(verbs[cell.verb]?.confusion_set)]
+  const set = [cell.verb, ...list(verbs[cell.verb]?.confusion_set).filter(v => sessionVerbs.includes(v))]
     .filter((v, i, a) => v in verbs && a.indexOf(v) === i);
   if (set.length < 2) return [];
   const formAt = v => verbs[v]?.forms?.[cell.tense]?.[cell.person];
@@ -324,7 +333,7 @@ export function discriminateItemsFor(data, cell, rng = Math.random) {
     } else {
       items.push({
         kind, key: cell.key, counts: true, verb: cell.verb, gloss: verbs[cell.verb]?.gloss, tense: cell.tense,
-        person: cell.person, answer: cell.form, options: shuffle(choices, rng),
+        person: cell.person, answer: formAt(cell.verb), options: shuffle(choices, rng),
       });
     }
   }
@@ -376,7 +385,7 @@ export function startBlocker({ ok, cells, steps, screens }) {
     return {
       reason: 'no-screens',
       message: '(nothing to practice: none of these cells has the chosen steps — Echo needs a ' +
-        'question-and-answer anchor, Discriminate a verb with a confusion set)',
+        'question-and-answer anchor, Discriminate both verbs of a confusable pair)',
     };
   }
   return null;
