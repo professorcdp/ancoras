@@ -1,7 +1,7 @@
 # Brief 1-05: A Back control inside practice steps
 
 **Stage:** 1, quick fixes (decision 0020)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/1-05-back-inside-practice
 
 ## Goal
@@ -152,7 +152,7 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
+- **Started from commit:** 3bf2612
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
