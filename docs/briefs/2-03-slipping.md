@@ -1,7 +1,7 @@
 # Brief 2-03: slipping after a miss; dropping a level
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §2)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/2-03-slipping (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -116,6 +116,7 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   judging points met. The reviewer ran `node --test` (308/308) and `node validate.mjs` (OK),
   confirmed the tests were not changed after the tests commit, and judged the three changed
   older tests necessary and not weakened.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** none listed (rules only). After each helper the
+  lead checked which files changed and ran the whole suite.
 - **Issues opened:**
 - **Merged as:**
