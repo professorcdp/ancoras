@@ -828,3 +828,161 @@ test('buildCells with an empty keys list gives no cells (it does not fall back t
   const { cells } = buildCells(data, { ...defaultSelection(data), verbs: ['vir'], keys: [] });
   assert.deepEqual(cells, []);
 });
+
+// ---- Brief 2-08: the guardrail before confusable pairs ----
+const gr = {
+  FOOTHOLD_FORMS: session.FOOTHOLD_FORMS, hasFoothold: session.hasFoothold, guardrail: session.guardrail,
+  guardrailText: session.guardrailText, guardrailDrops: session.guardrailDrops,
+};
+const GUARD_STEPS = ['meet', 'recall', 'echo', 'discriminate', 'transfer'];
+const guardCells = (verbs, tenses = ['pres', 'pps'], persons = data.persons) =>
+  buildCells(data, { verbs, tenses, persons, steps: GUARD_STEPS }).cells;
+// Made-up saved progress: `levels` maps cell keys to a level.
+const guardProgress = levels => ({
+  version: 2, cells: Object.fromEntries(Object.entries(levels).map(([k, level]) => [k, { level }])),
+});
+const guardLevels = (verb, tense, level, persons = data.persons) =>
+  Object.fromEntries(persons.map(p => [`${verb}.${tense}.${p}`, level]));
+
+test('guardrail: FOOTHOLD_FORMS is 4', () => {
+  assert.equal(gr.FOOTHOLD_FORMS, 4);
+});
+
+test('hasFoothold: false with empty progress', () => {
+  assert.equal(gr.hasFoothold(data, { cells: {} }, 'vir', 'pres'), false);
+});
+
+test('hasFoothold: true with 4 of 5 forms at level 3 or above', () => {
+  const p = guardProgress(guardLevels('vir', 'pres', 3, data.persons.slice(0, 4)));
+  assert.equal(gr.hasFoothold(data, p, 'vir', 'pres'), true);
+  const q = guardProgress({ ...guardLevels('vir', 'pres', 4, data.persons.slice(0, 3)), 'vir.pres.eles': 5 });
+  assert.equal(gr.hasFoothold(data, q, 'vir', 'pres'), true);
+});
+
+test('hasFoothold: false with only 3 of 5 forms at level 3', () => {
+  const p = guardProgress(guardLevels('vir', 'pres', 3, data.persons.slice(0, 3)));
+  assert.equal(gr.hasFoothold(data, p, 'vir', 'pres'), false);
+});
+
+test('hasFoothold: level 2 does not count', () => {
+  const p = guardProgress({ ...guardLevels('vir', 'pres', 3, data.persons.slice(0, 3)), 'vir.pres.nós': 2, 'vir.pres.eles': 2 });
+  assert.equal(gr.hasFoothold(data, p, 'vir', 'pres'), false);
+});
+
+test('hasFoothold: a verb with one form in the tense (haver) has a foothold when that form is at level 3', () => {
+  assert.equal(gr.hasFoothold(data, guardProgress({ 'haver.pres.ele': 3 }), 'haver', 'pres'), true);
+  assert.equal(gr.hasFoothold(data, guardProgress({ 'haver.pres.ele': 2 }), 'haver', 'pres'), false);
+});
+
+test('hasFoothold: false for an unknown verb or tense', () => {
+  const p = guardProgress({ ...guardLevels('vir', 'pres', 5), 'nope.pres.eu': 5 });
+  assert.equal(gr.hasFoothold(data, p, 'nope', 'pres'), false);
+  assert.equal(gr.hasFoothold(data, p, 'vir', 'nope'), false);
+});
+
+test('guardrail: vir + ver in both tenses with empty progress gives one warning naming both tenses, keeping vir', () => {
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, guardCells(['vir', 'ver'])),
+    [{ pair: ['vir', 'ver'], tenses: ['pres', 'pps'], keep: 'vir' }]);
+});
+
+test('guardrail: no warning when only one verb of a pair is in the session', () => {
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, guardCells(['vir'])), []);
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, guardCells(['ver'])), []);
+});
+
+test('guardrail: no warning when vir is only in the present and ver only in the PPS', () => {
+  const cells = [...guardCells(['vir'], ['pres']), ...guardCells(['ver'], ['pps'])];
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, cells), []);
+});
+
+test('guardrail: no warning when either verb has a foothold in the tense, each way round', () => {
+  const cells = guardCells(['vir', 'ver'], ['pres']);
+  assert.deepEqual(gr.guardrail(data, guardProgress(guardLevels('vir', 'pres', 3)), cells), []);
+  assert.deepEqual(gr.guardrail(data, guardProgress(guardLevels('ver', 'pres', 3)), cells), []);
+});
+
+test('guardrail: no warning for verbs that are not a pair (vir + fazer)', () => {
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, guardCells(['vir', 'fazer'])), []);
+});
+
+test('guardrail: a foothold in one tense removes only that tense (vir steady in the present leaves pps)', () => {
+  const w = gr.guardrail(data, guardProgress(guardLevels('vir', 'pres', 3)), guardCells(['vir', 'ver']));
+  assert.equal(w.length, 1);
+  assert.deepEqual(w[0].tenses, ['pps']);
+  assert.deepEqual(w[0].pair, ['vir', 'ver']);
+});
+
+test('guardrail: keep is the verb with more progress in the warned tenses, counting forms outside the session', () => {
+  // ver has the higher levels (2 on all five forms, but only the eu cell is in the session)
+  const cells = guardCells(['vir', 'ver'], ['pres'], ['eu']);
+  const p = guardProgress({ ...guardLevels('ver', 'pres', 2), 'vir.pres.eu': 1 });
+  const w = gr.guardrail(data, p, cells);
+  assert.equal(w.length, 1);
+  assert.equal(w[0].keep, 'ver');
+});
+
+test('guardrail: keep sums only the warned tenses (progress in a tense that is not warned does not count)', () => {
+  // vir is steady in pres (so only pps is warned); ver has more in pps; vir's pres levels must not win
+  const p = guardProgress({ ...guardLevels('vir', 'pres', 5), ...guardLevels('ver', 'pps', 2) });
+  const w = gr.guardrail(data, p, guardCells(['vir', 'ver']));
+  assert.deepEqual(w[0].tenses, ['pps']);
+  assert.equal(w[0].keep, 'ver');
+});
+
+test('guardrail: equal progress keeps the first of the pair, whichever way the pair is selected', () => {
+  const p = guardProgress({ ...guardLevels('vir', 'pres', 2), ...guardLevels('ver', 'pres', 2) });
+  const w = gr.guardrail(data, p, guardCells(['ver', 'vir'], ['pres']));
+  assert.equal(w[0].keep, 'vir');
+  assert.deepEqual(w[0].pair, ['vir', 'ver']);
+  const w2 = gr.guardrail(data, { cells: {} }, guardCells(['pôr', 'poder'], ['pps']));
+  assert.deepEqual(w2, [{ pair: ['pôr', 'poder'], tenses: ['pps'], keep: 'pôr' }]);
+});
+
+test('guardrail: two pairs at once give two warnings in data.verbs order', () => {
+  const w = gr.guardrail(data, { cells: {} }, guardCells(['ser', 'ver', 'ir', 'vir']));
+  assert.deepEqual(w.map(x => x.pair), [['vir', 'ver'], ['ir', 'ser']]);
+  assert.deepEqual(w.map(x => x.keep), ['vir', 'ir']);
+});
+
+test('guardrail: an empty or missing cells list gives no warnings', () => {
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, []), []);
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, undefined), []);
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, null), []);
+});
+
+test('guardrailText: the line for one tense and for two tenses, word for word', () => {
+  assert.deepEqual(gr.guardrailText([{ pair: ['vir', 'ver'], tenses: ['pps'], keep: 'vir' }]).lines,
+    ['vir and ver are easy to mix up, and neither is steady yet in the PPS.']);
+  assert.deepEqual(gr.guardrailText([{ pair: ['vir', 'ver'], tenses: ['pres', 'pps'], keep: 'vir' }]).lines,
+    ['vir and ver are easy to mix up, and neither is steady yet in the present or the PPS.']);
+});
+
+test('guardrailText: the keep label for one, two and three warnings, word for word', () => {
+  const w = (a, b, keep) => ({ pair: [a, b], tenses: ['pres'], keep });
+  assert.equal(gr.guardrailText([w('vir', 'ver', 'vir')]).keepLabel, 'Practice vir only');
+  assert.equal(gr.guardrailText([w('vir', 'ver', 'vir'), w('ir', 'ser', 'ir')]).keepLabel, 'Practice vir and ir only');
+  assert.equal(gr.guardrailText([w('vir', 'ver', 'vir'), w('ir', 'ser', 'ir'), w('ter', 'estar', 'ter')]).keepLabel,
+    'Practice vir, ir and ter only');
+  assert.equal(gr.guardrailText([w('vir', 'ver', 'ver')]).keepLabel, 'Practice ver only');
+});
+
+test('guardrailDrops: gives the other verb of each pair', () => {
+  assert.deepEqual(gr.guardrailDrops([
+    { pair: ['vir', 'ver'], tenses: ['pres'], keep: 'vir' },
+    { pair: ['ir', 'ser'], tenses: ['pps'], keep: 'ser' },
+  ]), ['ver', 'ir']);
+  assert.deepEqual(gr.guardrailDrops([]), []);
+});
+
+test('guardrail: the progress and the cells passed in are not changed', () => {
+  const cells = guardCells(['vir', 'ver']);
+  const progress = guardProgress({ ...guardLevels('vir', 'pres', 2), 'ver.pps.eu': 1 });
+  const cellsBefore = JSON.stringify(cells);
+  const progressBefore = JSON.stringify(progress);
+  const warnings = gr.guardrail(data, progress, cells);
+  gr.guardrailText(warnings);
+  gr.guardrailDrops(warnings);
+  gr.hasFoothold(data, progress, 'vir', 'pres');
+  assert.equal(JSON.stringify(cells), cellsBefore);
+  assert.equal(JSON.stringify(progress), progressBefore);
+});
