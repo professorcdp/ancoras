@@ -135,7 +135,17 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** b62bbc5 (on stage-2)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 59d355a. Test-writer: `levelChanges` (8) and two "old code is gone" tests
+  in test/progress.test.mjs; `lookedUpNote` (3) and `tallyDiscriminate` (3 new, 1 updated)
+  in test/session.test.mjs; the new test/summary-levels.test.mjs (source checks of
+  js/practice.js and style.css); the `.reset-tag` guard in test/home-levels.test.mjs
+  replaced. Removed from test/progress.test.mjs, as the brief removes the functions: the
+  three "mastered" tests, the "existing cellStatus…" guard, one `cellStatus` assertion, and
+  the named imports. Only test files changed. Lead ran `node --test`: 384 tests, 356 pass,
+  28 fail, for the expected reasons (functions missing; the summary still says Progress,
+  streak, mastered; the old CSS still there). Point 5 (#40) is covered by the
+  `lookedUpNote([true, false])` test plus a loose source check; the lead's browser check
+  covers the screen.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
