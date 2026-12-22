@@ -999,3 +999,65 @@ test('the input progress is unchanged after the level 5 events', () => {
     }
   }
 });
+
+// ---- Brief 2-05: the words for a form's details (formDetails, formLabel, summarizeForms) ----
+const rec25 = (extra = {}) => ({ ...blankRecord(), ...extra });
+
+test('formDetails: a blank record (top 4) gives four plain "nothing yet" lines', () => {
+  assert.deepEqual(P.formDetails(blankRecord(), 4), [
+    'Level 0 of 4: New', 'Not yet right on its own', 'No misses', 'Never practiced',
+  ]);
+});
+
+test('formDetails: a level 3 form with one day says "1 day" (singular) and its last practice', () => {
+  const r = rec25({ level: 3, days: ['2026-12-01'], last: '2026-12-01' });
+  assert.deepEqual(P.formDetails(r, 5), [
+    'Level 3 of 5: On its own', 'Right on its own on 1 day, last 2026-12-01', 'No misses', 'Last practiced 2026-12-01',
+  ]);
+});
+
+test('formDetails: a level 4 slipping form with 3 days and misses in two steps, in the fixed step order', () => {
+  const r = rec25({
+    level: 4, slipping: '2026-12-10', days: ['2026-12-01', '2026-12-12', '2026-12-05'],
+    misses: { recall: 1, echo: 0, discriminate: 0, transfer: 2 }, lastMiss: '2026-12-10', last: '2026-12-12',
+  });
+  assert.deepEqual(P.formDetails(r, 5), [
+    'Level 4 of 5: Holding, slipping since 2026-12-10',
+    'Right on its own on 3 days, last 2026-12-12',
+    'Misses: 1 in Recall, 2 in Transfer, last 2026-12-10',
+    'Last practiced 2026-12-12',
+  ]);
+});
+
+test('formDetails: misses with no lastMiss leave out the ", last" part; all four steps are named in order', () => {
+  const r = rec25({ level: 2, misses: { recall: 3, echo: 1, discriminate: 2, transfer: 4 }, last: '2026-12-02' });
+  const lines = P.formDetails(r, 4);
+  assert.equal(lines[2], 'Misses: 3 in Recall, 1 in Echo, 2 in Discriminate, 4 in Transfer');
+  assert.equal(lines[0], 'Level 2 of 4: In a phrase');
+});
+
+test('formLabel: the name, a colon, the four lines joined by ". " and a final period', () => {
+  const r = rec25({ level: 3, days: ['2026-12-01'], last: '2026-12-01' });
+  assert.equal(
+    P.formLabel('vir · PPS · eu (vim)', r, 5),
+    'vir · PPS · eu (vim): Level 3 of 5: On its own. Right on its own on 1 day, last 2026-12-01. No misses. Last practiced 2026-12-01.',
+  );
+});
+
+test('summarizeForms: counts forms at their top level and slipping ones; no slipping part when none', () => {
+  assert.equal(P.summarizeForms([
+    { level: 4, top: 4, slipping: null }, { level: 5, top: 5, slipping: null }, { level: 3, top: 5, slipping: null },
+    { level: 2, top: 4, slipping: null },
+  ]), '2 of 4 forms at their top level');
+});
+
+test('summarizeForms: slipping forms are counted after a comma, and a slipping form at top still counts as at top', () => {
+  assert.equal(P.summarizeForms([
+    { level: 4, top: 4, slipping: '2026-12-10' }, { level: 3, top: 4, slipping: '2026-12-11' }, { level: 0, top: 4, slipping: null },
+  ]), '1 of 3 forms at their top level, 2 slipping');
+});
+
+test('summarizeForms: an empty list and a single form', () => {
+  assert.equal(P.summarizeForms([]), '0 of 0 forms at their top level');
+  assert.equal(P.summarizeForms([{ level: 4, top: 4, slipping: false }]), '1 of 1 forms at their top level');
+});
