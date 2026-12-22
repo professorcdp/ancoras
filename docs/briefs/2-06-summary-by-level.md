@@ -155,7 +155,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   style.css. Lead ran `node --test`: 384 tests, 384 pass, 0 fail; `node --check
   js/practice.js` OK; `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142
   cells covered". The builder did not open a browser.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 8 judging points met (4, 5 and 7
+  by reading the code). The reviewer ran `node --test` (384/384), `node --check
+  js/practice.js` and `node validate.mjs` (OK), and confirmed no test changed after the
+  tests commit. One other finding: in the Discriminate column `(+N looked up)` has no space
+  in front of it, so its spacing depends on the tag's margin (chore, later).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
