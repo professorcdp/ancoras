@@ -100,7 +100,14 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** f7e615d (on stage-2)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 20dc8d7. Test-writer: 44 new tests in test/progress.test.mjs, and three
+  existing tests changed because this brief makes them untrue (each marked "Changed by brief
+  2-03": a later-day Transfer now clears a mark; "a level never goes down" and "slipping is
+  never changed" are no longer true and were narrowed to one day of events). Only that file
+  changed. Lead ran `node --test`: 308 tests, 283 pass, 25 fail, for the expected reasons
+  (`slipping` never set, the level never drops, `isSlipping` missing). The new tests that
+  pass already are guards (no mark below level 3, looked-up answers, wrong retries, input
+  unchanged).
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
