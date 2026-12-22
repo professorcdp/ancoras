@@ -165,7 +165,16 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   that must stay (non-counting taps, looked-up events, old `cellStatus`). The test-writer
   read "a retry changes nothing more" as: a retry still sets `last` and level 1, which is
   what the brief's "every event that is not ignored" line says.
-- **Code commit:** (and the passing output, trimmed)
+- **Tests corrected:** 8abe91b. The builder's code passed 262 of 264 and the builder stopped at two
+  tests that contradicted the brief (it did not touch them). The lead read both and agreed:
+  (1) the 2-01 test "applyEvent on version 2 keeps the other fields…" still expected `last`
+  unchanged and no miss after a wrong tap; (2) the #64 blank-record test read the wrong
+  form, so it compared against an empty record. A fresh test-writer corrected only those two
+  tests in test/progress.test.mjs (the first now also checks `missDates`, `lastMiss`, `run`,
+  `slipping`, `holdFrom`; nothing weakened). The reviewer's "tests commit" is this one.
+- **Code commit:** e4263ef. Builder: changed only js/progress.js, js/session.js, js/practice.js.
+  Lead ran `node --test`: 264 tests, 264 pass, 0 fail; `node --check js/practice.js` OK;
+  `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered".
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
