@@ -316,7 +316,9 @@ test('a version 1 value that was refused before is still refused', () => {
   assert.match(validateProgress({ version: 1, cells: { a: { streak: -1, days: [], events: 0 } } }).error, /streak/);
 });
 
-test('applyEvent on version 2 keeps level, run, slipping and holdFrom, moves streak/days/events/last, counts a wrong tap as a miss', () => {
+// Changed by brief 2-03: a correct first-try Transfer on a later day now clears the mark, and a miss on a
+// level 3+ form now sets it. So slipping is no longer expected to stay '2026-10-02' (null, then '2026-10-10').
+test('applyEvent on version 2 keeps level, run and holdFrom, moves streak/days/events/last, counts a wrong tap as a miss', () => {
   const start = v2({ level: 4, streak: 2, days: ['2026-10-01'], events: 3, run: 1, slipping: '2026-10-02',
     holdFrom: '2026-10-01', misses: { recall: 1, echo: 2, discriminate: 3, transfer: 4 },
     missDates: ['2026-10-02'], last: '2026-10-05', lastMiss: '2026-10-02' });
@@ -324,7 +326,7 @@ test('applyEvent on version 2 keeps level, run, slipping and holdFrom, moves str
   const p = applyEvent(start, transfer('correct'), '2026-10-09');
   assert.deepEqual(start, copy);
   assert.equal(p.version, 2);
-  assert.deepEqual(p.cells[K], { ...copy.cells[K], streak: 3, days: ['2026-10-01', '2026-10-09'], events: 4, last: '2026-10-09' });
+  assert.deepEqual(p.cells[K], { ...copy.cells[K], streak: 3, days: ['2026-10-01', '2026-10-09'], events: 4, last: '2026-10-09', slipping: null });
   const q = applyEvent(p, tap('wrong'), '2026-10-10');
   assert.equal(q.cells[K].streak, 0);
   assert.equal(q.cells[K].level, 4);
@@ -333,7 +335,7 @@ test('applyEvent on version 2 keeps level, run, slipping and holdFrom, moves str
   assert.equal(q.cells[K].lastMiss, '2026-10-10');
   assert.equal(q.cells[K].last, '2026-10-10');
   assert.equal(q.cells[K].run, 1);
-  assert.equal(q.cells[K].slipping, '2026-10-02');
+  assert.equal(q.cells[K].slipping, '2026-10-10');
   assert.equal(q.cells[K].holdFrom, '2026-10-01');
   // a first answer on an empty cell gives a full version 2 record
   assert.deepEqual(applyEvent(emptyProgress(), transfer('correct'), '2026-10-09').cells[K],
@@ -519,7 +521,9 @@ test('looked-up events of every step, events without a key, and unknown steps ch
   for (const e of ignored) assert.equal(applyEvent(start, e, '2026-10-09'), start, JSON.stringify(e));
 });
 
-test('a level never goes down: a level 4 form keeps it after Meet, a wrong Recall and a wrong Transfer', () => {
+// Changed by brief 2-03: the title said a level never goes down; it can now, after a miss on a later day
+// while slipping. All events here are on one day, so the level still stays at 4.
+test('a level 4 form keeps it after Meet, a wrong Recall and a wrong Transfer on one day', () => {
   const start = { version: 2, cells: { [K]: { ...blankRecord(), level: 4, days: ['2026-10-01', '2026-10-04', '2026-10-09'], events: 3, streak: 3 } } };
   let p = at([{ key: K, step: 'meet' }], '2026-10-20', start);
   assert.equal(rec(p).level, 4);
@@ -569,23 +573,263 @@ test('a new form record from a blank start shares nothing with another blank rec
   assert.notEqual(a.missDates, b.missDates);
 });
 
-test('run, slipping and holdFrom are never changed and no event gives level 5', () => {
-  const base = { ...blankRecord(), level: 4, run: 2, slipping: '2026-10-01', holdFrom: '2026-09-01',
+// Changed by brief 2-03: slipping now moves (a miss sets it), so this keeps only run, holdFrom and "no level 5".
+// All events are on one day, so no drop happens.
+test('run and holdFrom are never changed by one day of events and no event gives level 5', () => {
+  const base = { ...blankRecord(), level: 4, run: 2, holdFrom: '2026-09-01',
     days: ['2026-10-01', '2026-10-04', '2026-10-09'] };
   let p = { version: 2, cells: { [K]: base } };
   const events = [{ key: K, step: 'meet' }, ev('recall', 'correct'), ev('echo', 'wrong'), transfer('correct'),
     transfer('wrong'), tap('correct'), tap('wrong'), tap('correct'), tap('correct'), tap('correct')];
-  events.forEach((e, i) => {
-    p = applyEvent(p, e, `2026-10-${10 + i}`);
+  for (const e of events) {
+    p = applyEvent(p, e, '2026-10-12');
     assert.equal(rec(p).run, 2);
-    assert.equal(rec(p).slipping, '2026-10-01');
     assert.equal(rec(p).holdFrom, '2026-09-01');
-    assert.ok(rec(p).level <= 4);
-    assert.equal(rec(p).last, `2026-10-${10 + i}`); // the event did take effect
-  });
+    assert.equal(rec(p).level, 4);
+    assert.equal(rec(p).last, '2026-10-12'); // the event did take effect
+  }
 });
 
 test('existing cellStatus and mastery still follow streak and days after the new events', () => {
   const p = at([{ key: K, step: 'meet' }, ev('recall', 'correct')]);
   assert.equal(cellStatus(p, K), 'new'); // no scored answer yet
+});
+
+// ---- Slipping and dropping (brief 2-03) ----
+
+const withRec = (fields, key = K) => ({ version: 2, cells: { [key]: { ...blankRecord(), ...fields } } });
+const D = n => `2026-10-${String(n).padStart(2, '0')}`;
+const DAYS4 = [D(1), D(5), D(9)]; // spans 8 days: level 4 evidence
+const form = (level, extra = {}) => withRec({
+  level, days: level >= 3 ? DAYS4 : [], ...(level === 5 ? { run: 3 } : {}), ...extra });
+const MISSES = {
+  recall: () => ev('recall', 'wrong'),
+  echo: () => ev('echo', 'almost'),
+  transfer: () => transfer('wrong'),
+  discriminate: () => tap('wrong'),
+};
+const snapshot = p => JSON.parse(JSON.stringify(p));
+
+for (const level of [3, 4, 5]) {
+  for (const [step, mk] of Object.entries(MISSES)) {
+    test(`a ${step} miss on a level ${level} form that is not slipping keeps the level and marks it slipping today`, () => {
+      const r = rec(applyEvent(form(level), mk(), D(10)));
+      assert.equal(r.level, level);
+      assert.equal(r.slipping, D(10));
+      assert.equal(r.misses[step], 1);
+      assert.deepEqual(r.days, DAYS4);
+    });
+  }
+}
+
+for (const level of [0, 1, 2]) {
+  for (const [step, mk] of Object.entries(MISSES)) {
+    test(`a ${step} miss on a level ${level} form does not mark it slipping`, () => {
+      const r = rec(applyEvent(form(level), mk(), D(10)));
+      assert.equal(r.slipping, null);
+      assert.equal(r.level, Math.max(level, 1));
+      assert.equal(r.misses[step], 1);
+    });
+  }
+}
+
+test('a miss on a level 2 form that is not slipping never drops it, even on a later day', () => {
+  let p = applyEvent(form(2), ev('recall', 'wrong'), D(10));
+  p = applyEvent(p, ev('recall', 'wrong'), D(12));
+  assert.equal(rec(p).level, 2);
+  assert.equal(rec(p).slipping, null);
+});
+
+test('a second miss on the same day as the mark changes neither level nor mark, but is counted', () => {
+  let p = applyEvent(form(4), transfer('wrong'), D(10));
+  p = applyEvent(p, ev('recall', 'wrong'), D(10));
+  p = applyEvent(p, tap('wrong'), D(10));
+  const r = rec(p);
+  assert.equal(r.level, 4);
+  assert.equal(r.slipping, D(10));
+  assert.equal(r.holdFrom, null);
+  assert.deepEqual(r.misses, { recall: 1, echo: 0, discriminate: 1, transfer: 1 });
+});
+
+test('a miss on a later day while slipping drops level 5 to 4: run back to 0, mark moves to that day', () => {
+  const start = form(5, { slipping: D(10), run: 3 });
+  const r = rec(applyEvent(start, tap('wrong'), D(12)));
+  assert.equal(r.level, 4);
+  assert.equal(r.run, 0);
+  assert.equal(r.slipping, D(12));
+  assert.equal(r.holdFrom, null);
+  assert.equal(r.misses.discriminate, 1);
+});
+
+test('a miss on a later day while slipping drops level 4 to 3: holdFrom and mark are that day', () => {
+  const r = rec(applyEvent(form(4, { slipping: D(10) }), ev('echo', 'wrong'), D(12)));
+  assert.equal(r.level, 3);
+  assert.equal(r.holdFrom, D(12));
+  assert.equal(r.slipping, D(12));
+  assert.deepEqual(r.days, DAYS4);
+});
+
+test('a miss on a later day while slipping drops level 3 to 2 and the mark goes', () => {
+  const r = rec(applyEvent(form(3, { slipping: D(10), days: [D(9)] }), transfer('wrong'), D(12)));
+  assert.equal(r.level, 2);
+  assert.equal(r.slipping, null);
+  assert.deepEqual(r.days, [D(9)]);
+});
+
+test('a drop from level 3 does not change run or holdFrom', () => {
+  const r = rec(applyEvent(form(3, { slipping: D(10), run: 1, holdFrom: D(2) }), transfer('wrong'), D(12)));
+  assert.equal(r.run, 1);
+  assert.equal(r.holdFrom, D(2));
+});
+
+test('a drop from level 4 does not change run', () => {
+  const r = rec(applyEvent(form(4, { slipping: D(10), run: 2 }), transfer('wrong'), D(12)));
+  assert.equal(r.run, 2);
+});
+
+test('a level 4 form goes to 3 and then 2 with two more later-day misses after the first mark', () => {
+  let p = applyEvent(form(4), transfer('wrong'), D(10));
+  assert.equal(rec(p).level, 4);
+  p = applyEvent(p, ev('recall', 'wrong'), D(11));
+  assert.equal(rec(p).level, 3);
+  assert.equal(rec(p).slipping, D(11));
+  p = applyEvent(p, ev('echo', 'wrong'), D(12));
+  assert.equal(rec(p).level, 2);
+  assert.equal(rec(p).slipping, null);
+});
+
+test('a correct first-try Transfer on a later day clears the mark; the day, level and streak still count', () => {
+  const start = form(4, { slipping: D(10), streak: 1, events: 5 });
+  const r = rec(applyEvent(start, transfer('correct'), D(11)));
+  assert.equal(r.slipping, null);
+  assert.equal(r.level, 4);
+  assert.deepEqual(r.days, [...DAYS4, D(11)]);
+  assert.equal(r.streak, 2);
+});
+
+test('a correct first-try Transfer on the same day as the mark does not clear it', () => {
+  let p = applyEvent(form(4), transfer('wrong'), D(10));
+  p = applyEvent(p, transfer('correct'), D(10));
+  assert.equal(rec(p).slipping, D(10));
+  assert.equal(rec(p).level, 4);
+});
+
+test('a form cleared by a later Transfer is marked fresh by the next miss, not dropped', () => {
+  let p = applyEvent(form(4, { slipping: D(10) }), transfer('correct'), D(11));
+  p = applyEvent(p, ev('recall', 'wrong'), D(12));
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).slipping, D(12));
+});
+
+test('on a later day, Meet, correct Recall or Echo, a Transfer retry and a correct tap leave the mark and level', () => {
+  const start = form(4, { slipping: D(10) });
+  const events = [
+    { key: K, step: 'meet' }, ev('recall', 'correct'), ev('echo', 'correct'),
+    transfer('correct', false), tap('correct'),
+  ];
+  for (const e of events) {
+    const r = rec(applyEvent(start, e, D(12)));
+    assert.equal(r.slipping, D(10), JSON.stringify(e));
+    assert.equal(r.level, 4, JSON.stringify(e));
+  }
+});
+
+test('looked-up answers of any kind leave a slipping form exactly as it was', () => {
+  const start = form(4, { slipping: D(10) });
+  for (const e of [
+    { ...transfer('correct'), lookedUp: true }, { ...transfer('wrong'), lookedUp: true },
+    { ...ev('recall', 'wrong'), lookedUp: true }, { ...ev('echo', 'wrong'), lookedUp: true },
+    { ...tap('wrong'), lookedUp: true },
+  ]) {
+    assert.deepEqual(applyEvent(start, e, D(12)), start, JSON.stringify(e));
+  }
+});
+
+test('a wrong retry in Recall, Echo or Transfer neither marks nor drops', () => {
+  const retries = [ev('recall', 'wrong', { firstAttempt: false }), ev('echo', 'almost', { firstAttempt: false }),
+    transfer('wrong', false)];
+  for (const e of retries) {
+    let r = rec(applyEvent(form(4), e, D(10)));
+    assert.equal(r.slipping, null, JSON.stringify(e));
+    assert.equal(r.level, 4);
+    r = rec(applyEvent(form(4, { slipping: D(10) }), e, D(12)));
+    assert.equal(r.slipping, D(10), JSON.stringify(e));
+    assert.equal(r.level, 4);
+  }
+});
+
+test('the worked example: drop from 4, Holding counts only days after holdFrom, days never shortened', () => {
+  let p = form(4);
+  p = applyEvent(p, transfer('wrong'), D(10));
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).slipping, D(10));
+  p = applyEvent(p, ev('recall', 'wrong'), D(10));
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).slipping, D(10));
+  p = applyEvent(p, tap('wrong'), D(12));
+  assert.equal(rec(p).level, 3);
+  assert.equal(rec(p).slipping, D(12));
+  assert.equal(rec(p).holdFrom, D(12));
+  p = applyEvent(p, transfer('correct'), D(13));
+  assert.equal(rec(p).slipping, null);
+  assert.equal(rec(p).level, 3);
+  assert.deepEqual(rec(p).days, [D(1), D(5), D(9), D(13)]);
+  p = applyEvent(p, transfer('correct'), D(15));
+  assert.equal(rec(p).level, 3);
+  p = applyEvent(p, transfer('correct'), D(20));
+  assert.equal(rec(p).level, 4);
+  assert.deepEqual(rec(p).days, [D(1), D(5), D(9), D(13), D(15), D(20)]);
+});
+
+test('after a drop from 3 to 2, one correct first-try Transfer gives level 3 again', () => {
+  let p = applyEvent(form(3, { days: [D(9)] }), transfer('wrong'), D(10));
+  p = applyEvent(p, transfer('wrong'), D(12));
+  assert.equal(rec(p).level, 2);
+  p = applyEvent(p, transfer('correct'), D(13));
+  assert.equal(rec(p).level, 3);
+  assert.equal(rec(p).slipping, null);
+});
+
+test('slipping on one form does not touch another form', () => {
+  const start = {
+    version: 2, cells: {
+      [K]: { ...blankRecord(), level: 4, days: DAYS4, slipping: D(10) },
+      'ver.pps.eu': { ...blankRecord(), level: 4, days: DAYS4 },
+    },
+  };
+  const p = applyEvent(start, transfer('wrong'), D(12));
+  assert.equal(rec(p).level, 3);
+  assert.equal(cellRecord(p, 'ver.pps.eu').level, 4);
+  assert.equal(cellRecord(p, 'ver.pps.eu').slipping, null);
+});
+
+test('isSlipping is true only when the mark is set, and false for an unknown form', () => {
+  assert.equal(typeof P.isSlipping, 'function');
+  assert.equal(P.isSlipping(form(4, { slipping: D(10) }), K), true);
+  assert.equal(P.isSlipping(form(4), K), false);
+  assert.equal(P.isSlipping(emptyProgress(), 'nope.pps.eu'), false);
+  assert.equal(P.isSlipping(undefined, K), false);
+});
+
+test('the input progress is unchanged after every kind of slipping event', () => {
+  const starts = [form(4), form(4, { slipping: D(10) }), form(5, { slipping: D(10) }), form(3, { slipping: D(10) })];
+  const events = [...Object.values(MISSES).map(m => m()), transfer('correct'), transfer('correct', false),
+    { key: K, step: 'meet' }, ev('recall', 'correct'), tap('correct')];
+  for (const s of starts) {
+    const copy = snapshot(s);
+    for (const e of events) {
+      for (const day of [D(10), D(12)]) {
+        applyEvent(s, e, day);
+        assert.deepEqual(s, copy, JSON.stringify(e));
+      }
+    }
+  }
+});
+
+test('a drop leaves the old record\'s arrays and objects separate from the new one', () => {
+  const start = form(4, { slipping: D(10) });
+  const next = applyEvent(start, transfer('wrong'), D(12));
+  assert.notEqual(rec(next).days, rec(start).days);
+  assert.notEqual(rec(next).misses, rec(start).misses);
+  assert.notEqual(rec(next).missDates, rec(start).missDates);
 });
