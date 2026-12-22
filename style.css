@@ -397,3 +397,9 @@ button.back-btn { padding: 4px 12px; font-size: 0.88rem; border-radius: 999px; }
 .trouble-list { list-style: none; margin: 0 0 10px; padding: 0; }
 .trouble-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 4px 0; overflow-wrap: anywhere; }
 .trouble-list .sq { flex: none; }
+
+/* Warning before mixing a confusable pair too early */
+.guard-box { margin: 8px 0 14px; padding: 10px 14px; border: 1px solid var(--sq-lv3); border-radius: 10px; background: var(--surface); color: var(--text, inherit); }
+.guard-box[hidden] { display: none; }
+.guard-box p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.guard-actions { display: flex; flex-wrap: wrap; gap: 8px; }

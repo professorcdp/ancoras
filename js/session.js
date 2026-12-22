@@ -463,3 +463,59 @@ export function answerEvent(cell, step, outcome, { firstAttempt, lookedUp } = {}
   }
   return { key: cell.key, step, result, firstAttempt, lookedUp };
 }
+
+// ---- Guardrail before confusable pairs (decision 0022 §5) ----
+
+// A verb has a foothold in a tense when at least this many of its forms there are at level 3+.
+export const FOOTHOLD_FORMS = 4;
+
+const formsOfTense = (data, verb, tense) => {
+  const f = verbsOf(data)[verb]?.forms?.[tense];
+  return isObject(f) ? Object.keys(f) : [];
+};
+
+export function hasFoothold(data, progress, verb, tense) {
+  const persons = formsOfTense(data, verb, tense);
+  const k = persons.filter(p => levelOf(progress, cellKey(verb, tense, p)) >= 3).length;
+  return persons.length > 0 && k >= Math.min(FOOTHOLD_FORMS, persons.length);
+}
+
+// Warnings for a session's cells: { pair: [first, second], tenses, keep }, one per pair.
+export function guardrail(data, progress, cells) {
+  const inSession = list(cells);
+  if (!inSession.length) return [];
+  const verbs = verbsOf(data);
+  const order = Object.keys(verbs);
+  const tenseKeys = isObject(data?.tenses) ? Object.keys(data.tenses) : [];
+  const warnings = [];
+  for (const first of order) {
+    for (const second of list(verbs[first]?.confusion_set)) {
+      if (order.indexOf(second) <= order.indexOf(first)) continue;
+      if (!list(verbs[second]?.confusion_set).includes(first)) continue;
+      const tenses = tenseKeys.filter(t =>
+        inSession.some(c => c.verb === first && c.tense === t) &&
+        inSession.some(c => c.verb === second && c.tense === t) &&
+        !hasFoothold(data, progress, first, t) && !hasFoothold(data, progress, second, t));
+      if (!tenses.length) continue;
+      const sum = verb => tenses.reduce((total, t) => total +
+        formsOfTense(data, verb, t).reduce((s, p) => s + levelOf(progress, cellKey(verb, t, p)), 0), 0);
+      warnings.push({ pair: [first, second], tenses, keep: sum(second) > sum(first) ? second : first });
+    }
+  }
+  return warnings;
+}
+
+export function guardrailText(warnings) {
+  const ws = list(warnings);
+  const names = ws.map(w => w.keep);
+  const joined = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names.join('');
+  return {
+    lines: ws.map(w => `${w.pair[0]} and ${w.pair[1]} are easy to mix up, and neither is steady yet in the ` +
+      `${w.tenses.map(tenseLabel).join(' or the ')}.`),
+    keepLabel: `Practice ${joined} only`,
+  };
+}
+
+export function guardrailDrops(warnings) {
+  return list(warnings).map(w => (w.keep === w.pair[0] ? w.pair[1] : w.pair[0]));
+}
