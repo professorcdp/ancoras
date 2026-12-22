@@ -1,7 +1,7 @@
 # Brief 2-02: answers earn levels 0 to 4; misses and dates are saved
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §1 to §3)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/2-02-levels-0-to-4 (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -154,7 +154,7 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
+- **Started from commit:** a698608 (on stage-2)
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
