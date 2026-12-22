@@ -1,7 +1,7 @@
 # Brief 2-06: the session summary shows levels; "looked up" per attempt
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §4; issues #28, #40, #65)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/2-06-summary-by-level (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -134,7 +134,7 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
+- **Started from commit:** b62bbc5 (on stage-2)
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
