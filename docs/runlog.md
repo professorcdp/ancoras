@@ -660,7 +660,17 @@ new until Jim reports back from practising.
   `tenseComplete` in js/session.js. Test-writer: 29 tests, two older ones adjusted. Builder:
   first try. Reviewer: PASS first round, no findings. `node --test` 337/337. The rules for
   #50 and #51 are now complete; the screens still show the old three states.
-- **Browser checks owed at the stage exit** (the browser tool will not connect): slice 2-02's
-  saved-value check (listed in its Record).
+- **Slice [2-05](briefs/2-05-grid-by-level.md), merged into `stage-2` as aa70e55:** the home grid is
+  colored by level (`lv0`–`lv5`) with a dot for slipping; the grid is one button per verb
+  that opens a panel of large form buttons, and tapping a form says its level, days and
+  misses in words (`formDetails`, `formLabel`, `summarizeForms` in js/progress.js); "✓ tense"
+  means complete; new legend and Steps note. Test-writer: 24 tests (new
+  test/home-levels.test.mjs reads the source). Builder: first try. Reviewer: PASS first
+  round; side findings #65, #66, #67. Lead: checked in headless Chrome at 412×915 light and
+  dark, and 1280×800. `node --test` 361/361. #29 is done on `stage-2` (close it at the exit).
+- **Browser checks:** the browser tool will not connect, so the lead drives headless Chrome
+  with a small script kept outside the repo (throwaway profile, local server on another
+  port). Still owed: slice 2-02's saved-value check (listed in its Record); do it with
+  slice 2-06's check.
 - Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
-- Next: slice 2-05 (grid colored by level, tap a square for details; #52, #29), from `stage-2`.
+- Next: slice 2-06 (session summary by level; #28, #40, #65), from `stage-2`.

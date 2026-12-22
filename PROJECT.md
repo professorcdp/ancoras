@@ -54,10 +54,11 @@ calls, accounts/backend/sync/analytics, extra tenses in v1, or speech recognitio
 and §11) and being built with /lead on the `stage-2` branch.** It reaches `main`, and so the
 live site, only at the stage exit: do not push Stage 2 work to `main` before then, and start
 slice branches from `stage-2`. Slices 2-01 (saved progress version 2, conversion of old
-progress) 2-02 (levels 0–4, misses and dates), 2-03 (slipping) and 2-04 (level 5) are merged into
-`stage-2`: the rules are done, the screens still show the old three states. Next is 2-05
-(the grid by level). Jim said on 2026-12-22 to carry on through the stage without stopping between
-slices. Browser checks are owed at the stage exit (the browser tool would not connect).
+progress) 2-02 (levels 0–4, misses and dates), 2-03 (slipping), 2-04 (level 5) and 2-05 (the home
+grid by level) are merged into `stage-2`. Next is 2-06 (the session summary by level), then
+2-07 (trouble list) and 2-08 (guardrail). Jim said on 2026-12-22 to carry on through the stage without stopping between
+slices. Browser checks are done by the lead with headless Chrome driven by a script (the browser
+tool would not connect); slice 2-02's check is still owed.
 The slice list is in the runlog entry of 2026-12-21. One note is open in
 DECISIONS-FOR-JIM.md (details the lead filled in). Stage 3 is not to be started. The GitHub
 Support purge request was sent 2026-12-19 (one commit address; 25 more IDs to add by replying

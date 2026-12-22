@@ -178,4 +178,4 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   screen reader.
 - **Issues opened:** #65 (unused color variables), #66 (panel width on laptops), #67 (details
   re-shown after refresh).
-- **Merged as:**
+- **Merged as:** aa70e55, into `stage-2`. `node --test` 361/361 before merging.
