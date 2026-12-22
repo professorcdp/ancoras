@@ -732,3 +732,8 @@ new until Jim reports back from practising.
 - Later the same day Jim went through "Stage 2 details the lead filled in" and said to leave
   all of them as built; the note is moved to Answered. Nothing is open in DECISIONS-FOR-JIM.md.
 - Next: Jim's check on his phone and his word to close the stage; then #13 or #68.
+
+## 2026-12-22: Stage 2 closed (fifth /lead chat)
+- Jim said to consider Stage 2 closed. **Stage 2 is closed** (report: docs/evidence/stage-2.md).
+- Jim gave the go-ahead for #68 (session summary on phones) as one small slice:
+  docs/briefs/p-02-summary-level-on-phones.md.
