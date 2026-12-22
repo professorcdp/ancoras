@@ -1,7 +1,7 @@
 # Brief 2-05: the home grid shows levels; tap it for level, days and misses in words
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §4; issues #52, #29)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/2-05-grid-by-level (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -161,6 +161,21 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   taller, pushing down the neighboring verb: to be looked at in the browser check (bug,
   next, if it looks wrong); (3) `refresh()` re-shows the tapped form's details, so a screen
   reader may re-read them after a session or an import (chore, later).
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Checked by the lead, not the reviewer:** done 2026-12-22 in headless Chrome driven by a
+  script (the browser tool would not connect), throwaway profile, local server, made-up
+  version 2 progress covering levels 0 to 5, a slipping form and three complete tenses.
+  At 412×915 (touch), light and dark: the legend reads "New, Met, In a phrase, On its own,
+  Holding, Contrast-proof, slipping, uncovered"; the six colors are told apart in both
+  themes and the slipping form carries a dot; "✓ PPS" shows for ver and ir and "✓ present"
+  for fazer, and for no other tense; the page is not wider than the screen (412 of 412);
+  the grid button reads "Levels for vir: 1 of 10 forms at their top level, 1 slipping";
+  tapping it opens the panel with ten form buttons, each 44 px high, and the hint; tapping
+  *vim* shows "Level 4 of 5: Holding, slipping since 2026-12-18 / Right on its own on 3
+  days, last 2026-12-10 / Misses: 1 in Recall, 2 in Transfer, last 2026-12-18 / Last
+  practiced 2026-12-18"; opening ver's grid leaves one panel open; a second tap closes it;
+  no errors in the console. At 1280×800 the panel works but is one column wide with a gap
+  beside it (#66). `node --check js/picker.js` passes. Not checked: a real phone, and a
+  screen reader.
+- **Issues opened:** #65 (unused color variables), #66 (panel width on laptops), #67 (details
+  re-shown after refresh).
 - **Merged as:**
