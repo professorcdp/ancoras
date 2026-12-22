@@ -168,7 +168,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   verbs, 150 anchors, 142 cells covered". Builder's stated assumptions: a blocked read of
   the old key is reported as `blocked`, like the new key; `isHolding` ignores repeated
   dates; `misses` keeps only the four known steps.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 11 judging points met. The
+  reviewer ran `node --test` (225/225) and `node validate.mjs` (OK), confirmed the tests were
+  not changed after the tests commit, and found no data-loss path (the old key is never
+  written). One other finding: `applyEvent` builds the new record with a shallow copy, so it
+  shares its `misses` object and `missDates` list with the input; harmless today, but slice
+  2-02 must not change them in place (chore, next).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
