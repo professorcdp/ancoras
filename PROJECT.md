@@ -53,8 +53,10 @@ calls, accounts/backend/sync/analytics, extra tenses in v1, or speech recognitio
 (docs/evidence/stage-1.md). **Stage 2 (learning core) is designed (decision 0022, SPEC.md §8
 and §11) and being built with /lead on the `stage-2` branch.** It reaches `main`, and so the
 live site, only at the stage exit: do not push Stage 2 work to `main` before then, and start
-slice branches from `stage-2`. Slice 2-01 (saved progress version 2, conversion of old
-progress) is merged into `stage-2`; next is 2-02 (levels 0–4, misses and dates; covers #64).
+slice branches from `stage-2`. Slices 2-01 (saved progress version 2, conversion of old
+progress) and 2-02 (levels 0–4, misses and dates) are merged into `stage-2`; next is 2-03
+(slipping). Jim said on 2026-12-22 to carry on through the stage without stopping between
+slices. Browser checks are owed at the stage exit (the browser tool would not connect).
 The slice list is in the runlog entry of 2026-12-21. One note is open in
 DECISIONS-FOR-JIM.md (details the lead filled in). Stage 3 is not to be started. The GitHub
 Support purge request was sent 2026-12-19 (one commit address; 25 more IDs to add by replying

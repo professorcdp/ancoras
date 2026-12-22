@@ -185,5 +185,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   and read the saved value (Meet gives level ≥ 1 and `last`; first-try Recall level 2;
   first-try Transfer level 3 with today in `days`; a wrong first try adds a miss; a
   looked-up answer changes nothing).
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none. #64 (from slice 2-01) is fixed here and closed.
+- **Merged as:** 32659d8, into `stage-2`. `node --test` 264/264 before merging.

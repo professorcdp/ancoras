@@ -636,6 +636,18 @@ new until Jim reports back from practising.
   in Node (made-up practice), because the browser tool would not connect. Still to do at the
   stage exit: a real export from the live site in a browser, imported into the new version;
   and Jim imports his own export.
+- 2026-12-22: Jim said to carry on through Stage 2 without stopping between slices (stop at
+  the stage exit, a blocking question, or a stuck slice).
+- **Slice [2-02](briefs/2-02-levels-0-to-4.md), merged into `stage-2` as 32659d8:** `applyEvent`
+  now sets the level (Met from Meet or any answer; In a phrase from a first-try Recall or
+  Echo; On its own from a first-try Transfer; Holding from `isHolding`), saves misses per
+  step, `missDates`, `last`, `lastMiss`, and copies everything (#64 fixed, closed). New
+  `LEVELS`, `levelOf`; new pure `answerEvent` in js/session.js (Recall and Echo are judged
+  on the form's own grade); js/practice.js records Meet, Recall and Echo events. Nothing the
+  learner sees changed. Test-writer: 39 tests; the builder stopped at two tests that
+  contradicted the brief, a fresh test-writer corrected them. Reviewer: PASS first round, no
+  findings. `node --test` 264/264.
+- **Browser checks owed at the stage exit** (the browser tool will not connect): slice 2-02's
+  saved-value check (listed in its Record).
 - Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
-- Next: slice 2-02 (levels 0–4, misses and dates, Meet events), from `stage-2`. Its brief
-  must cover #64.
+- Next: slice 2-03 (slipping and drops), from `stage-2`.
