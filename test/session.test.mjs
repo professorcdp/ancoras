@@ -636,3 +636,104 @@ test('js/practice.js does not record a Meet event from the look-back copy', () =
   const count = (src.match(/step:\s*'meet'/g) || []).length;
   assert.equal(count, 1, 'exactly one place records a meet event');
 });
+
+// ---- topLevel and tenseComplete (brief 2-04) ----
+
+const PAIR_VERBS = ['vir', 'ver', 'ir', 'ser', 'ter', 'estar', 'pôr', 'poder'];
+const formsOf = (verb, tense) => Object.keys(data.verbs[verb].forms[tense]);
+const progressWith = (verb, tense, levelFor) => ({
+  version: 2,
+  cells: Object.fromEntries(formsOf(verb, tense).map(p => [`${verb}.${tense}.${p}`, { level: levelFor(p) }])),
+});
+
+test('topLevel is 5 for the form of a pair verb that Discriminate can score, and 4 otherwise, for every real form', () => {
+  assert.equal(typeof session.topLevel, 'function');
+  let seen = 0;
+  for (const [verb, v] of Object.entries(data.verbs)) {
+    for (const [tense, persons] of Object.entries(v.forms)) {
+      for (const person of Object.keys(persons)) {
+        const pairVerb = PAIR_VERBS.includes(verb);
+        const ppsIrSer = tense === 'pps' && (verb === 'ir' || verb === 'ser');
+        const expected = pairVerb && !ppsIrSer ? 5 : 4;
+        assert.equal(session.topLevel(data, verb, tense, person), expected, `${verb}.${tense}.${person}`);
+        seen++;
+      }
+    }
+  }
+  assert.ok(seen >= 70);
+});
+
+test('topLevel: the homograph vimos is 5 for both vir present nós and ver PPS nós', () => {
+  assert.equal(session.topLevel(data, 'vir', 'pres', 'nós'), 5);
+  assert.equal(session.topLevel(data, 'ver', 'pps', 'nós'), 5);
+});
+
+test('topLevel is 4 for all ten ir and ser PPS forms and for every form of the verbs without a partner', () => {
+  for (const verb of ['ir', 'ser']) for (const p of formsOf(verb, 'pps')) assert.equal(session.topLevel(data, verb, 'pps', p), 4);
+  for (const verb of ['fazer', 'dizer', 'querer', 'saber', 'trazer', 'dar', 'haver']) {
+    for (const t of Object.keys(data.verbs[verb].forms)) {
+      for (const p of formsOf(verb, t)) assert.equal(session.topLevel(data, verb, t, p), 4, `${verb}.${t}.${p}`);
+    }
+  }
+});
+
+test('topLevel gives the same answer on repeated calls', () => {
+  for (const [verb, tense, person] of [['vir', 'pres', 'nós'], ['ir', 'pps', 'eu'], ['ter', 'pps', 'tu'], ['fazer', 'pres', 'eu']]) {
+    const first = session.topLevel(data, verb, tense, person);
+    for (let i = 0; i < 30; i++) assert.equal(session.topLevel(data, verb, tense, person), first);
+  }
+});
+
+test('topLevel is 4 for an unknown verb, tense or person', () => {
+  assert.equal(session.topLevel(data, 'nope', 'pres', 'eu'), 4);
+  assert.equal(session.topLevel(data, 'vir', 'nope', 'eu'), 4);
+  assert.equal(session.topLevel(data, 'vir', 'pres', 'nope'), 4);
+  assert.equal(session.topLevel(data, 'vir', 'pres', undefined), 4);
+});
+
+test('tenseComplete is false with empty progress, for any verb and tense', () => {
+  assert.equal(typeof session.tenseComplete, 'function');
+  for (const verb of Object.keys(data.verbs)) {
+    for (const t of Object.keys(data.verbs[verb].forms)) {
+      assert.equal(session.tenseComplete(data, { version: 2, cells: {} }, verb, t), false, `${verb}.${t}`);
+    }
+  }
+});
+
+test('tenseComplete for a pair verb is true only when all five forms are at level 5', () => {
+  assert.equal(session.tenseComplete(data, progressWith('vir', 'pres', () => 5), 'vir', 'pres'), true);
+  assert.equal(session.tenseComplete(data, progressWith('vir', 'pres', () => 4), 'vir', 'pres'), false);
+  assert.equal(session.tenseComplete(data, progressWith('ter', 'pps', p => (p === 'eles' ? 4 : 5)), 'ter', 'pps'), false);
+  assert.equal(session.tenseComplete(data, progressWith('ter', 'pps', p => (p === 'eu' ? 3 : 5)), 'ter', 'pps'), false);
+});
+
+test('tenseComplete for ir PPS is true when all five forms are at level 4, false when one is at 3', () => {
+  assert.equal(session.tenseComplete(data, progressWith('ir', 'pps', () => 4), 'ir', 'pps'), true);
+  assert.equal(session.tenseComplete(data, progressWith('ir', 'pps', p => (p === 'tu' ? 3 : 4)), 'ir', 'pps'), false);
+  // but ir present, which can reach 5, needs 5
+  assert.equal(session.tenseComplete(data, progressWith('ir', 'pres', () => 4), 'ir', 'pres'), false);
+});
+
+test('tenseComplete for fazer present is true at level 4 and false when one form is one level short', () => {
+  assert.equal(session.tenseComplete(data, progressWith('fazer', 'pres', () => 4), 'fazer', 'pres'), true);
+  assert.equal(session.tenseComplete(data, progressWith('fazer', 'pres', p => (p === 'nós' ? 3 : 4)), 'fazer', 'pres'), false);
+});
+
+test('tenseComplete for haver is true when its one form in that tense is at level 4', () => {
+  for (const t of Object.keys(data.verbs.haver.forms)) {
+    assert.equal(session.tenseComplete(data, progressWith('haver', t, () => 4), 'haver', t), true, t);
+    assert.equal(session.tenseComplete(data, progressWith('haver', t, () => 3), 'haver', t), false, t);
+  }
+});
+
+test('tenseComplete is false for an unknown verb or tense, even with matching progress', () => {
+  const p = { version: 2, cells: { 'nope.pres.eu': { level: 5 }, 'vir.nope.eu': { level: 5 } } };
+  assert.equal(session.tenseComplete(data, p, 'nope', 'pres'), false);
+  assert.equal(session.tenseComplete(data, p, 'vir', 'nope'), false);
+});
+
+test('tenseComplete looks only at that verb and tense', () => {
+  const p = progressWith('vir', 'pres', () => 5);
+  assert.equal(session.tenseComplete(data, p, 'vir', 'pps'), false);
+  assert.equal(session.tenseComplete(data, p, 'ver', 'pres'), false);
+});
