@@ -158,7 +158,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `startBlocker` in `syncPractice`). Two new tests pass already and are guards. The source
   checks pin that `update()` hides the box and that the existing `syncPractice` and
   `setVerbs` names stay; behavior on screen is the lead's browser check.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** f68da74. Builder: first try; changed only js/session.js, js/picker.js and
+  style.css. Test files unchanged since the tests commit. Lead ran `node --test` on the
+  final files: 439 tests, 439 pass, 0 fail; `node --check js/picker.js` OK;
+  `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". The
+  builder did not open a browser.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
