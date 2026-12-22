@@ -137,7 +137,13 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 504fe39 (main, 2026-12-22)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 590de51. The test-writer added 5 tests named "p-02: …" to
+  test/summary-levels.test.mjs and renamed the old "last column is headed Level" test to "the
+  summary table has a Level header and no Progress header" (its check unchanged). Lead ran
+  `node --test`: 444 tests, 439 pass, 5 fail, the five new ones: Level header not between Form
+  and the step columns; `levelCell(cell)` not between the Form cell and the step cells; no
+  `class: 'level'` / `lv-name` span; no `table.summary td.level` rule; no `' '` child before
+  the looked-up tag. Only the test file changed.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
