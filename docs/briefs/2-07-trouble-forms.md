@@ -128,7 +128,14 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** be5aa00 (on stage-2)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 1fb6420. Test-writer: 24 new tests, all appended (12 "trouble list" in
+  test/progress.test.mjs, 5 "buildCells with keys" in test/session.test.mjs, 7 "trouble
+  section" source checks in test/home-levels.test.mjs); no existing test changed. Only those
+  three files changed. Lead ran `node --test`: 408 tests, 384 pass, 24 fail, all the new
+  ones, for the expected reasons (`troubleForms`, `troubleReason` and the constants missing;
+  `buildCells` ignores `keys`; the picker has no such section). The test-writer notes two
+  source checks are loose (the disabled button; "no `save(` near the button"): the reviewer
+  reads the code for those and the lead's browser check covers the behavior.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
