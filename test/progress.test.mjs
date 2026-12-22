@@ -316,7 +316,7 @@ test('a version 1 value that was refused before is still refused', () => {
   assert.match(validateProgress({ version: 1, cells: { a: { streak: -1, days: [], events: 0 } } }).error, /streak/);
 });
 
-test('applyEvent on version 2 keeps the other fields, moves streak/days/events, returns version 2', () => {
+test('applyEvent on version 2 keeps level, run, slipping and holdFrom, moves streak/days/events/last, counts a wrong tap as a miss', () => {
   const start = v2({ level: 4, streak: 2, days: ['2026-10-01'], events: 3, run: 1, slipping: '2026-10-02',
     holdFrom: '2026-10-01', misses: { recall: 1, echo: 2, discriminate: 3, transfer: 4 },
     missDates: ['2026-10-02'], last: '2026-10-05', lastMiss: '2026-10-02' });
@@ -324,14 +324,20 @@ test('applyEvent on version 2 keeps the other fields, moves streak/days/events, 
   const p = applyEvent(start, transfer('correct'), '2026-10-09');
   assert.deepEqual(start, copy);
   assert.equal(p.version, 2);
-  assert.deepEqual(p.cells[K], { ...copy.cells[K], streak: 3, days: ['2026-10-01', '2026-10-09'], events: 4 });
+  assert.deepEqual(p.cells[K], { ...copy.cells[K], streak: 3, days: ['2026-10-01', '2026-10-09'], events: 4, last: '2026-10-09' });
   const q = applyEvent(p, tap('wrong'), '2026-10-10');
   assert.equal(q.cells[K].streak, 0);
   assert.equal(q.cells[K].level, 4);
-  assert.deepEqual(q.cells[K].misses, { recall: 1, echo: 2, discriminate: 3, transfer: 4 });
+  assert.deepEqual(q.cells[K].misses, { recall: 1, echo: 2, discriminate: 4, transfer: 4 });
+  assert.deepEqual(q.cells[K].missDates, ['2026-10-02', '2026-10-10']);
+  assert.equal(q.cells[K].lastMiss, '2026-10-10');
+  assert.equal(q.cells[K].last, '2026-10-10');
+  assert.equal(q.cells[K].run, 1);
+  assert.equal(q.cells[K].slipping, '2026-10-02');
+  assert.equal(q.cells[K].holdFrom, '2026-10-01');
   // a first answer on an empty cell gives a full version 2 record
   assert.deepEqual(applyEvent(emptyProgress(), transfer('correct'), '2026-10-09').cells[K],
-    { ...BLANK, streak: 1, days: ['2026-10-09'], events: 1 });
+    { ...BLANK, level: 3, streak: 1, days: ['2026-10-09'], events: 1, last: '2026-10-09' });
 });
 
 // ---- Levels 0 to 4, misses and dates (brief 2-02) ----
@@ -555,7 +561,7 @@ test('applyEvent leaves its input unchanged, including after a miss, and shares 
 
 test('a new form record from a blank start shares nothing with another blank record (#64)', () => {
   const a = rec(at([transfer('wrong'), { key: K, step: 'meet' }]));
-  const b = rec(at([transfer('wrong', true, 'ver.pps.eu'), { key: 'ver.pps.eu', step: 'meet' }]));
+  const b = cellRecord(at([transfer('wrong', true, 'ver.pps.eu'), { key: 'ver.pps.eu', step: 'meet' }]), 'ver.pps.eu');
   assert.equal(a.last, '2026-10-09');
   assert.equal(b.last, '2026-10-09');
   assert.notEqual(a.days, b.days);
