@@ -1,7 +1,7 @@
 # Brief 2-01: saved progress, version 2 (format, conversion, new storage key)
 
 **Stage:** 2, learning core (SPEC.md §8 and §11 "Stages after v1"; decision 0022)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/2-01-progress-v2-format (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -154,7 +154,7 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
+- **Started from commit:** f54edb5 (on stage-2)
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
