@@ -150,7 +150,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `node --test`: 444 tests, 444 pass, 0 fail; `node --check js/practice.js` OK; `node
   validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". Only those two
   files changed; the test file is unchanged since the tests commit.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items and no other findings. All 8 judging
+  points met. The reviewer ran `node --test` (444/444), `node --check js/practice.js` and
+  `node validate.mjs` (OK), and confirmed the test file is unchanged since the tests commit
+  and that the only change to an existing test is the rename.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
