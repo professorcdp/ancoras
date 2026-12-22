@@ -1,7 +1,7 @@
 # Brief 2-02: answers earn levels 0 to 4; misses and dates are saved
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §1 to §3)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/2-02-levels-0-to-4 (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -179,6 +179,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   judging points met. The reviewer ran `node --test` (264/264), `node validate.mjs` (OK) and
   `node --check js/practice.js` (OK), confirmed the code commit did not touch the tests, and
   judged the two corrected tests stricter than before, not weaker.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** `node --check js/practice.js` passes. **The
+  browser check was not done:** the browser tool would not connect (two tries on 2026-12-21,
+  one on 2026-12-22). As the brief allows, it moves to the stage exit: run a short session
+  and read the saved value (Meet gives level ≥ 1 and `last`; first-try Recall level 2;
+  first-try Transfer level 3 with today in `days`; a wrong first try adds a miss; a
+  looked-up answer changes nothing).
 - **Issues opened:**
 - **Merged as:**
