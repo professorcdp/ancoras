@@ -162,4 +162,4 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   tags from slice 2-06 for the first time: "On its own ↓ from Holding" and "In a phrase ↓
   from On its own, no longer slipping". Not checked: the empty-session case (#69), a real phone.
 - **Issues opened:** #69 ("Practice these" with no screens; to be fixed in slice 2-08).
-- **Merged as:**
+- **Merged as:** a239138, into `stage-2`. `node --test` 408/408 before merging.

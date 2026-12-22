@@ -679,8 +679,16 @@ new until Jim reports back from practising.
   Chrome at 412×915; the saved values matched, which also settles slice 2-02's owed check.
   New issue #68 (summary layout on phones). `node --test` 384/384. #28 and #40 are done on
   `stage-2` (close them at the exit).
+- **Slice [2-07](briefs/2-07-trouble-forms.md), merged into `stage-2` as a239138:** a "Giving you
+  trouble" box on the home screen (new pure `troubleForms`, `troubleReason`: slipping first,
+  then 2 or more misses in the last 14 days, 8 at most) with "Practice these", which starts
+  a session of exactly those forms (`buildCells` takes `selection.keys`) without touching
+  the remembered selection. Test-writer: 24 tests. Builder: first try. Reviewer: PASS first
+  round; side finding #69 ("Practice these" can start with no screens; planned for 2-08).
+  Lead: checked in headless Chrome at 412×915. `node --test` 408/408.
 - **Browser checks:** the browser tool will not connect, so the lead drives headless Chrome
   with a small script kept outside the repo (throwaway profile, local server on another
   port). Nothing is owed now.
 - Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
-- Next: slice 2-07 ("Giving you trouble" list and "Practice these"; #52), from `stage-2`.
+- Next: slice 2-08 (guardrail before confusable pairs, #53; also #69), from `stage-2`; then the
+  stage exit.
