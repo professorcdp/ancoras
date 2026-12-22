@@ -1,0 +1,145 @@
+# Brief p-02: session summary on phones, Level column in view (#68)
+
+**Stage:** between stages (leftover from Stage 2, slice 2-06; issue #68, priority next)
+**Status:** in progress
+**Branch:** slice/p-02-summary-level-on-phones
+
+## Goal
+On a phone, the session summary shows each form's Level without scrolling sideways: the Level
+column sits right after Form, and its change tags may drop onto a line below the level name.
+In the Discriminate column, "(+N looked up)" is separated from what comes before it by a real
+space.
+
+## Facts
+- The app is a static page: plain HTML, CSS and JavaScript modules, no build step, no
+  dependencies. Tests run with `node --test` (every file in `test/`). American English in
+  page text, comments and docs.
+- The summary screen is built by `summary()` in `js/practice.js` (about lines 439–496). Today
+  its table (`table.summary`, inside `div.scroll`) has the columns, in this order:
+  **Cell, Form, Recall, Echo, Discriminate, Transfer, Level**. The header row is
+
+  ```js
+  el('th', { scope: 'col' }, 'Cell'), el('th', { scope: 'col' }, 'Form'),
+  columns.map(([name]) => el('th', { scope: 'col' }, name)), el('th', { scope: 'col' }, 'Level')
+  ```
+
+  and each body row is
+
+  ```js
+  el('td', { lang: 'pt-PT' }, cueText(cell)),
+  el('td', { lang: 'pt-PT' }, el('b', {}, cell.form)),
+  columns.map(([, key]) => status(key, i)), levelCell(cell)
+  ```
+
+- The Level cell is built by `levelCell` inside `summary()`:
+
+  ```js
+  return el('td', { title: formLabel(`${cueText(cell)} ${cell.form}`, rec, top) }, LEVELS[rec.level], ...tags);
+  ```
+
+  `LEVELS[rec.level]` is the level's name (for example "In a phrase", "On its own"); `tags`
+  are spans with class `lv-tag-good` or `lv-tag-warn` (for example "↑ from In a phrase",
+  "slipping").
+- `el(tag, attrs, ...children)` in `js/dom.js` flattens arrays of children, skips `null`
+  and turns strings into text.
+- In `style.css`:
+
+  ```css
+  table.summary { width: auto; min-width: min(100%, 420px); background: transparent; }
+  table.summary th, table.summary td { padding: 6px 14px 6px 0; white-space: nowrap; }
+  .mastered-tag, .lv-tag-good, .lv-tag-warn { margin-left: 6px; padding: 1px 7px; border-radius: 10px; font-size: 0.75rem; white-space: nowrap; }
+  ```
+
+  Every cell is `nowrap`, so at phone width (412 px) the table is wider than the screen and
+  the last column, Level, is off-screen until the learner scrolls sideways.
+- In the Discriminate column the cell is built like this:
+
+  ```js
+  return el('td', { class: style }, scored.total ? `${scored.right}/${scored.total}` : '—',
+    practice.total ? el('span', { class: 'practice-tag' }, ` (+${practice.right}/${practice.total} practice)`) : null,
+    looked.total ? el('span', { class: 'looked-tag' }, `(+${looked.total} looked up)`) : null);
+  ```
+
+  The practice note starts with a space; the looked-up note does not, so the cell's text
+  reads "2/3(+1 looked up)" (to a screen reader, or when copied) and the gap on screen comes
+  only from the tag's margin. `.looked-tag` is a pill with a background, so the space must
+  go **outside** the pill, not inside its text.
+- Existing tests read the source of `js/practice.js` and `style.css` as text
+  (`test/summary-levels.test.mjs`, from brief 2-06). One of them is titled "the summary
+  table's last column is headed Level, not Progress"; Level is no longer the last column
+  after this slice, so that test's title (and, if needed, its check) must be brought up to
+  date. No test loads `js/practice.js` as a module (it needs a browser), so the new tests
+  also read the source.
+
+### What to build
+1. **Column order.** Cell, Form, **Level**, Recall, Echo, Discriminate, Transfer, in the
+   header row and in every body row. Same at every screen width. Nothing else about the
+   cells changes (same text, same `title`, same tags).
+2. **Level cell may wrap.** The Level `td` gets the class `level`. The level's name is
+   wrapped in `el('span', { class: 'lv-name' }, LEVELS[rec.level])`, followed by the tags as
+   now. In `style.css`: `table.summary td.level` has `white-space: normal`, and `.lv-name`
+   has `white-space: nowrap`, so the name never breaks in the middle and the tags (already
+   `nowrap` each) may drop to the next line when there is no room.
+3. **The space.** In the Discriminate cell, when the looked-up tag is shown it is preceded
+   by a separate `' '` text child (for example `looked.total ? [' ', el('span', ...)] : null`).
+   The tag's own text stays exactly `(+N looked up)`, with no leading space. No space is
+   added when there is no tag.
+
+## Files it may touch
+### Tests (test-writer)
+- test/summary-levels.test.mjs
+### Code (builder)
+- js/practice.js
+- style.css
+### Read only (for reference)
+- js/dom.js, js/progress.js, js/session.js
+- docs/briefs/2-06-summary-by-level.md
+
+## Out of scope
+- Stacking the summary table into cards on phones, or hiding any column.
+- Any change to the step columns' wording, the other tags (`almost-tag`, the typed steps'
+  looked-up tag), the level rules, or what is saved.
+- The home screen, the Forms panel, the Data page.
+- Other open issues (#66, #67, #62, #61 and the rest).
+
+## How it will be judged
+1. In `js/practice.js`, the summary's header row lists `'Level'` after `'Form'` and before
+   the step columns (`columns.map(...)`); no header comes after the step columns.
+2. In each body row, `levelCell(cell)` comes after the Form cell and before
+   `columns.map(([, key]) => status(key, i))`.
+3. The Level `td` has class `level`, keeps its `title` from `formLabel(...)`, and holds the
+   level name in a span with class `lv-name`, followed by the change tags.
+4. `style.css` gives `table.summary td.level` `white-space: normal` and `.lv-name`
+   `white-space: nowrap`. The existing `table.summary th, table.summary td` rule still makes
+   the other cells `nowrap`.
+5. In the Discriminate cell, the looked-up tag is preceded by a separate `' '` child that is
+   there only when the tag is; the tag's text is still `(+${looked.total} looked up)` with
+   no leading space.
+6. The test from brief 2-06 about the Level header no longer says Level is the last column,
+   and still checks that there is a Level header and no Progress header. No other existing
+   test is weakened or removed.
+7. `node --test` passes in full; `node --check js/practice.js` and `node validate.mjs` are OK.
+8. Only the files listed above are changed.
+
+## Done or checked by the lead
+- **Browser check at phone size.** In headless Chrome at 412×915, play a session through to
+  the summary with at least one form whose level changed. Evidence: the measured right edge
+  of the Level column is inside the screen with the page not scrolled sideways, for every
+  row; the level names are on one line; the Discriminate cell's text has a space before
+  "(+N looked up)" when that tag appears. Also a look at laptop width (1280) that the table
+  still reads well.
+
+**Blocks this slice:** any point above not met; a failing, fake or weakened test; a file changed outside the lists above; a security, privacy or data-loss risk; a secret in the code.
+
+## Rework
+Filled in by the lead only if the reviewer blocked the slice: the blocking items, and who fixes each.
+
+## Record
+Filled in by the lead as each step finishes, and committed each time, not at the end.
+- **Started from commit:** 504fe39 (main, 2026-12-22)
+- **Tests commit:** (and the failing output, trimmed)
+- **Code commit:** (and the passing output, trimmed)
+- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Issues opened:**
+- **Merged as:**
