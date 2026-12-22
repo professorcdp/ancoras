@@ -128,3 +128,14 @@ test('p-02: "(+N looked up)" is preceded by its own space, present only with the
   assert.match(joined, /looked\.total\s*\?\s*\[\s*' ',\s*el\('span',\s*\{\s*class:\s*'looked-tag'\s*\}/);
   assert.match(joined, /\]\s*:\s*null/);
 });
+
+// Brief p-02, rework round 1: a browser only breaks a line at a space, so each change tag
+// needs its own ' ' text child before it.
+
+test('p-02: in the Level cell every change tag is preceded by a separate space child', () => {
+  const start = code.indexOf('const levelCell');
+  const cellCode = code.slice(start, code.indexOf('const rows', start));
+  assert.ok(start > -1, 'levelCell not found');
+  assert.match(cellCode, /const tags\s*=\s*levelChanges\([^\n]*\.map\(\s*\w+\s*=>\s*\[\s*' ',\s*el\('span'/,
+    'tags are not built as [\' \', el(\'span\', ...)] pairs');
+});
