@@ -1,7 +1,7 @@
 # Brief 2-08: a warning before mixing a confusable pair too early
 
 **Stage:** 2, learning core (SPEC.md §5; decision 0022 §5; issues #53, #69)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/2-08-pair-guardrail (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -147,7 +147,7 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
+- **Started from commit:** d214f56 (on stage-2)
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
