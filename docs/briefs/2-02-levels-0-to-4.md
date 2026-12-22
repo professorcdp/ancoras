@@ -175,7 +175,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
 - **Code commit:** e4263ef. Builder: changed only js/progress.js, js/session.js, js/practice.js.
   Lead ran `node --test`: 264 tests, 264 pass, 0 fail; `node --check js/practice.js` OK;
   `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered".
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items and no other findings; all 14
+  judging points met. The reviewer ran `node --test` (264/264), `node validate.mjs` (OK) and
+  `node --check js/practice.js` (OK), confirmed the code commit did not touch the tests, and
+  judged the two corrected tests stricter than before, not weaker.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
