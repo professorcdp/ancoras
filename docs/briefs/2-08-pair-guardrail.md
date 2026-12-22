@@ -1,7 +1,7 @@
 # Brief 2-08: a warning before mixing a confusable pair too early
 
 **Stage:** 2, learning core (SPEC.md §5; decision 0022 §5; issues #53, #69)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/2-08-pair-guardrail (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -167,6 +167,21 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   points met (9 and 10 by reading js/picker.js). The reviewer ran `node --test` (439/439),
   `node --check js/picker.js` and `node validate.mjs` (OK), and confirmed no test changed
   after the tests commit.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Checked by the lead, not the reviewer:** done 2026-12-22 in headless Chrome driven by a
+  script, throwaway profile, local server, 412×915 touch, light and dark. Empty progress,
+  the "vir + ver" preset, Start: the box showed "Before you mix these / vir and ver are easy
+  to mix up, and neither is steady yet in the present or the PPS. / It usually goes better
+  to get one steady on its own first." with "Practice vir only" and "Go ahead anyway", and
+  no session started; the page was not wider than the screen. Ticking a checkbox hid the
+  box; so did a preset button. "Go ahead anyway" started "Meet · 1 of 20" with vir and ver
+  still selected. "Practice vir only" started "Meet · 1 of 10"; the remembered selection
+  then held vir only, and after a reload only vir was ticked. With only Discriminate chosen,
+  "Practice vir only" did not start: Start was disabled with the "nothing to practice"
+  message. With made-up progress giving ver a foothold in both tenses, Start began the
+  session with no box; with a foothold only in the present, the box named only the PPS.
+  With two slipping forms from the pair, "Practice these" started "Meet · 1 of 2" with no
+  box. #69: with only Discriminate chosen and one slipping fazer form, "Practice these" was
+  disabled with the "nothing to practice" message beside it, and enabled again with
+  Transfer. No console errors. Not checked: a real phone, a screen reader.
+- **Issues opened:** none. #69 (from slice 2-07) is fixed here and closed.
 - **Merged as:**
