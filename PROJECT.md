@@ -48,21 +48,17 @@ calls, accounts/backend/sync/analytics, extra tenses in v1, or speech recognitio
 - ~~Where to host once it works~~ Resolved 2026-10-10: GitHub Pages (decision 0011); since 2026-10-11 https://professorcdp.github.io/ancoras/ (decision 0012)
 
 ## Current status
-2026-12-21: v1 is complete (M0–M5) and live at https://professorcdp.github.io/ancoras/
-(BUSINESS, decision 0012). Stage 1 (quick fixes) is built, live and closed
-(docs/evidence/stage-1.md). **Stage 2 (learning core) is designed (decision 0022, SPEC.md §8
-and §11) and being built with /lead on the `stage-2` branch.** It reaches `main`, and so the
-live site, only at the stage exit: do not push Stage 2 work to `main` before then, and start
-slice branches from `stage-2`. Slices 2-01 (saved progress version 2, conversion of old
-progress) 2-02 (levels 0–4, misses and dates), 2-03 (slipping), 2-04 (level 5), 2-05 (the home
-grid by level), 2-06 (the session summary by level), 2-07 (the trouble list) and 2-08 (the
-pair guardrail) are merged into `stage-2`: all eight slices are done and the stage exit is
-checked (report: docs/evidence/stage-2.md; 439 tests). **It is not published:** `stage-2` is
-merged into `main` only on Jim's go-ahead (asked in DECISIONS-FOR-JIM.md; the steps are in
-the runlog). The Transfer sentences (#13) are not started. Jim said on 2026-12-22 to carry on through the stage without stopping between
-slices. Browser checks are done by the lead with headless Chrome driven by a script (the browser
-tool would not connect); none is owed.
-The slice list is in the runlog entry of 2026-12-21. One note is open in
-DECISIONS-FOR-JIM.md (details the lead filled in). Stage 3 is not to be started. The GitHub
-Support purge request was sent 2026-12-19 (one commit address; 25 more IDs to add by replying
-to the ticket); when GitHub reports it done, re-check that all 26 commit addresses return 404.
+2026-12-22: v1 (M0–M5), Stage 1 (quick fixes) and **Stage 2 (learning core, decision 0022)
+are live** at https://professorcdp.github.io/ancoras/ (BUSINESS, decision 0012). Stage 2 was
+merged into `main` as 60eb8cf and published on Jim's go-ahead on 2026-12-22, after he
+exported his progress; the live files were compared with the merged code and match; 439
+tests. The `stage-2` branch is deleted: slice branches start from `main` again. Report:
+docs/evidence/stage-2.md. **Stage 2 is not closed yet:** it closes when Jim says so, ideally
+after trying it on his Pixel (the grid panel, the trouble box, the warning box) and seeing
+his own progress converted. One note is still open in DECISIONS-FOR-JIM.md ("Stage 2 details
+the lead filled in"). Not started: the Transfer sentences (#13; slices T-01 to T-03), which
+wait for Jim's word; leftovers #66, #67, #68 (#68 is priority next). Stage 3 is not designed
+and must not be started. Browser checks are done by the lead with headless Chrome driven by a
+script kept outside the repo. The GitHub Support purge request was sent 2026-12-19 (one
+commit address; 25 more IDs to add by replying to the ticket); when GitHub reports it done,
+re-check that all 26 commit addresses return 404.

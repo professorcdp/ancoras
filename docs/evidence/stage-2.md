@@ -1,8 +1,10 @@
 # Stage 2 report: the learning core
 
 **Date:** 2026-12-22. **Stage:** 2 of the roadmap (decision 0020), designed in decision 0022.
-**Status:** built and checked on the `stage-2` branch. **Not live yet:** it is published when
-Jim has read this report and says go. The stage is closed only when Jim says so.
+**Status:** built and checked on the `stage-2` branch. **Published 2026-12-22** on Jim's
+go-ahead (merge 60eb8cf on `main`; the live site's files were compared with the merged code
+and match). The rest of this report is as written before publishing. The stage is closed
+only when Jim says so.
 **Exit, as agreed:** points 1 to 5 of the design built and merged; `node --test` and
 `node validate.mjs` pass; a saved-progress file exported from the live version 1 site imports
 cleanly into the new one with nothing lost (the file kept as a test fixture, with no personal

@@ -714,3 +714,19 @@ new until Jim reports back from practising.
 - Not started: the Transfer sentences (#13; slices T-01 to T-03). Stage 3 must not be started.
 - This chat ran eight slices; start a fresh /lead chat for whatever comes next.
 - Next: Jim reads the Stage 2 report and says whether to publish.
+
+## 2026-12-22: Stage 2 published (fourth /lead chat)
+- Jim read the summary, said he had exported his progress, and said to publish.
+- `stage-2` merged into `main` as 60eb8cf (`git merge --no-ff`). Before pushing: `node --test`
+  439/439, `node validate.mjs` OK. Pushed; GitHub Pages built 60eb8cf; nine live files
+  (index.html, style.css, anchors.json and the six main js files) were downloaded and are
+  byte-for-byte the merged code.
+- Closed #50, #51, #52, #53, #29, #28, #40. Deleted the `stage-2` branch, local and on GitHub.
+  CLAUDE.md's two `stage-2` notes updated; slice branches start from `main` again.
+- DECISIONS-FOR-JIM.md: the publish question is answered. Still open: "Stage 2 details the
+  lead filled in".
+- **Stage 2 is not closed yet.** Waiting on Jim: try it on the Pixel (grid panel, trouble
+  box, warning box), check his own progress converted, then say the stage is closed.
+- Not started: the Transfer sentences (#13; T-01 to T-03), on Jim's word. Leftovers #66, #67,
+  #68. Stage 3 must not be started. The GitHub purge ticket is unchanged.
+- Next: Jim's check on his phone and his word to close the stage; then #13 or #68.
