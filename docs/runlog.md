@@ -653,7 +653,14 @@ new until Jim reports back from practising.
   set, so Holding is re-earned from after the drop; below 3 the mark goes). New
   `isSlipping`. Test-writer: 44 tests, three older ones narrowed. Builder: first try.
   Reviewer: PASS first round, no findings. `node --test` 308/308.
+- **Slice [2-04](briefs/2-04-contrast-proof.md), merged into `stage-2` as 3853ec0:** scored
+  Discriminate taps build `run`; a level 4 form that is not slipping with a run of 3
+  (`CONTRAST_RUN`) becomes level 5, checked on every event. New pure `topLevel` (5 where
+  Discriminate can score the form, else 4: the ir/ser PPS and verbs without a partner) and
+  `tenseComplete` in js/session.js. Test-writer: 29 tests, two older ones adjusted. Builder:
+  first try. Reviewer: PASS first round, no findings. `node --test` 337/337. The rules for
+  #50 and #51 are now complete; the screens still show the old three states.
 - **Browser checks owed at the stage exit** (the browser tool will not connect): slice 2-02's
   saved-value check (listed in its Record).
 - Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
-- Next: slice 2-04 (level 5, top level per form, verb+tense complete), from `stage-2`.
+- Next: slice 2-05 (grid colored by level, tap a square for details; #52, #29), from `stage-2`.

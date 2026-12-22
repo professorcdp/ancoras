@@ -119,5 +119,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   js/session.js creates no circular import.
 - **Checked by the lead, not the reviewer:** none listed (rules only). After each helper the
   lead checked which files changed and ran the whole suite.
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none.
+- **Merged as:** 3853ec0, into `stage-2`. `node --test` 337/337 before merging.
