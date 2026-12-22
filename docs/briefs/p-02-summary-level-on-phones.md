@@ -194,3 +194,6 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   list now maps each change to `[' ', el('span', ...)]`. Lead ran `node --test`: 445 tests,
   445 pass, 0 fail; `node --check js/practice.js` OK; `node validate.mjs` OK. Test file
   unchanged since cb47731.
+- **Rework round 1, reviewer verdict (fresh reviewer):** PASS, no blocking items and no other
+  findings. All nine judging points met; `node --test` 445/445, `node --check
+  js/practice.js` and `node validate.mjs` OK; test file unchanged since cb47731.
