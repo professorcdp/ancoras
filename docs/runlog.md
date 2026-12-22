@@ -729,4 +729,6 @@ new until Jim reports back from practising.
   box, warning box), check his own progress converted, then say the stage is closed.
 - Not started: the Transfer sentences (#13; T-01 to T-03), on Jim's word. Leftovers #66, #67,
   #68. Stage 3 must not be started. The GitHub purge ticket is unchanged.
+- Later the same day Jim went through "Stage 2 details the lead filled in" and said to leave
+  all of them as built; the note is moved to Answered. Nothing is open in DECISIONS-FOR-JIM.md.
 - Next: Jim's check on his phone and his word to close the stage; then #13 or #68.

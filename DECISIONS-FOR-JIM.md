@@ -18,6 +18,11 @@ When a question is answered, it moves to "Answered" with the date. A lasting dec
 **Meanwhile:** what the lead is doing until Jim answers (the safe assumption it's working on, or "this blocks [slice]").
 -->
 
+## Answered
+
+<!-- ### [Short question]
+**Answered:** YYYY-MM-DD: Jim's answer, and where it was recorded. -->
+
 ### Stage 2 details the lead filled in
 **Asked:** 2026-12-21, while planning Stage 2 (decision 0022, briefs 2-01 onward)
 **Why it matters:** the Stage 2 design left some details open. Each one below is the lead's
@@ -53,12 +58,10 @@ read them before the stage exit.
 - **Advisor's defaults** are built as given: a run of 3 for level 5, 4 of 5 forms for a
   foothold, 14 days and 8 forms for the trouble list, unchecked Transfer sentences hidden.
 **Recommended:** leave as is.
-**Meanwhile:** the lead builds on these readings (decision 0022).
-
-## Answered
-
-<!-- ### [Short question]
-**Answered:** YYYY-MM-DD: Jim's answer, and where it was recorded. -->
+**Answered:** 2026-12-22: Jim went through them one by one after Stage 2 was published and
+said to leave every one as it is. They stand as built (decision 0022). To watch in real
+practice: how a level drops and is earned back, the grid panel on the Pixel, and the
+advisor's numbers; a change later becomes an issue and a small slice.
 
 ### Publish Stage 2 to the live site?
 **Answered:** 2026-12-22: yes (option A). Jim exported his progress first. `stage-2` was
