@@ -141,7 +141,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `node --test`: 408 tests, 408 pass, 0 fail; `node --check js/picker.js` OK;
   `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". The
   builder did not open a browser.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 11 judging points met (10 by
+  reading js/picker.js). The reviewer ran `node --test` (408/408), `node --check
+  js/picker.js` and `node validate.mjs` (OK), and confirmed no test changed after the tests
+  commit. One other finding: "Practice these" is disabled only when the content has problems
+  or no step is chosen; with only Echo and/or Discriminate chosen and no listed form having
+  an Echo anchor or a partner in the list, it starts a session with no screens (bug, next).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
