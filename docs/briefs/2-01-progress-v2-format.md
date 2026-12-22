@@ -162,7 +162,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   "migrateV1 is not a function"; `KEY` still 'ancoras.progress'; version 2 refused). Two new
   tests pass already and are guards: "a version 3 value is refused" and "a version 1 value
   that was refused before is still refused" (today's code already refuses both).
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** 6516ed9. Builder: first try; changed only js/progress.js and js/store.js.
+  Test files unchanged since the tests commit (`git diff d40e3a8 -- test/` is empty). Lead
+  ran `node --test`: 225 tests, 225 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
+  verbs, 150 anchors, 142 cells covered". Builder's stated assumptions: a blocked read of
+  the old key is reported as `blocked`, like the new key; `isHolding` ignores repeated
+  dates; `misses` keeps only the four known steps.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
