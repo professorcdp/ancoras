@@ -145,3 +145,54 @@ test('form buttons in the panel are at least 40 px high', () => {
 test('.mastered-tag stays in style.css (the home "✓ tense" badge uses it); .reset-tag went in brief 2-06', () => {
   assert.match(css, /\.mastered-tag/);
 });
+
+// ---- Brief 2-07: "Giving you trouble" and "Practice these" on the home screen ----
+test('trouble section: the heading and the button text are word for word', () => {
+  assert.ok(picker.includes('Giving you trouble'));
+  assert.ok(picker.includes('Practice these'));
+});
+
+test('trouble section: the picker uses troubleForms and troubleReason from progress.js', () => {
+  const fromProgress = importsFrom(picker, 'progress.js');
+  for (const name of ['troubleForms', 'troubleReason']) {
+    assert.match(fromProgress, new RegExp(`\\b${name}\\b`), `${name} not imported from progress.js`);
+    assert.match(picker, new RegExp(`${name}\\(`), `${name} not called`);
+  }
+});
+
+test('trouble section: "Practice these" calls onStart with keys and steps, and never save(', () => {
+  const at = picker.indexOf('Practice these');
+  assert.ok(at >= 0);
+  assert.match(picker, /onStart\(\s*\{[^}]*\bkeys\b[^}]*\}\s*\)/s);
+  assert.match(picker, /onStart\(\s*\{[^}]*\bsteps\b[^}]*\}\s*\)/s);
+  // the code around the button (its handler) must not remember the selection
+  const around = picker.slice(Math.max(0, at - 900), at + 900);
+  assert.doesNotMatch(around, /\bsave\(/);
+});
+
+test('trouble section: it is drawn from refresh() and uses localDate() for today', () => {
+  const m = picker.match(/const refresh = \(\) => \{([\s\S]*?)\n  \};/);
+  assert.ok(m, 'refresh not found');
+  assert.match(m[1], /[Tt]rouble/);
+  assert.match(picker, /localDate\(/);
+});
+
+test('trouble section: nothing is rendered when the list is empty', () => {
+  assert.match(picker, /troubleForms\([^\n]*\)[\s\S]{0,400}(\.length\s*(===?\s*0|<\s*1)|!\s*\w+\.length)/);
+});
+
+test('trouble section: the button is disabled by ok and by no step chosen', () => {
+  const at = picker.indexOf('Practice these');
+  const around = picker.slice(Math.max(0, at - 1200), at + 1200);
+  assert.match(around, /disabled/);
+  assert.match(around, /\bok\b/);
+});
+
+test('trouble section: rows use the sq lv<level> swatch with slipping, a pt-PT form, and style.css styles the section', () => {
+  const at = picker.indexOf('Giving you trouble');
+  const around = picker.slice(Math.max(0, at - 1500), at + 2500);
+  assert.match(around, /lv\$\{/);
+  assert.match(around, /slipping/);
+  assert.match(around, /pt-PT/);
+  assert.match(css, /trouble/i);
+});
