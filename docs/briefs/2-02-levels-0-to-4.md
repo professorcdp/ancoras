@@ -155,7 +155,16 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** a698608 (on stage-2)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** e666a08. Test-writer: 39 new tests (progress rules in
+  test/progress.test.mjs; `answerEvent` and two source checks of js/practice.js in
+  test/session.test.mjs); one old test narrowed ("Recall, Echo … never touch progress" is no
+  longer true; the Discriminate part and the `isScored` checks are kept). Only the two test
+  files changed. Lead ran `node --test`: 264 tests, 228 pass, 36 fail, for the expected
+  reasons (`LEVELS`, `levelOf`, `answerEvent` missing; Meet/Recall/Echo events ignored; no
+  level, miss or date recorded). Four new tests pass already and are guards for behavior
+  that must stay (non-counting taps, looked-up events, old `cellStatus`). The test-writer
+  read "a retry changes nothing more" as: a retry still sets `last` and level 1, which is
+  what the brief's "every event that is not ignored" line says.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
