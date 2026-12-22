@@ -1,7 +1,7 @@
 # Brief 2-05: the home grid shows levels; tap it for level, days and misses in words
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §4; issues #52, #29)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/2-05-grid-by-level (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -138,7 +138,7 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
+- **Started from commit:** c487875 (on stage-2)
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
