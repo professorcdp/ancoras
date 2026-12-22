@@ -136,7 +136,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `buildCells` ignores `keys`; the picker has no such section). The test-writer notes two
   source checks are loose (the disabled button; "no `save(` near the button"): the reviewer
   reads the code for those and the lead's browser check covers the behavior.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** 392764b. Builder: first try; changed only js/progress.js, js/session.js,
+  js/picker.js and style.css. Test files unchanged since the tests commit. Lead ran
+  `node --test`: 408 tests, 408 pass, 0 fail; `node --check js/picker.js` OK;
+  `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". The
+  builder did not open a browser.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
