@@ -142,7 +142,6 @@ test('form buttons in the panel are at least 40 px high', () => {
   assert.ok(m.length > 0, 'no panel/form button rule with min-height of at least 40px');
 });
 
-test('out of scope stays: .mastered-tag and .reset-tag remain in style.css', () => {
+test('.mastered-tag stays in style.css (the home "✓ tense" badge uses it); .reset-tag went in brief 2-06', () => {
   assert.match(css, /\.mastered-tag/);
-  assert.match(css, /\.reset-tag/);
 });
