@@ -90,6 +90,11 @@ export function levelOf(progress, key) {
   return progress?.cells?.[key]?.level ?? 0;
 }
 
+// True when the form is marked slipping (a miss at level 3 or above, not yet cleared).
+export function isSlipping(progress, key) {
+  return typeof progress?.cells?.[key]?.slipping === 'string';
+}
+
 const STEPS = ['meet', 'recall', 'echo', 'discriminate', 'transfer'];
 const MAX_MISS_DATES = 20;
 
@@ -117,6 +122,7 @@ export function applyEvent(progress, event, today) {
     rec.events = old.events + 1;
     if (first) {
       if (correct) {
+        if (old.slipping && today > old.slipping) rec.slipping = null;
         if (!rec.days.includes(today)) rec.days = [...rec.days, today].sort();
         rec.level = Math.max(rec.level, isHolding(rec.days, rec.holdFrom) ? 4 : 3);
       } else miss = true;
@@ -130,6 +136,16 @@ export function applyEvent(progress, event, today) {
     rec.misses[step] = (rec.misses[step] ?? 0) + 1;
     rec.missDates = [...rec.missDates, today].sort().slice(-MAX_MISS_DATES);
     rec.lastMiss = today;
+    const L = old.level;
+    if (L >= 3) {
+      if (!old.slipping) rec.slipping = today;
+      else if (today > old.slipping) {
+        rec.level = L - 1;
+        if (L === 5) rec.run = 0;
+        if (L === 4) rec.holdFrom = today;
+        rec.slipping = rec.level >= 3 ? today : null;
+      }
+    }
   }
   return { ...progress, version: VERSION, cells: { ...progress.cells, [event.key]: rec } };
 }
