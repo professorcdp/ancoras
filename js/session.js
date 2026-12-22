@@ -75,6 +75,17 @@ export function buildCells(data, selection, byCell = anchorsByCell(data)) {
   const verbs = verbsOf(data);
   const cells = [];
   let skipped = 0;
+  if (Array.isArray(selection.keys)) {
+    // "Practice these": exactly these forms, in this order; unusable keys are left out.
+    for (const key of new Set(selection.keys)) {
+      const [verb, tense, person, ...rest] = typeof key === 'string' ? key.split('.') : [];
+      if (!person || rest.length || !Object.hasOwn(verbs, verb)) continue;
+      const form = verbs[verb]?.forms?.[tense]?.[person];
+      const anchors = byCell.get(key) ?? [];
+      if (typeof form === 'string' && anchors.length) cells.push({ key, verb, tense, person, form, anchors });
+    }
+    return { cells, skipped };
+  }
   for (const verb of Object.keys(verbs)) {
     if (!selection.verbs.includes(verb)) continue;
     for (const tense of selection.tenses) {

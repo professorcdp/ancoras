@@ -93,6 +93,41 @@ export function isSlipping(progress, key) {
   return typeof progress?.cells?.[key]?.slipping === 'string';
 }
 
+export const TROUBLE_DAYS = 14;
+export const TROUBLE_MISSES = 2;
+export const TROUBLE_MAX = 8;
+
+// The "Giving you trouble" list (decision 0022 §4): slipping forms first (latest mark first),
+// then non-slipping forms with TROUBLE_MISSES or more misses in the last TROUBLE_DAYS days
+// (most misses first, then latest last miss, then key); at most TROUBLE_MAX. `has` (optional)
+// keeps only keys still in the content file. The input is not changed.
+export function troubleForms(progress, today, has = null) {
+  const now = dayNumber(today);
+  const items = [];
+  for (const [key, rec] of Object.entries(progress?.cells ?? {})) {
+    if (has && !has(key)) continue;
+    const dates = Array.isArray(rec?.missDates) ? rec.missDates : [];
+    const misses = dates.filter(d => typeof d === 'string' && DATE.test(d) &&
+      now - dayNumber(d) >= 0 && now - dayNumber(d) < TROUBLE_DAYS).length;
+    const slipping = typeof rec?.slipping === 'string' ? rec.slipping : null;
+    if (slipping || misses >= TROUBLE_MISSES) {
+      items.push({ key, slipping, misses, lastMiss: typeof rec?.lastMiss === 'string' ? rec.lastMiss : '' });
+    }
+  }
+  const byKey = (a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+  const latest = (a, b) => (a < b ? 1 : a > b ? -1 : 0);
+  items.sort((a, b) => {
+    if (Boolean(a.slipping) !== Boolean(b.slipping)) return a.slipping ? -1 : 1;
+    if (a.slipping) return latest(a.slipping, b.slipping) || byKey(a, b);
+    return b.misses - a.misses || latest(a.lastMiss, b.lastMiss) || byKey(a, b);
+  });
+  return items.slice(0, TROUBLE_MAX).map(({ key, slipping, misses }) => ({ key, slipping, misses }));
+}
+
+export function troubleReason(item) {
+  return item.slipping ? 'slipping' : `${item.misses} misses in the last ${TROUBLE_DAYS} days`;
+}
+
 const STEPS = ['meet', 'recall', 'echo', 'discriminate', 'transfer'];
 const MAX_MISS_DATES = 20;
 

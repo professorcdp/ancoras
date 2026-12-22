@@ -12,7 +12,7 @@ import { openFormsPanel } from './forms.js';
 
 const STEP_LABELS = { meet: 'Meet', recall: 'Recall', echo: 'Echo', discriminate: 'Discriminate', transfer: 'Transfer' };
 import {
-  cellRecord, levelOf, isSlipping, formDetails, formLabel, summarizeForms, LEVELS, localDate, validateProgress,
+  cellRecord, levelOf, isSlipping, formDetails, formLabel, summarizeForms, LEVELS, localDate, validateProgress, troubleForms, troubleReason,
 } from './progress.js';
 import {
   audioAvailable, voiceNames, currentVoiceName, setPreferredVoice, onVoicesChanged, speak, NO_VOICE,
@@ -102,6 +102,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
     const blocked = startBlocker({ ok, cells: n, steps: sel.steps.length, screens });
     if (blocked?.message) skipped.textContent = blocked.message;
     start.disabled = Boolean(blocked);
+    syncPractice();
   }
 
   function setVerbs(list) {
@@ -223,10 +224,48 @@ export function renderPicker(data, { ok, onStart, progress }) {
         el('span', { class: 'row-end' }, formsBtn, gridBtn)),
       host);
   };
+  // The trouble list: slipping forms, then forms missed twice or more lately. Not shown when
+  // empty. Its button starts exactly those forms with the steps now chosen; it is exempt
+  // from the guardrail and never touches the remembered selection or the checkboxes.
+  const trouble = el('fieldset', { class: 'trouble' });
+  const practiceThese = el('button', { type: 'button', class: 'primary' }, 'Practice these');
+  // Disabled when anchors.json has problems (ok false) or no step is chosen; also run by update().
+  const syncPractice = () => {
+    practiceThese.disabled = !ok || ![...boxes.steps.values()].some(b => b.checked);
+  };
+  let troubleKeys = [];
+  practiceThese.onclick = () => {
+    const steps = [...boxes.steps].filter(([, b]) => b.checked).map(([v]) => v);
+    onStart({ keys: troubleKeys, steps });
+  };
+  function drawTrouble() {
+    const list = troubleForms(progress.get(), localDate(), key => byCell.has(key));
+    troubleKeys = list.map(item => item.key);
+    if (!list.length) {
+      trouble.hidden = true;
+      trouble.replaceChildren();
+      return;
+    }
+    trouble.hidden = false;
+    trouble.replaceChildren(
+      el('legend', {}, 'Giving you trouble'),
+      el('ul', { class: 'trouble-list' }, list.map(item => {
+        const [verb, t, person] = item.key.split('.');
+        const form = verbs[verb]?.forms?.[t]?.[person];
+        return el('li', {},
+          el('span', { class: squareClass(progress.get(), item.key) }),
+          el('b', { lang: 'pt-PT' }, form ?? item.key),
+          el('span', { class: 'muted' }, ` ${verb} · ${tenseLabel(t)} · ${person} · `),
+          el('span', {}, troubleReason(item)));
+      })),
+      el('div', { class: 'start-row' }, practiceThese));
+    syncPractice();
+  }
   const saveNote = el('p', { class: 'muted small' });
   const refresh = () => {
     for (const verb of grids.keys()) drawGrid(verb);
     drawPanel(); // redraw the open panel, if any
+    drawTrouble();
     const failing = progress.problems().some(p => p.kind !== 'damaged');
     saveNote.textContent = failing
       ? 'Not being saved in this browser (see the warning above). Export progress to keep a copy.'
@@ -313,6 +352,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
   $('picker').replaceChildren(el('div', {},
     el('h2', {}, 'Practice'),
     legend,
+    trouble,
     el('fieldset', {},
       el('legend', {}, 'Verbs'),
       el('div', { class: 'chips' },
