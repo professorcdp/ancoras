@@ -55,6 +55,19 @@ read them before the stage exit.
 **Recommended:** leave as is.
 **Meanwhile:** the lead builds on these readings (decision 0022).
 
+### Publish Stage 2 to the live site?
+**Asked:** 2026-12-22, at the Stage 2 exit (report: docs/evidence/stage-2.md)
+**Why it matters:** Stage 2 is finished on the `stage-2` branch but nobody sees it until it
+is merged into `main`, which publishes the site. From then on, opening the site converts
+saved progress to the new format (the old copy stays in the browser as a backup).
+**Options:**
+- A: publish now. Before that, press "Export progress" on the live site on each device you
+  practice on, as a second backup.
+- B: wait, and change something first (for example one of the readings in the note below).
+**Recommended:** A, after reading the report.
+**Meanwhile:** nothing is published; the lead waits. The Transfer sentences (#13) can start
+on your word, on their own track.
+
 ## Answered
 
 <!-- ### [Short question]

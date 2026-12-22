@@ -698,4 +698,19 @@ new until Jim reports back from practising.
   with a small script kept outside the repo (throwaway profile, local server on another
   port). Nothing is owed now.
 - Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
-- Next: the stage exit (the live-export check, the report, then Jim's go-ahead to publish).
+- **Stage 2 exit checked (2026-12-22), report in [evidence/stage-2.md](evidence/stage-2.md):**
+  `node --test` 439/439 and `node validate.mjs` OK on `stage-2`. In headless Chrome: the
+  fixture's made-up practice was put into the live site, the live Export button's file was
+  byte-for-byte test/fixtures/progress-v1-export.json, and that file imported into the new
+  version through Import with nothing lost (7 forms; same streak, events and days; levels
+  4, 4, 3, 3, 3, 1, 1). A browser holding old-format progress showed it converted; after one
+  answer the new key was written and the old key was unchanged byte for byte.
+- **Not published.** `stage-2` is not merged into `main`. Waiting on Jim (DECISIONS-FOR-JIM.md):
+  the go-ahead to publish, and the note "Stage 2 details the lead filled in". On his go:
+  `git switch main`, `git merge --no-ff stage-2`, run both checks, push, check the live site
+  serves the new code, close #50, #51, #52, #53, #29, #28, #40, delete the `stage-2` branch
+  (local and on GitHub), and update CLAUDE.md's two `stage-2` notes. The stage is closed
+  only when Jim says so.
+- Not started: the Transfer sentences (#13; slices T-01 to T-03). Stage 3 must not be started.
+- This chat ran eight slices; start a fresh /lead chat for whatever comes next.
+- Next: Jim reads the Stage 2 report and says whether to publish.

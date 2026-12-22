@@ -56,7 +56,10 @@ live site, only at the stage exit: do not push Stage 2 work to `main` before the
 slice branches from `stage-2`. Slices 2-01 (saved progress version 2, conversion of old
 progress) 2-02 (levels 0–4, misses and dates), 2-03 (slipping), 2-04 (level 5), 2-05 (the home
 grid by level), 2-06 (the session summary by level), 2-07 (the trouble list) and 2-08 (the
-pair guardrail) are merged into `stage-2`: all eight slices are done. Next is the stage exit. Jim said on 2026-12-22 to carry on through the stage without stopping between
+pair guardrail) are merged into `stage-2`: all eight slices are done and the stage exit is
+checked (report: docs/evidence/stage-2.md; 439 tests). **It is not published:** `stage-2` is
+merged into `main` only on Jim's go-ahead (asked in DECISIONS-FOR-JIM.md; the steps are in
+the runlog). The Transfer sentences (#13) are not started. Jim said on 2026-12-22 to carry on through the stage without stopping between
 slices. Browser checks are done by the lead with headless Chrome driven by a script (the browser
 tool would not connect); none is owed.
 The slice list is in the runlog entry of 2026-12-21. One note is open in
