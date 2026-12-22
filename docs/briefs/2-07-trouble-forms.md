@@ -1,7 +1,7 @@
 # Brief 2-07: "Giving you trouble" list and "Practice these"
 
 **Stage:** 2, learning core (SPEC.md §5; decision 0022 §4; issue #52)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/2-07-trouble-forms (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -147,6 +147,19 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   commit. One other finding: "Practice these" is disabled only when the content has problems
   or no step is chosen; with only Echo and/or Discriminate chosen and no listed form having
   an Echo anchor or a partner in the list, it starts a session with no screens (bug, next).
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Checked by the lead, not the reviewer:** done 2026-12-22 in headless Chrome driven by a
+  script, throwaway profile, local server, 412×915 touch, light and dark. With empty
+  progress the section is absent. With made-up progress (two slipping forms; forms with 3,
+  2 and 2 misses in the last 14 days; one form with four misses 14 or more days old) the
+  section lists exactly: *vim* slipping, *vemos* slipping, *vou* "3 misses in the last 14
+  days", *teve* "2 misses…" (last miss yesterday), *és* "2 misses…" (last miss 5 days ago);
+  the old-misses form is not listed; the page is not wider than the screen. With no step
+  chosen the button is disabled; with Transfer alone it is enabled. "Practice these"
+  started a session of exactly those five forms (Transfer 1 of 5 … then five second tries),
+  and the summary listed the same five; "Practice again" started "Transfer · 1 of 5" again.
+  The remembered selection ("ancoras.selection": verbs dizer) was the same before and after,
+  and dizer stayed the only ticked verb. No console errors. The summary also showed the drop
+  tags from slice 2-06 for the first time: "On its own ↓ from Holding" and "In a phrase ↓
+  from On its own, no longer slipping". Not checked: the empty-session case (#69), a real phone.
+- **Issues opened:** #69 ("Practice these" with no screens; to be fixed in slice 2-08).
 - **Merged as:**
