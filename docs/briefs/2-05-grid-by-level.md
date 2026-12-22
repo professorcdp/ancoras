@@ -1,7 +1,7 @@
 # Brief 2-05: the home grid shows levels; tap it for level, days and misses in words
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §4; issues #52, #29)
-**Status:** draft
+**Status:** merged
 **Branch:** slice/2-05-grid-by-level (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -138,10 +138,44 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
-- **Tests commit:** (and the failing output, trimmed)
-- **Code commit:** (and the passing output, trimmed)
-- **Reviewer verdict:** (the round if reworked, and any findings)
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Started from commit:** c487875 (on stage-2)
+- **Tests commit:** ad9c259. Test-writer: 8 tests in test/progress.test.mjs (`formDetails`,
+  `formLabel`, `summarizeForms`) and 16 in the new test/home-levels.test.mjs (checks made by
+  reading js/picker.js and style.css); no existing test needed changing. Only those two
+  files changed. Lead ran `node --test`: 361 tests, 338 pass, 23 fail, for the expected
+  reasons (the three functions missing; the picker still `aria-hidden`, still says "streak",
+  has no panel; style.css has no `.sq.lv0`). One new test passes on purpose (a guard that
+  `.mastered-tag` and `.reset-tag` stay, for slice 2-06). Points 6 and 7 can only be checked
+  loosely from source, so the reviewer reads the code for them; the lead's browser check
+  covers the rest.
+- **Code commit:** 9a78248. Builder: first try; changed only js/progress.js, js/picker.js and
+  style.css. Test files unchanged since the tests commit. Lead ran `node --test`: 361 tests,
+  361 pass, 0 fail; `node --check js/picker.js` OK; `node validate.mjs`: "anchors.json OK:
+  15 verbs, 150 anchors, 142 cells covered". The builder did not open a browser: layout,
+  colors and taps are unchecked until the lead's browser check.
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 9 judging points met (6 and 7
+  by reading the code). The reviewer ran `node --test` (361/361), `node --check js/picker.js`
+  and `node validate.mjs` (OK). Three other findings: (1) the old `--sq-learning` and
+  `--sq-mastered` color variables are still in style.css, unused (chore, later); (2) on a
+  laptop-width screen the open panel is only one grid column wide and makes that whole row
+  taller, pushing down the neighboring verb: to be looked at in the browser check (bug,
+  next, if it looks wrong); (3) `refresh()` re-shows the tapped form's details, so a screen
+  reader may re-read them after a session or an import (chore, later).
+- **Checked by the lead, not the reviewer:** done 2026-12-22 in headless Chrome driven by a
+  script (the browser tool would not connect), throwaway profile, local server, made-up
+  version 2 progress covering levels 0 to 5, a slipping form and three complete tenses.
+  At 412×915 (touch), light and dark: the legend reads "New, Met, In a phrase, On its own,
+  Holding, Contrast-proof, slipping, uncovered"; the six colors are told apart in both
+  themes and the slipping form carries a dot; "✓ PPS" shows for ver and ir and "✓ present"
+  for fazer, and for no other tense; the page is not wider than the screen (412 of 412);
+  the grid button reads "Levels for vir: 1 of 10 forms at their top level, 1 slipping";
+  tapping it opens the panel with ten form buttons, each 44 px high, and the hint; tapping
+  *vim* shows "Level 4 of 5: Holding, slipping since 2026-12-18 / Right on its own on 3
+  days, last 2026-12-10 / Misses: 1 in Recall, 2 in Transfer, last 2026-12-18 / Last
+  practiced 2026-12-18"; opening ver's grid leaves one panel open; a second tap closes it;
+  no errors in the console. At 1280×800 the panel works but is one column wide with a gap
+  beside it (#66). `node --check js/picker.js` passes. Not checked: a real phone, and a
+  screen reader.
+- **Issues opened:** #65 (unused color variables), #66 (panel width on laptops), #67 (details
+  re-shown after refresh).
 - **Merged as:**

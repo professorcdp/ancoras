@@ -169,6 +169,33 @@ export function groupMastered(progress, keys) {
   return keys.length > 0 && keys.every(k => cellStatus(progress, k) === 'mastered');
 }
 
+// The four plain-words lines about one form (the home screen's details). `top` is 4 or 5.
+export function formDetails(rec, top) {
+  const days = rec.days ?? [];
+  const names = [['recall', 'Recall'], ['echo', 'Echo'], ['discriminate', 'Discriminate'], ['transfer', 'Transfer']];
+  const level = `Level ${rec.level} of ${top}: ${LEVELS[rec.level]}` +
+    (rec.slipping ? `, slipping since ${rec.slipping}` : '');
+  const own = days.length
+    ? `Right on its own on ${days.length} day${days.length === 1 ? '' : 's'}, last ${[...days].sort().at(-1)}`
+    : 'Not yet right on its own';
+  const parts = names.filter(([k]) => rec.misses?.[k] > 0).map(([k, n]) => `${rec.misses[k]} in ${n}`);
+  const misses = parts.length
+    ? `Misses: ${parts.join(', ')}${rec.lastMiss ? `, last ${rec.lastMiss}` : ''}`
+    : 'No misses';
+  return [level, own, misses, rec.last ? `Last practiced ${rec.last}` : 'Never practiced'];
+}
+
+export function formLabel(name, rec, top) {
+  return `${name}: ${formDetails(rec, top).join('. ')}.`;
+}
+
+// `list`: [{ level, top, slipping }]. One sentence for the "Levels for <verb>" label.
+export function summarizeForms(list) {
+  const done = list.filter(f => f.level >= f.top).length;
+  const slipping = list.filter(f => f.slipping).length;
+  return `${done} of ${list.length} forms at their top level` + (slipping ? `, ${slipping} slipping` : '');
+}
+
 const isDate = d => typeof d === 'string' && DATE.test(d);
 const isDateOrNull = d => d === null || isDate(d);
 const MISS_STEPS = ['recall', 'echo', 'discriminate', 'transfer'];

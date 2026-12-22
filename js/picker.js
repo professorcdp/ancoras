@@ -1,17 +1,19 @@
 // Session picker (SPEC §5): verbs (with confusion-set presets), tenses, persons, live count,
-// plus each verb's mastery grid (SPEC §8) and export / import / reset of saved progress.
+// plus each verb's level grid (SPEC §8) and export / import / reset of saved progress.
 // The last selection is remembered in localStorage.
 
 import { isObject, cellKey } from './validate.js';
 import { $, el } from './dom.js';
 import {
   anchorsByCell, buildCells, presets, restoreSelection, tenseLabel, screenCount, startBlocker, PHASES,
-  formsFocus,
+  formsFocus, topLevel, tenseComplete,
 } from './session.js';
 import { openFormsPanel } from './forms.js';
 
 const STEP_LABELS = { meet: 'Meet', recall: 'Recall', echo: 'Echo', discriminate: 'Discriminate', transfer: 'Transfer' };
-import { cellRecord, cellStatus, groupMastered, localDate, validateProgress } from './progress.js';
+import {
+  cellRecord, levelOf, isSlipping, formDetails, formLabel, summarizeForms, LEVELS, localDate, validateProgress,
+} from './progress.js';
 import {
   audioAvailable, voiceNames, currentVoiceName, setPreferredVoice, onVoicesChanged, speak, NO_VOICE,
 } from './audio.js';
@@ -107,49 +109,124 @@ export function renderPicker(data, { ok, onStart, progress }) {
     update();
   }
 
-  // Mastery grid per verb: one row per tense, one square per person, coloured by status.
-  // Redrawn by refresh() (after a session, import or reset).
-  const grids = new Map(); // verb -> { grid, badges }
+  // Level grid per verb: one row per tense, one square per person, colored by level.
+  // Tapping the grid opens a panel under the verb with large form buttons; tapping a form
+  // says its level, days and misses in words. Redrawn by refresh() (after a session, import or reset).
+  const grids = new Map(); // verb -> { grid, badges, gridBtn, host }
+  const topCache = new Map(); // cell key -> top level (4 or 5); the data does not change
+  const topOf = (verb, t, person) => {
+    const key = cellKey(verb, t, person);
+    if (!topCache.has(key)) topCache.set(key, topLevel(data, verb, t, person));
+    return topCache.get(key);
+  };
+  const coveredForms = verb => {
+    const forms = isObject(verbs[verb]?.forms) ? verbs[verb].forms : {};
+    return Object.keys(tenses).flatMap(t => persons.map(person => {
+      const form = isObject(forms[t]) ? forms[t][person] : undefined;
+      const key = cellKey(verb, t, person);
+      if (typeof form !== 'string' || !byCell.has(key)) return null;
+      return { t, person, form, key, top: topOf(verb, t, person) };
+    }).filter(Boolean));
+  };
+  const formName = (verb, f) => `${verb} · ${tenseLabel(f.t)} · ${f.person} (${f.form})`;
+  const squareClass = (p, key) => `sq lv${levelOf(p, key)}${isSlipping(p, key) ? ' slipping' : ''}`;
+
+  let openVerb = null; // the one verb whose panel is open
+  let openKey = null; // the form tapped in that panel
+  function drawPanel() {
+    for (const [verb, g] of grids) {
+      g.gridBtn.setAttribute('aria-expanded', String(verb === openVerb));
+      if (verb !== openVerb) {
+        g.host.replaceChildren();
+        continue;
+      }
+      const p = progress.get();
+      const forms = coveredForms(verb);
+      const details = el('div', { class: 'form-details', role: 'status' });
+      const show = f => {
+        openKey = f.key;
+        const name = formName(verb, f);
+        details.replaceChildren(el('p', {}, el('b', {}, name)),
+          ...formDetails(cellRecord(progress.get(), f.key), f.top).map(line => el('p', {}, line)));
+        for (const [key, b] of buttons) b.setAttribute('aria-pressed', String(key === f.key));
+      };
+      const buttons = new Map();
+      const groups = Object.keys(tenses).map(t => {
+        const mine = forms.filter(f => f.t === t);
+        if (!mine.length) return null;
+        return el('div', {},
+          el('h4', {}, tenseLabel(t)),
+          el('div', { class: 'form-btns' }, mine.map(f => {
+            const rec = cellRecord(p, f.key);
+            const b = el('button', {
+              type: 'button', class: 'form-btn', 'aria-pressed': 'false',
+              'aria-label': formLabel(formName(verb, f), rec, f.top),
+              onclick: () => show(f),
+            }, el('span', { class: squareClass(p, f.key) }),
+              el('span', {}, f.person, ' ', el('b', { lang: 'pt-PT' }, f.form)));
+            buttons.set(f.key, b);
+            return b;
+          })));
+      });
+      details.append(el('p', { class: 'muted' }, 'Tap a form to see its level, days and misses.'));
+      g.host.replaceChildren(el('div', { class: 'level-panel' }, ...groups, details));
+      const again = forms.find(f => f.key === openKey);
+      if (again) show(again);
+    }
+  }
+  function toggleGrid(verb) {
+    openVerb = openVerb === verb ? null : verb;
+    openKey = null;
+    drawPanel();
+  }
   function drawGrid(verb) {
-    const { grid, badges } = grids.get(verb);
+    const { grid, badges, gridBtn } = grids.get(verb);
     const p = progress.get();
     const forms = isObject(verbs[verb]?.forms) ? verbs[verb].forms : {};
     const done = [];
+    const covered = [];
     grid.replaceChildren(...Object.keys(tenses).flatMap(t => persons.map(person => {
       const form = isObject(forms[t]) ? forms[t][person] : undefined;
       const key = cellKey(verb, t, person);
       if (typeof form !== 'string') return el('span', { class: 'sq none', title: `${verb} · ${tenseLabel(t)} · ${person}: no form` });
       if (!byCell.has(key)) return el('span', { class: 'sq uncovered', title: `${key} (${form}): uncovered, not practiced in v1` });
-      const status = cellStatus(p, key);
+      const top = topOf(verb, t, person);
       const rec = cellRecord(p, key);
+      covered.push({ level: rec.level, top, slipping: Boolean(rec.slipping) });
       return el('span', {
-        class: `sq ${status}`,
-        title: `${verb} · ${tenseLabel(t)} · ${person} (${form}): ${status}; streak ${rec.streak}, ` +
-          `${rec.days.length} day${rec.days.length === 1 ? '' : 's'}`,
+        class: squareClass(p, key),
+        title: formLabel(formName(verb, { t, person, form }), rec, top),
       });
     })));
+    gridBtn.setAttribute('aria-label', `Levels for ${verb}: ${summarizeForms(covered)}`);
     for (const t of Object.keys(tenses)) {
-      const keys = persons.map(person => cellKey(verb, t, person)).filter(k => byCell.has(k));
-      if (groupMastered(p, keys)) done.push(t);
+      if (tenseComplete(data, p, verb, t)) done.push(t);
     }
-    badges.replaceChildren(...done.map(t => el('span', { class: 'mastered-tag', title: `${verb} ${tenseLabel(t)}: every covered cell mastered` }, `✓ ${tenseLabel(t)}`)));
+    badges.replaceChildren(...done.map(t => el('span', { class: 'mastered-tag', title: `${verb} ${tenseLabel(t)}: every form at its top level` }, `✓ ${tenseLabel(t)}`)));
   }
   const verbRow = (verb, v) => {
-    const grid = el('span', { class: 'minigrid', style: `--cols: ${persons.length}`, 'aria-hidden': 'true' });
+    const grid = el('span', { class: 'minigrid', style: `--cols: ${persons.length}` });
     const badges = el('span', { class: 'badges' });
-    grids.set(verb, { grid, badges });
+    const gridBtn = el('button', {
+      type: 'button', class: 'grid-btn', 'aria-expanded': 'false', onclick: () => toggleGrid(verb),
+    }, grid);
+    const host = el('div', { class: 'panel-host' });
+    grids.set(verb, { grid, badges, gridBtn, host });
     const formsBtn = el('button', {
       type: 'button', class: 'forms-btn small-btn', 'aria-haspopup': 'dialog', 'aria-label': `Forms of ${verb}`,
       onclick: () => openFormsPanel(data, formsFocus(data, [{ verb }], { highlight: false, sessionVerbs: [verb, ...read().verbs] })),
     }, 'Forms');
-    return el('div', { class: 'verb-row' },
-      checkbox('verbs', verb, el('b', { lang: 'pt-PT' }, verb), ' ',
-        el('span', { class: 'muted' }, isObject(v) ? v.gloss ?? '' : ''), ' ', badges),
-      el('span', { class: 'row-end' }, formsBtn, grid));
+    return el('div', { class: 'verb-item' },
+      el('div', { class: 'verb-row' },
+        checkbox('verbs', verb, el('b', { lang: 'pt-PT' }, verb), ' ',
+          el('span', { class: 'muted' }, isObject(v) ? v.gloss ?? '' : ''), ' ', badges),
+        el('span', { class: 'row-end' }, formsBtn, gridBtn)),
+      host);
   };
   const saveNote = el('p', { class: 'muted small' });
   const refresh = () => {
     for (const verb of grids.keys()) drawGrid(verb);
+    drawPanel(); // redraw the open panel, if any
     const failing = progress.problems().some(p => p.kind !== 'damaged');
     saveNote.textContent = failing
       ? 'Not being saved in this browser (see the warning above). Export progress to keep a copy.'
@@ -158,8 +235,8 @@ export function renderPicker(data, { ok, onStart, progress }) {
   };
 
   const legend = el('p', { class: 'legend grid-legend' },
-    el('span', { class: 'sq new' }), ' new ', el('span', { class: 'sq learning' }), ' learning ',
-    el('span', { class: 'sq mastered' }), ' mastered ', el('span', { class: 'sq uncovered' }), ' uncovered',
+    LEVELS.flatMap((name, n) => [el('span', { class: `sq lv${n}` }), ` ${name} `]),
+    el('span', { class: 'sq lv3 slipping' }), ' slipping ', el('span', { class: 'sq uncovered' }), ' uncovered',
     el('span', { class: 'muted' }, ` · grid rows: ${Object.keys(tenses).map(tenseLabel).join(' / ')}; columns: ${persons.join(' ')}`));
 
   // Export / import / reset of saved progress.
@@ -256,7 +333,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
       el('legend', {}, 'Steps'),
       el('div', { class: 'checks' }, PHASES.map(step => checkbox('steps', step, el('b', {}, STEP_LABELS[step])))),
       el('p', { class: 'muted small steps-note' },
-        'Progress is recorded in Discriminate and Transfer. Recall uses the Meet phrase even when Meet is off.')),
+        "Every step feeds a form's level: Meet (Met), Recall and Echo (In a phrase), Transfer (On its own, Holding), Discriminate (Contrast-proof). Recall uses the Meet phrase even when Meet is off.")),
     el('div', { class: 'start-row' }, start, el('span', {}, count, ' ', skipped)),
     note,
     el('fieldset', { class: 'progress-box' },
