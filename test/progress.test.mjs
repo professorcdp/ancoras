@@ -334,7 +334,7 @@ test('applyEvent on version 2 keeps level, run and holdFrom, moves streak/days/e
   assert.deepEqual(q.cells[K].missDates, ['2026-10-02', '2026-10-10']);
   assert.equal(q.cells[K].lastMiss, '2026-10-10');
   assert.equal(q.cells[K].last, '2026-10-10');
-  assert.equal(q.cells[K].run, 1);
+  assert.equal(q.cells[K].run, 0); // changed by brief 2-04: a wrong scored tap sets run to 0 (was: stayed 1)
   assert.equal(q.cells[K].slipping, '2026-10-10');
   assert.equal(q.cells[K].holdFrom, '2026-10-01');
   // a first answer on an empty cell gives a full version 2 record
@@ -573,14 +573,14 @@ test('a new form record from a blank start shares nothing with another blank rec
   assert.notEqual(a.missDates, b.missDates);
 });
 
-// Changed by brief 2-03: slipping now moves (a miss sets it), so this keeps only run, holdFrom and "no level 5".
-// All events are on one day, so no drop happens.
-test('run and holdFrom are never changed by one day of events and no event gives level 5', () => {
+// Changed by brief 2-04: scored Discriminate taps now change run (and can give level 5), so this keeps only the
+// events that leave run alone: Meet, Recall, Echo, Transfer, and taps that do not count. Level 5 is checked elsewhere.
+test('run and holdFrom are never changed by one day of Meet, Recall, Echo, Transfer or non-counting taps', () => {
   const base = { ...blankRecord(), level: 4, run: 2, holdFrom: '2026-09-01',
     days: ['2026-10-01', '2026-10-04', '2026-10-09'] };
   let p = { version: 2, cells: { [K]: base } };
   const events = [{ key: K, step: 'meet' }, ev('recall', 'correct'), ev('echo', 'wrong'), transfer('correct'),
-    transfer('wrong'), tap('correct'), tap('wrong'), tap('correct'), tap('correct'), tap('correct')];
+    transfer('wrong'), tap('correct', false), tap('wrong', false)];
   for (const e of events) {
     p = applyEvent(p, e, '2026-10-12');
     assert.equal(rec(p).run, 2);
@@ -832,4 +832,170 @@ test('a drop leaves the old record\'s arrays and objects separate from the new o
   assert.notEqual(rec(next).days, rec(start).days);
   assert.notEqual(rec(next).misses, rec(start).misses);
   assert.notEqual(rec(next).missDates, rec(start).missDates);
+});
+
+// ---- Level 5, Contrast-proof (brief 2-04) ----
+
+test('CONTRAST_RUN is 3', () => {
+  assert.equal(P.CONTRAST_RUN, 3);
+});
+
+test('each correct scored tap raises run by one and a wrong scored tap sets it to 0', () => {
+  let p = withRec({ level: 2 });
+  for (let i = 1; i <= 4; i++) {
+    p = applyEvent(p, tap('correct'), D(10));
+    assert.equal(rec(p).run, i);
+  }
+  p = applyEvent(p, tap('wrong'), D(10));
+  assert.equal(rec(p).run, 0);
+  p = applyEvent(p, tap('almost'), D(10));
+  assert.equal(rec(p).run, 0);
+  p = applyEvent(p, tap('correct'), D(10));
+  assert.equal(rec(p).run, 1);
+  p = applyEvent(p, tap('almost'), D(10));
+  assert.equal(rec(p).run, 0);
+});
+
+test('non-counting taps, looked-up taps and Meet, Recall, Echo and Transfer events leave run as it was', () => {
+  const start = withRec({ level: 2, run: 2 });
+  const events = [
+    tap('correct', false), tap('wrong', false), { ...tap('correct'), lookedUp: true }, { ...tap('wrong'), lookedUp: true },
+    { key: K, step: 'meet' }, ev('recall', 'correct'), ev('recall', 'wrong'), ev('echo', 'correct'),
+    ev('echo', 'almost'), transfer('correct'), transfer('wrong'), transfer('correct', false),
+  ];
+  for (const e of events) assert.equal(rec(applyEvent(start, e, D(10))).run, 2, JSON.stringify(e));
+});
+
+test('a level 4 form becomes level 5 on its third correct scored tap in a row, not on the second', () => {
+  let p = form(4);
+  p = applyEvent(p, tap('correct'), D(10));
+  assert.equal(rec(p).level, 4);
+  p = applyEvent(p, tap('correct'), D(10));
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).run, 2);
+  p = applyEvent(p, tap('correct'), D(10));
+  assert.equal(rec(p).level, 5);
+  assert.equal(rec(p).run, 3);
+  assert.equal(rec(p).slipping, null);
+});
+
+test('a wrong tap in between starts the run again: level 5 needs three correct taps after it', () => {
+  let p = form(4);
+  p = applyEvent(p, tap('correct'), D(10));
+  p = applyEvent(p, tap('correct'), D(10));
+  p = applyEvent(p, tap('wrong'), D(10)); // also marks the level 4 form slipping
+  assert.equal(rec(p).run, 0);
+  assert.equal(rec(p).level, 4);
+  // the run restarts at 0 after the wrong tap, so two more correct taps make run 2, not 4
+  let q = form(4);
+  q = applyEvent(q, tap('correct'), D(10));
+  q = applyEvent(q, tap('correct'), D(10));
+  q = applyEvent(q, tap('wrong'), D(10));
+  q = applyEvent(q, tap('correct'), D(10));
+  q = applyEvent(q, tap('correct'), D(10));
+  assert.equal(rec(q).level, 4);
+  assert.equal(rec(q).run, 2);
+});
+
+test('a form that is not slipping and has run 2 is promoted by one more correct tap, but a non-counting tap does nothing', () => {
+  assert.equal(rec(applyEvent(form(4, { run: 2 }), tap('correct', false), D(10))).level, 4);
+  assert.equal(rec(applyEvent(form(4, { run: 2 }), tap('correct'), D(10))).level, 5);
+});
+
+test('level 5 keeps counting: a fourth correct tap raises run to 4 and the level stays 5', () => {
+  const r = rec(applyEvent(form(5), tap('correct'), D(10)));
+  assert.equal(r.level, 5);
+  assert.equal(r.run, 4);
+});
+
+test('a form below level 4 does not become level 5 however long its run', () => {
+  for (const level of [0, 1, 2, 3]) {
+    let p = withRec({ level, days: level === 3 ? [D(9)] : [] });
+    for (let i = 0; i < 6; i++) p = applyEvent(p, tap('correct'), D(10));
+    assert.equal(rec(p).run, 6);
+    assert.equal(rec(p).level, Math.max(level, 1), `level ${level}`);
+  }
+});
+
+test('a run of 3 built before level 4 makes the form level 5 on the first-try Transfer that makes it Holding', () => {
+  let p = withRec({ level: 3, days: [D(1), D(5)], run: 3 });
+  p = applyEvent(p, transfer('correct'), D(9)); // third day, 8 days from the first: Holding
+  assert.equal(rec(p).level, 5);
+  assert.equal(rec(p).run, 3);
+  // a Transfer that does not make it Holding leaves it at 3
+  const q = applyEvent(withRec({ level: 3, days: [D(1), D(5)], run: 3 }), transfer('correct'), D(7));
+  assert.equal(rec(q).level, 3);
+  // so does a Transfer retry (not first try)
+  const r = applyEvent(withRec({ level: 3, days: [D(1), D(5)], run: 3 }), transfer('correct', false), D(9));
+  assert.equal(rec(r).level, 3);
+});
+
+test('a level 4 form with a full run that is somehow still level 4 is promoted on any event that counts', () => {
+  assert.equal(rec(applyEvent(form(4, { run: 3 }), ev('recall', 'correct'), D(10))).level, 5);
+  assert.equal(rec(applyEvent(form(4, { run: 3 }), { key: K, step: 'meet' }, D(10))).level, 5);
+});
+
+test('an event that is ignored does not promote: looked up, or a non-counting tap', () => {
+  const start = form(4, { run: 3 });
+  assert.deepEqual(applyEvent(start, { ...transfer('correct'), lookedUp: true }, D(10)), start);
+  assert.deepEqual(applyEvent(start, tap('correct', false), D(10)), start);
+});
+
+test('a slipping level 4 form is not promoted by a run of 3', () => {
+  let p = form(4, { slipping: D(10) });
+  for (let i = 0; i < 4; i++) p = applyEvent(p, tap('correct'), D(12));
+  assert.equal(rec(p).run, 4);
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).slipping, D(10));
+});
+
+test('a slipping level 4 form with a full run becomes level 5 on the later-day first-try Transfer that clears the mark', () => {
+  const start = form(4, { slipping: D(10), run: 3 });
+  const r = rec(applyEvent(start, transfer('correct'), D(11)));
+  assert.equal(r.slipping, null);
+  assert.equal(r.level, 5);
+  // same day as the mark: not cleared, so not promoted
+  const same = rec(applyEvent(start, transfer('correct'), D(10)));
+  assert.equal(same.slipping, D(10));
+  assert.equal(same.level, 4);
+});
+
+test('a wrong scored tap on a level 5 form keeps level 5, marks it slipping and sets run to 0', () => {
+  const r = rec(applyEvent(form(5), tap('wrong'), D(10)));
+  assert.equal(r.level, 5);
+  assert.equal(r.slipping, D(10));
+  assert.equal(r.run, 0);
+  assert.equal(r.misses.discriminate, 1);
+});
+
+test('a later-day miss drops a slipping level 5 form to 4, and three new correct taps do not bring 5 back while slipping', () => {
+  let p = applyEvent(form(5), tap('wrong'), D(10));
+  p = applyEvent(p, ev('recall', 'wrong'), D(12));
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).slipping, D(12));
+  for (let i = 0; i < 3; i++) p = applyEvent(p, tap('correct'), D(13));
+  assert.equal(rec(p).run, 3);
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).slipping, D(12));
+});
+
+test('a level 5 form with a mark keeps level 5 through correct taps on the same day (no change from slice 2-03)', () => {
+  let p = applyEvent(form(5), tap('wrong'), D(10));
+  for (let i = 0; i < 3; i++) p = applyEvent(p, tap('correct'), D(10));
+  assert.equal(rec(p).level, 5);
+  assert.equal(rec(p).slipping, D(10));
+});
+
+test('the input progress is unchanged after the level 5 events', () => {
+  const starts = [form(4), form(4, { run: 2 }), form(4, { run: 3, slipping: D(10) }), form(5), form(3, { run: 3, days: [D(1), D(5)] })];
+  const events = [tap('correct'), tap('wrong'), tap('correct', false), transfer('correct'), ev('recall', 'correct')];
+  for (const s of starts) {
+    const copy = snapshot(s);
+    for (const e of events) {
+      for (const day of [D(10), D(12)]) {
+        applyEvent(s, e, day);
+        assert.deepEqual(s, copy, JSON.stringify(e));
+      }
+    }
+  }
 });

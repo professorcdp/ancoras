@@ -1,7 +1,7 @@
 # Brief 2-04: level 5 (Contrast-proof), top level per form, verb+tense complete
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §1)
-**Status:** draft
+**Status:** merged
 **Branch:** slice/2-04-contrast-proof (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -100,10 +100,24 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
-- **Tests commit:** (and the failing output, trimmed)
-- **Code commit:** (and the passing output, trimmed)
-- **Reviewer verdict:** (the round if reworked, and any findings)
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Started from commit:** ae185e3 (on stage-2)
+- **Tests commit:** c13e018. Test-writer: 17 new tests in test/progress.test.mjs and 12 in
+  test/session.test.mjs; two older progress tests changed because this brief makes them
+  untrue (a wrong counting tap now sets `run` to 0; "no event gives level 5" narrowed to the
+  events that leave `run` alone). Only the two test files changed. Lead ran `node --test`:
+  337 tests, 311 pass, 26 fail, for the expected reasons (`CONTRAST_RUN`, `topLevel`,
+  `tenseComplete` missing; `run` never counted; nothing promotes to 5). Four new tests pass
+  already and are guards (ignored events leave `run` alone and do not promote; input
+  unchanged).
+- **Code commit:** 461be3d. Builder: first try; changed only js/progress.js and js/session.js.
+  Test files unchanged since the tests commit (`git diff c13e018 -- test/` is empty). Lead
+  ran `node --test`: 337 tests, 337 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
+  verbs, 150 anchors, 142 cells covered".
+- **Reviewer verdict:** PASS, round 1, no blocking items and no other findings; all 10
+  judging points met. The reviewer ran `node --test` (337/337) and `node validate.mjs` (OK),
+  confirmed the tests were not changed after the tests commit, and that the new import in
+  js/session.js creates no circular import.
+- **Checked by the lead, not the reviewer:** none listed (rules only). After each helper the
+  lead checked which files changed and ran the whole suite.
 - **Issues opened:**
 - **Merged as:**

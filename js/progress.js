@@ -16,6 +16,7 @@ export const HOLD_DAYS = 3;
 export const HOLD_SPAN = 7;
 export const MASTERY_STREAK = 3;
 export const MASTERY_DAYS = 2;
+export const CONTRAST_RUN = 3;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -130,6 +131,7 @@ export function applyEvent(progress, event, today) {
   } else if (step === 'discriminate') {
     rec.streak = correct ? old.streak + 1 : 0;
     rec.events = old.events + 1;
+    rec.run = correct ? old.run + 1 : 0;
     miss = !correct;
   }
   if (miss) {
@@ -147,6 +149,7 @@ export function applyEvent(progress, event, today) {
       }
     }
   }
+  if (rec.level === 4 && rec.run >= CONTRAST_RUN && rec.slipping === null) rec.level = 5;
   return { ...progress, version: VERSION, cells: { ...progress.cells, [event.key]: rec } };
 }
 

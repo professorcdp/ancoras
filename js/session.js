@@ -3,6 +3,7 @@
 
 import { isObject, cellKey, formRegex } from './validate.js';
 import { CORRECT } from './grade.js';
+import { levelOf } from './progress.js';
 
 const list = x => (Array.isArray(x) ? x : []);
 const verbsOf = data => (isObject(data?.verbs) ? data.verbs : {});
@@ -338,6 +339,24 @@ export function discriminateItemsFor(data, cell, rng = Math.random, sessionVerbs
     }
   }
   return items;
+}
+
+// The highest level a form can reach: 5 when Discriminate could ask a scored question about
+// it with its whole confusion set in the session, else 4. Does not depend on chance.
+export function topLevel(data, verb, tense, person) {
+  const v = verbsOf(data)[verb];
+  if (typeof v?.forms?.[tense]?.[person] !== 'string') return 4;
+  const cell = { key: cellKey(verb, tense, person), verb, tense, person };
+  const items = discriminateItemsFor(data, cell, () => 0, [verb, ...list(v.confusion_set)]);
+  return items.some(i => i.counts === true) ? 5 : 4;
+}
+
+// True when the verb has forms in the tense and every one is at its top level or above.
+export function tenseComplete(data, progress, verb, tense) {
+  const forms = verbsOf(data)[verb]?.forms?.[tense];
+  const persons = isObject(forms) ? Object.keys(forms) : [];
+  return persons.length > 0 && persons.every(p =>
+    levelOf(progress, cellKey(verb, tense, p)) >= topLevel(data, verb, tense, p));
 }
 
 // Discriminate tally per cell from the taps in a session ({ key, counts, right } each):
