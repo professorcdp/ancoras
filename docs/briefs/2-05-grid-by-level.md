@@ -148,7 +148,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `.mastered-tag` and `.reset-tag` stay, for slice 2-06). Points 6 and 7 can only be checked
   loosely from source, so the reviewer reads the code for them; the lead's browser check
   covers the rest.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** 9a78248. Builder: first try; changed only js/progress.js, js/picker.js and
+  style.css. Test files unchanged since the tests commit. Lead ran `node --test`: 361 tests,
+  361 pass, 0 fail; `node --check js/picker.js` OK; `node validate.mjs`: "anchors.json OK:
+  15 verbs, 150 anchors, 142 cells covered". The builder did not open a browser: layout,
+  colors and taps are unchecked until the lead's browser check.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
