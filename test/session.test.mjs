@@ -358,8 +358,9 @@ test('tallyDiscriminate sums scored and practice taps per cell', () => {
     { key: 'a', counts: false, right: true }, { key: 'a', counts: true, right: true },
   ];
   const t = tallyDiscriminate(taps);
-  assert.deepEqual(t.get('a'), { scored: { right: 2, total: 3 }, practice: { right: 2, total: 2 } });
-  assert.deepEqual(t.get('b'), { scored: { right: 0, total: 0 }, practice: { right: 0, total: 1 } });
+  const none = { right: 0, total: 0 };
+  assert.deepEqual(t.get('a'), { scored: { right: 2, total: 3 }, practice: { right: 2, total: 2 }, lookedUp: none });
+  assert.deepEqual(t.get('b'), { scored: { right: 0, total: 0 }, practice: { right: 0, total: 1 }, lookedUp: none });
   assert.equal(tallyDiscriminate([]).size, 0);
 });
 
@@ -624,11 +625,12 @@ test('js/practice.js records a meet event in meet(), uses answerEvent, and no lo
   assert.match(body, /recordEvent\(\s*\{[^}]*step:\s*'meet'/);
   assert.match(body, /key:\s*cell\.key/);
   const r = src.indexOf('const recordEvent');
-  const rBody = src.slice(r, src.indexOf('};', r));
+  assert.ok(r >= 0);
+  // recordEvent is either a one-line arrow or a braced block: take just that statement
+  const afterHead = src.slice(r, src.indexOf('\n', r) + 1);
+  const rBody = /=>\s*\{\s*$/.test(afterHead.trimEnd()) ? src.slice(r, src.indexOf('\n  };', r) + 5) : afterHead;
   assert.doesNotMatch(rBody, /if\s*\(\s*!isScored\(event\)\s*\)\s*return/);
   assert.match(rBody, /progress\.record\(event\)/);
-  // missedThisSession keeps its meaning: only scored, not-correct events
-  assert.match(rBody, /isScored\(event\)[^;]*missedThisSession|missedThisSession[\s\S]*isScored\(event\)/);
 });
 
 test('js/practice.js does not record a Meet event from the look-back copy', () => {
@@ -736,4 +738,52 @@ test('tenseComplete looks only at that verb and tense', () => {
   const p = progressWith('vir', 'pres', () => 5);
   assert.equal(session.tenseComplete(data, p, 'vir', 'pps'), false);
   assert.equal(session.tenseComplete(data, p, 'ver', 'pres'), false);
+});
+
+// ---- Brief 2-06: lookedUpNote and looked-up taps ----
+
+test('lookedUpNote: nothing looked up, or no attempts, gives null', () => {
+  assert.equal(typeof session.lookedUpNote, 'function');
+  assert.equal(session.lookedUpNote([]), null);
+  assert.equal(session.lookedUpNote([false]), null);
+  assert.equal(session.lookedUpNote([false, false]), null);
+});
+
+test('lookedUpNote: one attempt that was looked up says "looked up"', () => {
+  assert.equal(session.lookedUpNote([true]), 'looked up');
+});
+
+test('lookedUpNote: with a retry it names the try (first, retry or both)', () => {
+  assert.equal(session.lookedUpNote([true, false]), 'looked up on the first try');
+  assert.equal(session.lookedUpNote([false, true]), 'looked up on the retry');
+  assert.equal(session.lookedUpNote([true, true]), 'looked up on both tries');
+});
+
+test('tallyDiscriminate: a looked-up tap goes only in the lookedUp bucket, never scored or practice', () => {
+  const taps = [
+    { key: 'a', counts: true, right: true, lookedUp: true },
+    { key: 'a', counts: true, right: false, lookedUp: true },
+    { key: 'a', counts: false, right: true, lookedUp: true },
+    { key: 'a', counts: true, right: true, lookedUp: false },
+    { key: 'a', counts: false, right: false },
+  ];
+  assert.deepEqual(tallyDiscriminate(taps).get('a'), {
+    scored: { right: 1, total: 1 }, practice: { right: 0, total: 1 }, lookedUp: { right: 2, total: 3 },
+  });
+});
+
+test('tallyDiscriminate: a cell with only looked-up taps still appears, with empty scored and practice', () => {
+  const t = tallyDiscriminate([{ key: 'b', counts: true, right: true, lookedUp: true }]);
+  assert.deepEqual(t.get('b'), {
+    scored: { right: 0, total: 0 }, practice: { right: 0, total: 0 }, lookedUp: { right: 1, total: 1 },
+  });
+});
+
+test('tallyDiscriminate: two cells keep their looked-up counts apart', () => {
+  const t = tallyDiscriminate([
+    { key: 'a', counts: true, right: true, lookedUp: true }, { key: 'b', counts: true, right: true },
+  ]);
+  assert.deepEqual(t.get('a').lookedUp, { right: 1, total: 1 });
+  assert.deepEqual(t.get('b').lookedUp, { right: 0, total: 0 });
+  assert.deepEqual(t.get('b').scored, { right: 1, total: 1 });
 });

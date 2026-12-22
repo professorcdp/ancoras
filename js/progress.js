@@ -7,15 +7,12 @@
 // days    distinct local dates on which Transfer's FIRST attempt was correct
 //         (SPEC's sessions_correct = days.length).
 // events  how many scored answers the cell has had (0 = never practiced: 'new').
-// Mastered is derived, never stored: streak ≥ 3 and at least 2 days.
 
 import { CORRECT } from './grade.js';
 
 export const VERSION = 2;
 export const HOLD_DAYS = 3;
 export const HOLD_SPAN = 7;
-export const MASTERY_STREAK = 3;
-export const MASTERY_DAYS = 2;
 export const CONTRAST_RUN = 3;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -153,20 +150,14 @@ export function applyEvent(progress, event, today) {
   return { ...progress, version: VERSION, cells: { ...progress.cells, [event.key]: rec } };
 }
 
-export function isMastered(rec) {
-  return rec.streak >= MASTERY_STREAK && rec.days.length >= MASTERY_DAYS;
-}
-
-// 'new' (no scored answers yet), 'learning', or 'mastered'.
-export function cellStatus(progress, key) {
-  const rec = cellRecord(progress, key);
-  if (!rec.events) return 'new';
-  return isMastered(rec) ? 'mastered' : 'learning';
-}
-
-// A verb+tense is mastered when it has covered cells and all of them are mastered.
-export function groupMastered(progress, keys) {
-  return keys.length > 0 && keys.every(k => cellStatus(progress, k) === 'mastered');
+// What a session changed on one form: short strings, level change first, then slipping.
+export function levelChanges(before, after) {
+  const out = [];
+  if (after.level > before.level) out.push(`↑ from ${LEVELS[before.level]}`);
+  else if (after.level < before.level) out.push(`↓ from ${LEVELS[before.level]}`);
+  if (after.slipping && !before.slipping) out.push('slipping');
+  else if (before.slipping && !after.slipping) out.push('no longer slipping');
+  return out;
 }
 
 // The four plain-words lines about one form (the home screen's details). `top` is 4 or 5.

@@ -1,7 +1,7 @@
 # Brief 2-06: the session summary shows levels; "looked up" per attempt
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §4; issues #28, #40, #65)
-**Status:** draft
+**Status:** merged
 **Branch:** slice/2-06-summary-by-level (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -134,10 +134,46 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
-- **Tests commit:** (and the failing output, trimmed)
-- **Code commit:** (and the passing output, trimmed)
-- **Reviewer verdict:** (the round if reworked, and any findings)
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Started from commit:** b62bbc5 (on stage-2)
+- **Tests commit:** 59d355a. Test-writer: `levelChanges` (8) and two "old code is gone" tests
+  in test/progress.test.mjs; `lookedUpNote` (3) and `tallyDiscriminate` (3 new, 1 updated)
+  in test/session.test.mjs; the new test/summary-levels.test.mjs (source checks of
+  js/practice.js and style.css); the `.reset-tag` guard in test/home-levels.test.mjs
+  replaced. Removed from test/progress.test.mjs, as the brief removes the functions: the
+  three "mastered" tests, the "existing cellStatus…" guard, one `cellStatus` assertion, and
+  the named imports. Only test files changed. Lead ran `node --test`: 384 tests, 356 pass,
+  28 fail, for the expected reasons (functions missing; the summary still says Progress,
+  streak, mastered; the old CSS still there). Point 5 (#40) is covered by the
+  `lookedUpNote([true, false])` test plus a loose source check; the lead's browser check
+  covers the screen.
+- **Test corrected:** 3ca53e7. The builder's code passed 383 of 384 and the builder stopped at one
+  older test in test/session.test.mjs (from slice 2-02) whose last assertion required
+  `missedThisSession` in `recordEvent`, which this brief removes. The lead read it and
+  agreed. A fresh test-writer removed that one assertion and made the test look only at
+  `recordEvent` itself; every other assertion kept. The reviewer's "tests commit" is this one.
+- **Code commit:** 12c9bca. Builder: changed only js/progress.js, js/session.js, js/practice.js and
+  style.css. Lead ran `node --test`: 384 tests, 384 pass, 0 fail; `node --check
+  js/practice.js` OK; `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142
+  cells covered". The builder did not open a browser.
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 8 judging points met (4, 5 and 7
+  by reading the code). The reviewer ran `node --test` (384/384), `node --check
+  js/practice.js` and `node validate.mjs` (OK), and confirmed no test changed after the
+  tests commit. One other finding: in the Discriminate column `(+N looked up)` has no space
+  in front of it, so its spacing depends on the tag's margin (chore, later).
+- **Checked by the lead, not the reviewer:** done 2026-12-22 in headless Chrome driven by a
+  script, throwaway profile with no saved progress, local server, 412×915 touch. A session
+  of vir · PPS · eu, tu, ele with all steps was played through (20 screens): all Recalls
+  and the Echo right first time; Transfer *vieste* answered after opening Forms; Transfer
+  *vim* deliberately wrong, then right on the second try; Transfer *veio* right first time.
+  Summary rows: eu "✓ first try | ✓ first try | — | ✓ on retry | In a phrase ↑ from New";
+  tu "… | ✓ first try looked up | In a phrase ↑ from New"; ele "… | ✓ first try | On its own
+  ↑ from New". The explanatory line is the new one; "streak" and "master" appear nowhere on
+  the page; no console errors. Saved under "ancoras.progress.v2" (the old key stayed empty):
+  eu level 2, one Transfer miss dated today, `lastMiss` today; tu level 2, no events (the
+  looked-up answer changed nothing); ele level 3 with today in `days`; all three have `last`
+  today. This also covers the check owed from slice 2-02. Seen: the table scrolls sideways
+  on a phone and the Level column starts off-screen (#68). Not checked on screen: the
+  "looked up on the first try" wording (covered by its test and the reviewer's reading), the
+  Discriminate column's "(+N looked up)", and the ↓ / slipping tags (they need several days).
+- **Issues opened:** #68 (summary layout on phones; the reviewer's spacing finding). #65 closed (fixed here).
 - **Merged as:**

@@ -2,9 +2,9 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import {
-  emptyProgress, applyEvent, cellRecord, cellStatus, isMastered, groupMastered, validateProgress,
+  emptyProgress, applyEvent, cellRecord, validateProgress,
   localDate, isScored, VERSION,
 } from '../js/progress.js';
 import * as P from '../js/progress.js'; // the new version 2 names, so each test fails on its own now
@@ -44,18 +44,6 @@ test('a correct retry builds the streak but adds no day; Discriminate adds no da
   assert.equal(cellRecord(p, K).streak, 2);
 });
 
-test('mastered is derived: streak ≥ 3 and 2 days; a miss un-derives it, days stay', () => {
-  let p = run([transfer('correct')], '2026-10-09');
-  p = run([transfer('correct'), tap('correct')], '2026-10-10', p);
-  assert.equal(cellStatus(p, K), 'mastered');
-  assert.ok(isMastered(cellRecord(p, K)));
-  p = run([tap('wrong')], '2026-10-10', p);
-  assert.equal(cellStatus(p, K), 'learning');
-  assert.equal(cellRecord(p, K).days.length, 2);
-  // streak 3 on a single day is not enough
-  assert.equal(cellStatus(run([transfer('correct'), tap('correct'), tap('correct')]), K), 'learning');
-});
-
 // Changed by brief 2-02: Recall and Echo events now reach progress (level and misses), so the old
 // "never touch progress" claim is narrowed to practice-only Discriminate taps; isScored is unchanged.
 test('practice-only Discriminate taps never touch progress; Recall and Echo are still not "scored"', () => {
@@ -67,25 +55,6 @@ test('practice-only Discriminate taps never touch progress; Recall and Echo are 
   for (const e of [{ key: K, step: 'recall', result: 'correct' }, { key: K, step: 'echo', result: 'wrong' }]) {
     assert.equal(isScored(e), false);
   }
-  assert.equal(cellStatus(start, K), 'new');
-});
-
-test('status: new → learning → mastered, per cell', () => {
-  const p = run([tap('wrong')]);
-  assert.equal(cellStatus(p, K), 'learning');
-  assert.equal(cellStatus(p, 'ver.pps.eu'), 'new');
-});
-
-test('a verb+tense is mastered only when all its covered cells are', () => {
-  const two = ['vir.pps.eu', 'vir.pps.tu'];
-  let p = emptyProgress();
-  for (const key of two) {
-    p = run([transfer('correct', true, key)], '2026-10-09', p);
-    p = run([transfer('correct', true, key), tap('correct', true, key)], '2026-10-10', p);
-  }
-  assert.equal(groupMastered(p, two), true);
-  assert.equal(groupMastered(p, [...two, 'vir.pps.ele']), false);
-  assert.equal(groupMastered(p, []), false);
 });
 
 test('applyEvent does not change its input', () => {
@@ -590,10 +559,7 @@ test('run and holdFrom are never changed by one day of Meet, Recall, Echo, Trans
   }
 });
 
-test('existing cellStatus and mastery still follow streak and days after the new events', () => {
-  const p = at([{ key: K, step: 'meet' }, ev('recall', 'correct')]);
-  assert.equal(cellStatus(p, K), 'new'); // no scored answer yet
-});
+// Brief 2-06 removed the tests of cellStatus, isMastered and groupMastered (the functions are gone).
 
 // ---- Slipping and dropping (brief 2-03) ----
 
@@ -1060,4 +1026,69 @@ test('summarizeForms: slipping forms are counted after a comma, and a slipping f
 test('summarizeForms: an empty list and a single form', () => {
   assert.equal(P.summarizeForms([]), '0 of 0 forms at their top level');
   assert.equal(P.summarizeForms([{ level: 4, top: 4, slipping: false }]), '1 of 1 forms at their top level');
+});
+
+// ---- Brief 2-06: levelChanges and the removed mastery code ----
+
+test('levelChanges: no change gives an empty list', () => {
+  assert.equal(typeof P.levelChanges, 'function');
+  assert.deepEqual(P.levelChanges(rec25({ level: 3 }), rec25({ level: 3 })), []);
+  assert.deepEqual(P.levelChanges(blankRecord(), blankRecord()), []);
+  const s = rec25({ level: 4, slipping: '2026-12-10' });
+  assert.deepEqual(P.levelChanges(s, { ...s }), []);
+});
+
+test('levelChanges: a gain says "↑ from" and the old level name', () => {
+  assert.deepEqual(P.levelChanges(rec25({ level: 1 }), rec25({ level: 3 })), ['↑ from Met']);
+  assert.deepEqual(P.levelChanges(blankRecord(), rec25({ level: 1 })), ['↑ from New']);
+  assert.deepEqual(P.levelChanges(rec25({ level: 4 }), rec25({ level: 5 })), ['↑ from Holding']);
+});
+
+test('levelChanges: a drop says "↓ from" and the old level name', () => {
+  assert.deepEqual(P.levelChanges(rec25({ level: 4 }), rec25({ level: 3 })), ['↓ from Holding']);
+  assert.deepEqual(P.levelChanges(rec25({ level: 5 }), rec25({ level: 4 })), ['↓ from Contrast-proof']);
+});
+
+test('levelChanges: newly slipping says "slipping"; clearing the mark says "no longer slipping"', () => {
+  assert.deepEqual(P.levelChanges(rec25({ level: 4 }), rec25({ level: 4, slipping: '2026-12-10' })), ['slipping']);
+  assert.deepEqual(P.levelChanges(rec25({ level: 4, slipping: '2026-12-10' }), rec25({ level: 4 })), ['no longer slipping']);
+});
+
+test('levelChanges: a form that was already slipping and still is gives nothing for the mark', () => {
+  const a = rec25({ level: 4, slipping: '2026-12-10' });
+  assert.deepEqual(P.levelChanges(a, rec25({ level: 4, slipping: '2026-12-12' })), []);
+});
+
+test('levelChanges: a gain and new slipping give both, gain first (Met to On its own, then a miss)', () => {
+  assert.deepEqual(P.levelChanges(rec25({ level: 1 }), rec25({ level: 3, slipping: '2026-12-10' })), ['↑ from Met', 'slipping']);
+});
+
+test('levelChanges: a drop that also clears the mark gives both, level first', () => {
+  assert.deepEqual(
+    P.levelChanges(rec25({ level: 3, slipping: '2026-12-10' }), rec25({ level: 2 })), ['↓ from On its own', 'no longer slipping']);
+});
+
+test('levelChanges: works from a blank record and does not change its inputs', () => {
+  const b = blankRecord(), a = rec25({ level: 2, days: [] });
+  const copy = JSON.stringify([b, a]);
+  assert.deepEqual(P.levelChanges(b, a), ['↑ from New']);
+  assert.equal(JSON.stringify([b, a]), copy);
+});
+
+test('the mastery code is gone from progress.js; isScored stays', () => {
+  for (const name of ['MASTERY_STREAK', 'MASTERY_DAYS', 'isMastered', 'cellStatus', 'groupMastered']) {
+    assert.equal(name in P, false, `${name} is still exported`);
+  }
+  assert.equal(typeof P.isScored, 'function');
+});
+
+test('no file in js/, review/ or test/ imports a removed mastery name', () => {
+  const removed = /\b(cellStatus|isMastered|groupMastered|MASTERY_STREAK|MASTERY_DAYS)\b/;
+  const dirs = ['../js/', '../review/', './'];
+  for (const d of dirs) {
+    for (const f of readdirSync(new URL(d, import.meta.url)).filter(x => /\.m?js$/.test(x))) {
+      if (f === 'progress.js' || f === 'progress.test.mjs' || f === 'home-levels.test.mjs' || f === 'summary-levels.test.mjs') continue;
+      assert.doesNotMatch(readFileSync(new URL(d + f, import.meta.url), 'utf8'), removed, `${d}${f} mentions a removed name`);
+    }
+  }
 });
