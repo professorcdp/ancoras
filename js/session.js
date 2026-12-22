@@ -411,3 +411,15 @@ export function formsFocus(data, cells, { highlight = true, sessionVerbs } = {})
   const keys = highlight ? shown.filter(c => kept.includes(c.verb)).filter(c => c.tense && c.person).map(c => cellKey(c.verb, c.tense, c.person)) : [];
   return { verbs: kept, highlight: new Set(keys) };
 }
+
+// The event to record for a typed answer. In Recall and Echo what counts for a form is the
+// grade of that form inside the phrase, not the whole phrase (decision 0022 §1).
+export function answerEvent(cell, step, outcome, { firstAttempt, lookedUp } = {}) {
+  let result = outcome?.result;
+  if (step === 'recall' || step === 'echo') {
+    const fold = x => String(x ?? '').normalize('NFC').toLowerCase();
+    const own = (outcome?.forms ?? []).find(f => fold(f.form) === fold(cell.form));
+    if (own) result = own.grade;
+  }
+  return { key: cell.key, step, result, firstAttempt, lookedUp };
+}
