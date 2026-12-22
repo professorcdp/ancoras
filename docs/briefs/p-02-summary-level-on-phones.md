@@ -132,7 +132,36 @@ space.
 **Blocks this slice:** any point above not met; a failing, fake or weakened test; a file changed outside the lists above; a security, privacy or data-loss risk; a secret in the code.
 
 ## Rework
-Filled in by the lead only if the reviewer blocked the slice: the blocking items, and who fixes each.
+### Round 1 (2026-12-22): the lead's phone check failed; the brief had a hole
+The reviewer passed round 1. The lead's browser check at 412×915 then found that the tags
+never drop to the next line: the name span and the tag spans sit side by side with **no
+space between them**, and a browser only breaks a line at a space. With the short tag
+"↑ from New" the Level column still fits (right edge 359 of 396), but with a longer one
+(tried: "On its own" + "↓ from Holding steady" + "slipping") its right edge is at 529, off
+the screen. The cell's text also reads "Met↑ from New", run together. This is a fault in
+the brief's "What to build" item 2, not in the builder's work.
+
+**Fix.** In `levelCell` in `js/practice.js`, each change tag is preceded by a separate `' '`
+text child, so the line can break before any tag. Build it in the `tags` list itself:
+
+```js
+const tags = levelChanges(cellRecord(before, cell.key), rec).map(t =>
+  [' ', el('span', { class: ... as now ... }, t)]);
+```
+
+and leave the `return el('td', { class: 'level', ... }, el('span', { class: 'lv-name' }, LEVELS[rec.level]), ...tags);`
+line as it is (`el` flattens the pairs). No space is added when there are no tags. Nothing
+else changes; `style.css` is expected to need no change.
+
+**Extra judging point 9.** In `levelCell`, every change tag span is preceded by a separate
+`' '` child (the `tags` list maps each change to `[' ', el('span', ...)]`); the tag's own
+text and classes are unchanged.
+
+- **Test-writer:** add one test for point 9 to test/summary-levels.test.mjs, shown failing;
+  change no existing test.
+- **Builder:** make it pass, in js/practice.js only.
+- Then a fresh reviewer, and the lead repeats the browser check, this time also with the
+  widest Level cell.
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
