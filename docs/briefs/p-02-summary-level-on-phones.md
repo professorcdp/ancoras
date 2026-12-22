@@ -190,3 +190,7 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   tag is preceded by a separate space child"); no existing test changed. Lead ran
   `node --test`: 445 tests, 444 pass, 1 fail (the new one: "tags are not built as
   [' ', el('span', ...)] pairs").
+- **Rework round 1, code commit:** 241bcae. The builder changed js/practice.js only: the `tags`
+  list now maps each change to `[' ', el('span', ...)]`. Lead ran `node --test`: 445 tests,
+  445 pass, 0 fail; `node --check js/practice.js` OK; `node validate.mjs` OK. Test file
+  unchanged since cb47731.
