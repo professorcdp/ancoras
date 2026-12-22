@@ -63,7 +63,7 @@ Anchor fields:
 | `targets` | List of `{verb, tense, person, form}`. Every `form` appears verbatim in `pt`. |
 | `established` | `true` for fixed expressions and proverbs |
 | `needs_native_check` | `true` for composed sentences not yet verified by a native speaker |
-| `transfer` | Empty in v0.1. Reserved for extra gap-fill sentences (see step 5). |
+| `transfer` | Extra gap-fill sentences for step 5 (empty until #13). An entry is a string or `{pt, en}`; an entry marked `needs_native_check: true` is never shown to learners (decision 0022). |
 
 Current contents: 15 verbs, 150 anchors, all 142 cells covered (decision 0013).
 
@@ -80,6 +80,18 @@ The learner picks:
 
 The result is a list of cells. A session of 4–8 cells is typical; there is no minimum. Show
 the cell count before starting. Remember the last selection.
+
+**Guardrail before confusable pairs** (decision 0022). Judged per tense. A verb has a
+*foothold* in a tense when at least 4 of its 5 forms in that tense are at level 3 or above
+(§8). If the selection holds both verbs of a pair in a tense where neither has a foothold,
+show a plain warning before starting, with "Practice <verb> only" (the verb with more
+progress there; if equal, the first of the pair) and "Go ahead anyway". The presets give the
+same warning. It is advice, never a lock.
+
+**Giving you trouble.** The home screen lists up to 8 forms: slipping forms first (§8), then
+forms with 2 or more misses in the last 14 days. "Practice these" starts a session of
+exactly those forms with the steps currently chosen; it is exempt from the guardrail and
+does not change the remembered selection.
 
 ## 6. Practice steps
 
@@ -111,7 +123,13 @@ Interleave cells within a step, so the learner never answers the same cell twice
 A Forms button on every screen shows the paradigm of the verb on screen, and of its
 confusable partner only when that verb is in the session too (decision 0018), from
 `anchors.json`; an answer given after opening it is graded as usual but marked "looked up"
-and not counted toward mastery (decision 0015).
+and not counted toward the form's level or its misses (decisions 0015, 0022).
+
+What each step feeds (§8): Meet makes a form "Met"; Recall and Echo, right on the first try,
+"In a phrase" (judged on that form inside the typed phrase); Transfer, right on the first
+try, "On its own" and the days behind "Holding"; scored Discriminate taps, the run behind
+"Contrast-proof". A Transfer sentence that is still marked `needs_native_check` is not
+shown: the bare prompt is used until it is checked.
 
 ## 7. Grading
 
@@ -124,18 +142,33 @@ and not counted toward mastery (decision 0015).
   target form is present and correct, accept the answer and show the canonical phrase.
 - Provide on-screen buttons for á à â ã é ê í ó ô õ ú ç.
 
-## 8. Mastery
+## 8. Levels (decision 0022, replacing the mastery rule of decision 0009)
 
-Per cell, stored locally:
+Each form (cell) has a level, stored locally:
 
-- `streak`: consecutive correct answers on steps 4–5 (the bare-form steps).
-- `sessions_correct`: number of distinct days with a correct first attempt on step 5.
+| Level | Name | Earned by |
+|---|---|---|
+| 0 | New | never practiced |
+| 1 | Met | shown in Meet, or any scored answer |
+| 2 | In a phrase | Recall or Echo right on the first try, not looked up |
+| 3 | On its own | Transfer right on the first try, not looked up |
+| 4 | Holding | level 3 evidence on 3 different days, with at least 7 days between the first and the last |
+| 5 | Contrast-proof | pair verbs only: at level 4, and a run of 3 correct scored Discriminate answers for that form |
 
-A cell is **mastered** when `streak ≥ 3` and `sessions_correct ≥ 2`. A miss resets `streak`
-to 0 and clears mastered status. A verb+tense is mastered when all its covered cells are.
+- A form's level is the highest it has earned; switched-off steps are not required.
+- Verbs without a partner top out at 4, and so does a form Discriminate can never score
+  (the ir/ser PPS). A verb+tense is **complete** when every form is at its top level.
+- **After a miss** (wrong or "almost" on the first try, not looked up): a form at level 3 or
+  above keeps its level and is marked **slipping**. A first-try correct Transfer on a later
+  day clears the mark. A further miss on a later day while still slipping drops it one
+  level; a dropped level is earned again with new evidence.
+- **Saved per form:** level, evidence days, the Discriminate run, the slipping mark, misses
+  per step, the dates of recent misses, last practiced and last missed. Format version 2;
+  version 1 progress (in the browser or in an export file) is converted with nothing lost.
 
-The home screen shows a grid per verb (persons × tenses) colored by status: new, in progress,
-mastered. This grid is the "am I allowed to move on?" answer.
+The home screen shows a grid per verb (persons × tenses) colored by level, with slipping
+marked; tapping a square says its level, days and misses in words. This grid is the "am I
+allowed to move on?" answer. The session summary shows each form's level and what changed.
 
 ## 9. Audio
 
@@ -162,6 +195,20 @@ pre-generated audio files can replace it later.
 - **M5. Audio.** pt-PT speech synthesis.
 
 Stop after M5 and get the learner's feedback before adding anything.
+
+### Stages after v1 (decision 0020)
+
+- **Stage 1, quick fixes.** Done and closed 2026-12-20 (docs/evidence/stage-1.md).
+- **Stage 2, learning core** (decision 0022): levels per form with slipping (§8), misses
+  saved per form, the "Giving you trouble" list and the level grid (§5, §8), the guardrail
+  before confusable pairs (§5). More Transfer sentences (#13) run alongside.
+  **Exit:** all of that built and merged; `node --test` and `node validate.mjs` pass; a
+  saved-progress file exported from the live version 1 site imports cleanly into the new
+  version with nothing lost (the file kept as a test fixture, with no personal details in
+  it); checked in the browser at phone size; an evidence report for Jim. The Transfer
+  sentences are not needed for the exit. Stage 2 is built on a `stage-2` branch and reaches
+  `main` (the live site) only at the exit.
+- **Stages 3–5** are not designed yet and must not be started.
 
 ## 12. Planned, not in v1
 

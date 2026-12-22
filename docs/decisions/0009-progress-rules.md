@@ -1,7 +1,7 @@
 # 0009. Progress rules
 
 - **Date:** 2026-10-09
-- **Status:** accepted (advisor's defaults for M4, #5; agreed by Jim)
+- **Status:** replaced by 0022 on 2026-12-21 (was: accepted; advisor's defaults for M4, #5; agreed by Jim)
 
 ## Context
 SPEC §8 defines per-cell `streak` and `sessions_correct` and a mastered rule, but leaves open
