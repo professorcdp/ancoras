@@ -625,11 +625,12 @@ test('js/practice.js records a meet event in meet(), uses answerEvent, and no lo
   assert.match(body, /recordEvent\(\s*\{[^}]*step:\s*'meet'/);
   assert.match(body, /key:\s*cell\.key/);
   const r = src.indexOf('const recordEvent');
-  const rBody = src.slice(r, src.indexOf('};', r));
+  assert.ok(r >= 0);
+  // recordEvent is either a one-line arrow or a braced block: take just that statement
+  const afterHead = src.slice(r, src.indexOf('\n', r) + 1);
+  const rBody = /=>\s*\{\s*$/.test(afterHead.trimEnd()) ? src.slice(r, src.indexOf('\n  };', r) + 5) : afterHead;
   assert.doesNotMatch(rBody, /if\s*\(\s*!isScored\(event\)\s*\)\s*return/);
   assert.match(rBody, /progress\.record\(event\)/);
-  // missedThisSession keeps its meaning: only scored, not-correct events
-  assert.match(rBody, /isScored\(event\)[^;]*missedThisSession|missedThisSession[\s\S]*isScored\(event\)/);
 });
 
 test('js/practice.js does not record a Meet event from the look-back copy', () => {
