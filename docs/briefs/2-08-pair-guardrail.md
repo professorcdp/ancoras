@@ -148,7 +148,16 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** d214f56 (on stage-2)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** aed917d. Test-writer: 21 tests in test/session.test.mjs (`hasFoothold`,
+  `guardrail` against the real anchors.json, `guardrailText`, `guardrailDrops`) and 9 source
+  checks in test/home-levels.test.mjs; one slice 2-07 check rewritten (the "Practice these"
+  disabled state now lives in `syncPractice`, which must still mention `disabled`, `ok` and
+  `steps`). Only those two files changed. Lead ran `node --test`: 439 tests, 410 pass, 29
+  fail (28 new tests, plus the file entry), for the expected reasons (the four functions and
+  `FOOTHOLD_FORMS` missing; Start still calls `onStart(read())` directly; no alert box; no
+  `startBlocker` in `syncPractice`). Two new tests pass already and are guards. The source
+  checks pin that `update()` hides the box and that the existing `syncPractice` and
+  `setVerbs` names stay; behavior on screen is the lead's browser check.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
