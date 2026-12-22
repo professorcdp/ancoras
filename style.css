@@ -318,6 +318,8 @@ button.key { min-width: 40px; padding: 6px 0; font-size: 1.05rem; }
 
 table.summary { width: auto; min-width: min(100%, 420px); background: transparent; }
 table.summary th, table.summary td { padding: 6px 14px 6px 0; white-space: nowrap; }
+table.summary td.level { white-space: normal; }
+.lv-name { white-space: nowrap; }
 table.summary td.missed { color: var(--fail-text); }
 table.summary td.first, table.summary td.retry { color: var(--ok-text); }
 table.summary td.none { color: var(--muted); }
