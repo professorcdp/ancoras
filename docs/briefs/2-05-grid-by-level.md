@@ -153,7 +153,14 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   361 pass, 0 fail; `node --check js/picker.js` OK; `node validate.mjs`: "anchors.json OK:
   15 verbs, 150 anchors, 142 cells covered". The builder did not open a browser: layout,
   colors and taps are unchecked until the lead's browser check.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 9 judging points met (6 and 7
+  by reading the code). The reviewer ran `node --test` (361/361), `node --check js/picker.js`
+  and `node validate.mjs` (OK). Three other findings: (1) the old `--sq-learning` and
+  `--sq-mastered` color variables are still in style.css, unused (chore, later); (2) on a
+  laptop-width screen the open panel is only one grid column wide and makes that whole row
+  taller, pushing down the neighboring verb: to be looked at in the browser check (bug,
+  next, if it looks wrong); (3) `refresh()` re-shows the tapped form's details, so a screen
+  reader may re-read them after a session or an import (chore, later).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
