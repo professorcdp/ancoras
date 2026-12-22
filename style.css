@@ -390,3 +390,10 @@ button.back-btn { padding: 4px 12px; font-size: 0.88rem; border-radius: 999px; }
 .look-actions { display: flex; gap: 6px; }
 .look-actions button { padding: 4px 10px; font-size: 0.88rem; }
 .look-copy { opacity: 0.8; border-left: 4px solid var(--border); padding-left: 8px; }
+
+/* "Giving you trouble" list on the home screen */
+.trouble { border-color: var(--sq-lv3); }
+.trouble[hidden] { display: none; }
+.trouble-list { list-style: none; margin: 0 0 10px; padding: 0; }
+.trouble-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 4px 0; overflow-wrap: anywhere; }
+.trouble-list .sq { flex: none; }

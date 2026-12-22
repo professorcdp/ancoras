@@ -787,3 +787,44 @@ test('tallyDiscriminate: two cells keep their looked-up counts apart', () => {
   assert.deepEqual(t.get('b').lookedUp, { right: 0, total: 0 });
   assert.deepEqual(t.get('b').scored, { right: 1, total: 1 });
 });
+
+// ---- Brief 2-07: buildCells with selection.keys ("Practice these") ----
+test('buildCells with keys: exactly those forms, in the order given, with form and anchors', () => {
+  const keys = ['ver.pps.tu', 'vir.pps.eu', 'ser.pres.ele'];
+  const { cells, skipped } = buildCells(data, { keys, steps: ['transfer'] });
+  assert.deepEqual(cells.map(c => c.key), keys);
+  assert.equal(skipped, 0);
+  for (const c of cells) {
+    const [verb, tense, person] = c.key.split('.');
+    assert.equal(c.verb, verb);
+    assert.equal(c.tense, tense);
+    assert.equal(c.person, person);
+    assert.equal(c.form, data.verbs[verb].forms[tense][person]);
+    assert.ok(c.anchors.length > 0);
+  }
+});
+
+test('buildCells with keys: verbs, tenses and persons are ignored, even when they disagree', () => {
+  const keys = ['ir.pres.eu'];
+  const { cells } = buildCells(data, { verbs: ['vir'], tenses: ['pps'], persons: ['tu'], keys, steps: [] });
+  assert.deepEqual(cells.map(c => c.key), keys);
+});
+
+test('buildCells with keys: unknown, malformed, form-less and repeated keys are left out and not counted as skipped', () => {
+  const keys = ['vir.pps.eu', 'nope.pres.eu', 'vir.nope.eu', 'vir.pps.nope', 'garbage', '', 'haver.pps.eu', 'vir.pps.eu', 'ver.pres.eu'];
+  const { cells, skipped } = buildCells(data, { keys, steps: [] });
+  assert.deepEqual(cells.map(c => c.key), ['vir.pps.eu', 'ver.pres.eu']);
+  assert.equal(skipped, 0);
+});
+
+test('buildCells with keys: a form with no anchor is left out and not counted as skipped', () => {
+  const byCell = new Map([['vir.pps.eu', [{ id: 'x' }]]]);
+  const { cells, skipped } = buildCells(data, { keys: ['ver.pps.eu', 'vir.pps.eu'], steps: [] }, byCell);
+  assert.deepEqual(cells.map(c => c.key), ['vir.pps.eu']);
+  assert.equal(skipped, 0);
+});
+
+test('buildCells with an empty keys list gives no cells (it does not fall back to verbs)', () => {
+  const { cells } = buildCells(data, { ...defaultSelection(data), verbs: ['vir'], keys: [] });
+  assert.deepEqual(cells, []);
+});

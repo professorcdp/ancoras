@@ -1092,3 +1092,123 @@ test('no file in js/, review/ or test/ imports a removed mastery name', () => {
     }
   }
 });
+
+// ---- Brief 2-07: the "Giving you trouble" list ----
+const { troubleForms, troubleReason, TROUBLE_DAYS, TROUBLE_MISSES, TROUBLE_MAX } = P;
+const TODAY = '2026-12-22';
+const daysBefore = n => localDate(new Date(2026, 11, 22 - n));
+const prog = cells => ({
+  version: VERSION,
+  cells: Object.fromEntries(Object.entries(cells).map(([k, c]) => [k, {
+    ...blankRecord(), ...c,
+    lastMiss: c.lastMiss ?? (c.missDates?.length ? c.missDates[c.missDates.length - 1] : null),
+  }])),
+});
+
+test('trouble list: the three limits are exported with the agreed values', () => {
+  assert.equal(TROUBLE_DAYS, 14);
+  assert.equal(TROUBLE_MISSES, 2);
+  assert.equal(TROUBLE_MAX, 8);
+});
+
+test('trouble list: empty progress gives an empty list', () => {
+  assert.deepEqual(troubleForms(emptyProgress(), TODAY), []);
+});
+
+test('trouble list: slipping forms come first, latest mark first, equal dates by key; then repeat-miss forms', () => {
+  const d1 = daysBefore(1), d2 = daysBefore(2);
+  const p = prog({
+    'ver.pps.eu': { level: 3, slipping: d2, missDates: [d2] },
+    'vir.pps.eu': { level: 3, slipping: d1, missDates: [d1] },
+    'ir.pps.eu': { level: 3, slipping: d1, missDates: [d1] },
+    'ter.pps.eu': { missDates: [daysBefore(5), daysBefore(4)] },
+    'ser.pps.eu': { missDates: [daysBefore(5), daysBefore(4), daysBefore(3)] },
+    'estar.pps.eu': { missDates: [daysBefore(6), daysBefore(1)] },
+  });
+  assert.deepEqual(troubleForms(p, TODAY).map(i => i.key),
+    ['ir.pps.eu', 'vir.pps.eu', 'ver.pps.eu', 'ser.pps.eu', 'estar.pps.eu', 'ter.pps.eu']);
+});
+
+test('trouble list: items carry key, slipping (date or null) and misses', () => {
+  const d1 = daysBefore(1);
+  const p = prog({
+    'ir.pps.eu': { level: 3, slipping: d1, missDates: [d1] },
+    'ser.pps.eu': { missDates: [daysBefore(3), daysBefore(2)] },
+  });
+  assert.deepEqual(troubleForms(p, TODAY), [
+    { key: 'ir.pps.eu', slipping: d1, misses: 1 },
+    { key: 'ser.pps.eu', slipping: null, misses: 2 },
+  ]);
+});
+
+test('trouble list: a miss 13 days ago counts, 14 days ago does not, a future date does not', () => {
+  const two = (a, b) => troubleForms(prog({ [K]: { missDates: [a, b] } }), TODAY);
+  assert.equal(two(daysBefore(13), daysBefore(0)).length, 1);
+  assert.equal(two(daysBefore(14), daysBefore(0)).length, 0);
+  assert.equal(two(daysBefore(1), '2026-12-23').length, 0);
+  assert.equal(two(daysBefore(13), daysBefore(13))[0].misses, 2);
+});
+
+test('trouble list: one recent miss is not enough, and old misses do not add up', () => {
+  assert.deepEqual(troubleForms(prog({ [K]: { missDates: [daysBefore(1)] } }), TODAY), []);
+  const old = [30, 29, 28, 27, 26].map(daysBefore);
+  assert.deepEqual(troubleForms(prog({ [K]: { missDates: [...old, daysBefore(2)] } }), TODAY), []);
+});
+
+test('trouble list: a slipping form appears once, as slipping, with its recent miss count', () => {
+  const d = daysBefore(1);
+  const p = prog({ [K]: { level: 3, slipping: d, missDates: [daysBefore(3), daysBefore(2), d] } });
+  assert.deepEqual(troubleForms(p, TODAY), [{ key: K, slipping: d, misses: 3 }]);
+});
+
+test('trouble list: repeat-miss forms are ordered by misses, then latest last miss, then key', () => {
+  const p = prog({
+    'ver.pps.eu': { missDates: [daysBefore(5), daysBefore(4)] },
+    'vir.pps.eu': { missDates: [daysBefore(5), daysBefore(2)] },
+    'ir.pps.eu': { missDates: [daysBefore(5), daysBefore(2)] },
+    'ser.pps.eu': { missDates: [daysBefore(6), daysBefore(5), daysBefore(4)] },
+  });
+  assert.deepEqual(troubleForms(p, TODAY).map(i => i.key),
+    ['ser.pps.eu', 'ir.pps.eu', 'vir.pps.eu', 'ver.pps.eu']);
+});
+
+test('trouble list: with 10 candidates only 8 are listed and slipping ones are kept', () => {
+  const cells = {};
+  const keys = ['vir', 'ver', 'ir', 'ser', 'ter', 'estar', 'pôr', 'poder', 'saber', 'dar'].map(v => `${v}.pres.eu`);
+  keys.forEach((k, i) => {
+    cells[k] = i >= 8
+      ? { level: 3, slipping: daysBefore(20 + i), missDates: [daysBefore(20 + i)] }
+      : { missDates: [daysBefore(3), daysBefore(2), daysBefore(1)] };
+  });
+  const list = troubleForms(prog(cells), TODAY);
+  assert.equal(list.length, 8);
+  assert.ok(list[0].slipping && list[1].slipping);
+  assert.deepEqual(list.slice(0, 2).map(i => i.key).sort(), [keys[8], keys[9]].sort());
+});
+
+test('trouble list: has() filters unknown keys before the cut to 8', () => {
+  const cells = {};
+  const known = ['vir', 'ver', 'ir', 'ser', 'ter', 'estar', 'pôr', 'poder'].map(v => `${v}.pres.eu`);
+  known.forEach(k => { cells[k] = { missDates: [daysBefore(2), daysBefore(1)] }; });
+  for (const g of ['gone1', 'gone2']) {
+    cells[`${g}.pres.eu`] = { level: 3, slipping: daysBefore(0), missDates: [daysBefore(0)] };
+  }
+  const list = troubleForms(prog(cells), TODAY, k => !k.startsWith('gone'));
+  assert.equal(list.length, 8);
+  assert.deepEqual(list.map(i => i.key).sort(), [...known].sort());
+});
+
+test('trouble list: troubleReason says "slipping" or the miss count in words', () => {
+  assert.equal(troubleReason({ key: K, slipping: '2026-12-21', misses: 1 }), 'slipping');
+  assert.equal(troubleReason({ key: K, slipping: null, misses: 3 }), '3 misses in the last 14 days');
+});
+
+test('trouble list: troubleForms does not change the progress it is given', () => {
+  const p = prog({
+    'ir.pps.eu': { level: 3, slipping: daysBefore(1), missDates: [daysBefore(1)] },
+    'ser.pps.eu': { missDates: [daysBefore(3), daysBefore(2)] },
+  });
+  const before = JSON.stringify(p);
+  troubleForms(p, TODAY, () => true);
+  assert.equal(JSON.stringify(p), before);
+});
