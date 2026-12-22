@@ -108,7 +108,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   (`slipping` never set, the level never drops, `isSlipping` missing). The new tests that
   pass already are guards (no mark below level 3, looked-up answers, wrong retries, input
   unchanged).
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** 87631ef. Builder: first try; changed only js/progress.js. Test file
+  unchanged since the tests commit (`git diff 20dc8d7 -- test/` is empty). Lead ran
+  `node --test`: 308 tests, 308 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
+  verbs, 150 anchors, 142 cells covered".
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
