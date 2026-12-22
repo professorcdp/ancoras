@@ -101,7 +101,14 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** ae185e3 (on stage-2)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** c13e018. Test-writer: 17 new tests in test/progress.test.mjs and 12 in
+  test/session.test.mjs; two older progress tests changed because this brief makes them
+  untrue (a wrong counting tap now sets `run` to 0; "no event gives level 5" narrowed to the
+  events that leave `run` alone). Only the two test files changed. Lead ran `node --test`:
+  337 tests, 311 pass, 26 fail, for the expected reasons (`CONTRAST_RUN`, `topLevel`,
+  `tenseComplete` missing; `run` never counted; nothing promotes to 5). Four new tests pass
+  already and are guards (ignored events leave `run` alone and do not promote; input
+  unchanged).
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
