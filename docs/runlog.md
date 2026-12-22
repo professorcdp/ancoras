@@ -668,9 +668,19 @@ new until Jim reports back from practising.
   test/home-levels.test.mjs reads the source). Builder: first try. Reviewer: PASS first
   round; side findings #65, #66, #67. Lead: checked in headless Chrome at 412×915 light and
   dark, and 1280×800. `node --test` 361/361. #29 is done on `stage-2` (close it at the exit).
+- **Slice [2-06](briefs/2-06-summary-by-level.md), merged into `stage-2` as d997575:** the summary's
+  last column is "Level": the level name plus tags from the new `levelChanges` (↑ / ↓ from
+  the old level, slipping, no longer slipping); "looked up" is kept per attempt
+  (`lookedUpNote`: "looked up on the first try" etc.) and Discriminate counts looked-up taps
+  apart (`tallyDiscriminate`); the old mastered code and styles are removed (`cellStatus`,
+  `isMastered`, `groupMastered`, `.reset-tag`; #65 closed). Test-writer: 30 tests; the
+  builder stopped at one older assertion that contradicted the brief, corrected by a fresh
+  test-writer. Reviewer: PASS first round. Lead: a 20-screen session played in headless
+  Chrome at 412×915; the saved values matched, which also settles slice 2-02's owed check.
+  New issue #68 (summary layout on phones). `node --test` 384/384. #28 and #40 are done on
+  `stage-2` (close them at the exit).
 - **Browser checks:** the browser tool will not connect, so the lead drives headless Chrome
   with a small script kept outside the repo (throwaway profile, local server on another
-  port). Still owed: slice 2-02's saved-value check (listed in its Record); do it with
-  slice 2-06's check.
+  port). Nothing is owed now.
 - Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
-- Next: slice 2-06 (session summary by level; #28, #40, #65), from `stage-2`.
+- Next: slice 2-07 ("Giving you trouble" list and "Practice these"; #52), from `stage-2`.

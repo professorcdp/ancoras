@@ -176,4 +176,4 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   "looked up on the first try" wording (covered by its test and the reviewer's reading), the
   Discriminate column's "(+N looked up)", and the ↓ / slipping tags (they need several days).
 - **Issues opened:** #68 (summary layout on phones; the reviewer's spacing finding). #65 closed (fixed here).
-- **Merged as:**
+- **Merged as:** d997575, into `stage-2`. `node --test` 384/384 before merging.
