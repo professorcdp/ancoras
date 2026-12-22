@@ -1,7 +1,7 @@
 # Brief 2-06: the session summary shows levels; "looked up" per attempt
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §4; issues #28, #40, #65)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/2-06-summary-by-level (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -160,6 +160,20 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   js/practice.js` and `node validate.mjs` (OK), and confirmed no test changed after the
   tests commit. One other finding: in the Discriminate column `(+N looked up)` has no space
   in front of it, so its spacing depends on the tag's margin (chore, later).
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Checked by the lead, not the reviewer:** done 2026-12-22 in headless Chrome driven by a
+  script, throwaway profile with no saved progress, local server, 412×915 touch. A session
+  of vir · PPS · eu, tu, ele with all steps was played through (20 screens): all Recalls
+  and the Echo right first time; Transfer *vieste* answered after opening Forms; Transfer
+  *vim* deliberately wrong, then right on the second try; Transfer *veio* right first time.
+  Summary rows: eu "✓ first try | ✓ first try | — | ✓ on retry | In a phrase ↑ from New";
+  tu "… | ✓ first try looked up | In a phrase ↑ from New"; ele "… | ✓ first try | On its own
+  ↑ from New". The explanatory line is the new one; "streak" and "master" appear nowhere on
+  the page; no console errors. Saved under "ancoras.progress.v2" (the old key stayed empty):
+  eu level 2, one Transfer miss dated today, `lastMiss` today; tu level 2, no events (the
+  looked-up answer changed nothing); ele level 3 with today in `days`; all three have `last`
+  today. This also covers the check owed from slice 2-02. Seen: the table scrolls sideways
+  on a phone and the Level column starts off-screen (#68). Not checked on screen: the
+  "looked up on the first try" wording (covered by its test and the reviewer's reading), the
+  Discriminate column's "(+N looked up)", and the ↓ / slipping tags (they need several days).
+- **Issues opened:** #68 (summary layout on phones; the reviewer's spacing finding). #65 closed (fixed here).
 - **Merged as:**
