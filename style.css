@@ -18,8 +18,6 @@
   --almost-bg: #fff3d6;
   --almost-text: #7a5300;
   --sq-new: #ffffff;
-  --sq-learning: #f3c96b;
-  --sq-mastered: #2f8a52;
   --sq-uncovered: #e4e4dd;
   --sq-lv0: #ffffff;
   --sq-lv1: #bcd7ee;
@@ -53,8 +51,6 @@
     --almost-bg: #3b2f12;
     --almost-text: #f0cf80;
     --sq-new: #2a2b28;
-    --sq-learning: #b8902f;
-    --sq-mastered: #5fbf83;
     --sq-uncovered: #1c1d1b;
     --sq-lv0: #2a2b28;
     --sq-lv1: #4a6a8a;
@@ -86,8 +82,6 @@
   --almost-bg: #3b2f12;
   --almost-text: #f0cf80;
   --sq-new: #2a2b28;
-  --sq-learning: #b8902f;
-  --sq-mastered: #5fbf83;
   --sq-uncovered: #1c1d1b;
   --sq-lv0: #2a2b28;
   --sq-lv1: #4a6a8a;
@@ -265,9 +259,10 @@ legend { padding: 0 6px; font-weight: 600; }
 .sq.uncovered { background: var(--sq-uncovered); border-style: dashed; }
 .sq.none { visibility: hidden; }
 .grid-legend { margin: -4px 0 12px; }
-.mastered-tag, .reset-tag { margin-left: 6px; padding: 1px 7px; border-radius: 10px; font-size: 0.75rem; white-space: nowrap; }
+.mastered-tag, .lv-tag-good, .lv-tag-warn { margin-left: 6px; padding: 1px 7px; border-radius: 10px; font-size: 0.75rem; white-space: nowrap; }
 .mastered-tag { background: var(--ok-bg); color: var(--ok-text); }
-.reset-tag { background: var(--fail-bg); color: var(--fail-text); }
+.lv-tag-good { background: var(--ok-bg); color: var(--ok-text); }
+.lv-tag-warn { background: var(--fail-bg); color: var(--fail-text); }
 .badges:empty { display: none; }
 .progress-box { margin-top: 22px; }
 .progress-box .chips button { padding: 6px 14px; font-size: 0.92rem; }

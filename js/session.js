@@ -359,14 +359,24 @@ export function tenseComplete(data, progress, verb, tense) {
     levelOf(progress, cellKey(verb, tense, p)) >= topLevel(data, verb, tense, p));
 }
 
-// Discriminate tally per cell from the taps in a session ({ key, counts, right } each):
-// key -> { scored: { right, total }, practice: { right, total } }. Only `scored` will feed
-// mastery (M4); `practice` is shown but scored for no cell.
+// One note for a typed item from one flag per attempt (first try, then the retry if any).
+export function lookedUpNote(flags) {
+  const f = list(flags);
+  if (!f.some(Boolean)) return null;
+  if (f.length === 1) return 'looked up';
+  return f[0] && f[1] ? 'looked up on both tries' : f[0] ? 'looked up on the first try' : 'looked up on the retry';
+}
+
+// Discriminate tally per cell from the taps in a session ({ key, counts, right, lookedUp } each):
+// key -> { scored, practice, lookedUp: { right, total } }. A looked-up tap is counted only in
+// the lookedUp bucket.
 export function tallyDiscriminate(taps) {
   const out = new Map();
   for (const t of list(taps)) {
-    if (!out.has(t.key)) out.set(t.key, { scored: { right: 0, total: 0 }, practice: { right: 0, total: 0 } });
-    const bucket = out.get(t.key)[t.counts ? 'scored' : 'practice'];
+    if (!out.has(t.key)) {
+      out.set(t.key, { scored: { right: 0, total: 0 }, practice: { right: 0, total: 0 }, lookedUp: { right: 0, total: 0 } });
+    }
+    const bucket = out.get(t.key)[t.lookedUp ? 'lookedUp' : t.counts ? 'scored' : 'practice'];
     bucket.total++;
     if (t.right) bucket.right++;
   }
