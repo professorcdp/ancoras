@@ -686,9 +686,16 @@ new until Jim reports back from practising.
   the remembered selection. Test-writer: 24 tests. Builder: first try. Reviewer: PASS first
   round; side finding #69 ("Practice these" can start with no screens; planned for 2-08).
   Lead: checked in headless Chrome at 412×915. `node --test` 408/408.
+- **Slice [2-08](briefs/2-08-pair-guardrail.md), merged into `stage-2` as d92934c:** pressing Start
+  with both verbs of a pair where neither has a foothold in a tense (4 of 5 forms at level
+  3 or above) shows a warning box with "Practice <verb> only" and "Go ahead anyway" (new
+  pure `hasFoothold`, `guardrail`, `guardrailText`, `guardrailDrops` in js/session.js);
+  "Practice these" is exempt and can no longer start with no screens (#69 fixed, closed).
+  Test-writer: 30 tests. Builder: first try. Reviewer: PASS first round, no findings. Lead:
+  checked in headless Chrome at 412×915. `node --test` 439/439.
+- **All eight Stage 2 slices are merged into `stage-2`.** Next is the stage exit.
 - **Browser checks:** the browser tool will not connect, so the lead drives headless Chrome
   with a small script kept outside the repo (throwaway profile, local server on another
   port). Nothing is owed now.
 - Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
-- Next: slice 2-08 (guardrail before confusable pairs, #53; also #69), from `stage-2`; then the
-  stage exit.
+- Next: the stage exit (the live-export check, the report, then Jim's go-ahead to publish).

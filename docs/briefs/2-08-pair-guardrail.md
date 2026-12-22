@@ -184,4 +184,4 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   disabled with the "nothing to practice" message beside it, and enabled again with
   Transfer. No console errors. Not checked: a real phone, a screen reader.
 - **Issues opened:** none. #69 (from slice 2-07) is fixed here and closed.
-- **Merged as:**
+- **Merged as:** d92934c, into `stage-2`. `node --test` 439/439 before merging.
