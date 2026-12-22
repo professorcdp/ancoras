@@ -183,7 +183,26 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   points met. The reviewer ran `node --test` (444/444), `node --check js/practice.js` and
   `node validate.mjs` (OK), and confirmed the test file is unchanged since the tests commit
   and that the only change to an existing test is the rename.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** headless Chrome driven by a script kept outside
+  the repo, throwaway profile, local server, 2026-12-22.
+  - *Round 0 (before the rework): failed.* See "Rework", round 1.
+  - *After the rework, 412×915 touch: passed.* A session of ter + estar · PPS · eu, nós with
+    all steps (the pair warning appeared; "Go ahead anyway"), every typed answer wrong, Forms
+    opened before one Discriminate tap. Headers: Cell, Form, Level, Recall, Echo,
+    Discriminate, Transfer. In all four rows the Level column ends at 332 px; the visible
+    area ends at 396 px, with nothing scrolled sideways. Each Level cell reads
+    "Met ↑ from New", the name on one line and the tag on the line below. One Discriminate
+    cell reads "1/3 (+0/1 practice) (+1 looked up)", with the space.
+  - *Widest cells, tried by rewriting one row's text on the page (not real practice):*
+    "trazer · PPS · eles" with "On its own ↑ from In a phrase" ends at 365; "dizer · present
+    · eles" with "Contrast-proof ↑ from Holding" at 363; "trazer · PPS · eles" with "Holding
+    ↓ from Contrast-proof slipping" at 387; "trazer · present · eles" with "On its own
+    ↑ from In a phrase" at 388: all inside 396. **One case pokes out:** "trazer · present ·
+    eles" with "Holding ↓ from Contrast-proof slipping" ends at 411, so the last 15 px of
+    that tag are cut off until scrolled; the level name is still in view. Left as an issue.
+  - *1280×800:* the same session; the table reads well, Level right after Form. The table
+    (718 px) is still wider than the practice card (640 px), so the last step columns need a
+    sideways scroll there too; that was already so before this slice (744 px). In the issue.
 - **Issues opened:**
 - **Merged as:**
 - **Rework round 1, tests commit:** cb47731. One test added ("p-02: in the Level cell every change
