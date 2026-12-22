@@ -163,7 +163,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   final files: 439 tests, 439 pass, 0 fail; `node --check js/picker.js` OK;
   `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". The
   builder did not open a browser.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items and no other findings; all 11 judging
+  points met (9 and 10 by reading js/picker.js). The reviewer ran `node --test` (439/439),
+  `node --check js/picker.js` and `node validate.mjs` (OK), and confirmed no test changed
+  after the tests commit.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
