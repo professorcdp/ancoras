@@ -1,4 +1,4 @@
-// Saved progress ("ancoras.progress"). Thin wrapper around js/progress.js, written against a
+// Saved progress ("ancoras.progress.v2"). Thin wrapper around js/progress.js, written against a
 // localStorage-like `storage` so it can be tested with a fake (test/store.test.mjs).
 //
 // - Every scored answer is applied to the LATEST stored copy and saved at once, so two open
@@ -12,7 +12,8 @@
 
 import { applyEvent, emptyProgress, localDate, validateProgress } from './progress.js';
 
-export const KEY = 'ancoras.progress';
+export const KEY = 'ancoras.progress.v2';
+export const OLD_KEY = 'ancoras.progress'; // version 1: read once to convert, never written
 export const BAD_KEY = 'ancoras.progress.bad';
 
 const MESSAGES = {
@@ -49,7 +50,16 @@ export function createStore(storage, { today = localDate } = {}) {
       unsaved = emptyProgress();
       return unsaved;
     }
-    if (raw == null) return emptyProgress();
+    if (raw == null) {
+      try {
+        raw = storage.getItem(OLD_KEY);
+      } catch {
+        report('blocked');
+        unsaved = emptyProgress();
+        return unsaved;
+      }
+      if (raw == null) return emptyProgress();
+    }
     let parsed;
     try {
       parsed = JSON.parse(raw);

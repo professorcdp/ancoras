@@ -1,7 +1,7 @@
 # Brief 2-01: saved progress, version 2 (format, conversion, new storage key)
 
 **Stage:** 2, learning core (SPEC.md §8 and §11 "Stages after v1"; decision 0022)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/2-01-progress-v2-format (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -154,10 +154,26 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
-- **Tests commit:** (and the failing output, trimmed)
-- **Code commit:** (and the passing output, trimmed)
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Started from commit:** f54edb5 (on stage-2)
+- **Tests commit:** d40e3a8. Test-writer: 20 new tests (13 in test/progress.test.mjs, 7 in
+  test/store.test.mjs) and 5 existing assertions changed because version 2 makes them untrue
+  (version numbers; the fake storage gained a call log). Only the two test files changed.
+  Lead ran `node --test`: 225 tests, 204 pass, 21 fail, all for the expected reasons (e.g.
+  "migrateV1 is not a function"; `KEY` still 'ancoras.progress'; version 2 refused). Two new
+  tests pass already and are guards: "a version 3 value is refused" and "a version 1 value
+  that was refused before is still refused" (today's code already refuses both).
+- **Code commit:** 6516ed9. Builder: first try; changed only js/progress.js and js/store.js.
+  Test files unchanged since the tests commit (`git diff d40e3a8 -- test/` is empty). Lead
+  ran `node --test`: 225 tests, 225 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
+  verbs, 150 anchors, 142 cells covered". Builder's stated assumptions: a blocked read of
+  the old key is reported as `blocked`, like the new key; `isHolding` ignores repeated
+  dates; `misses` keeps only the four known steps.
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 11 judging points met. The
+  reviewer ran `node --test` (225/225) and `node validate.mjs` (OK), confirmed the tests were
+  not changed after the tests commit, and found no data-loss path (the old key is never
+  written). One other finding: `applyEvent` builds the new record with a shallow copy, so it
+  shares its `misses` object and `missDates` list with the input; harmless today, but slice
+  2-02 must not change them in place (chore, next).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**

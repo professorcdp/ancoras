@@ -1,6 +1,7 @@
 // Mastery progress (SPEC §8, decision 0009). Pure: no DOM or storage, tested by
 // test/progress.test.mjs. Progress is plain JSON:
-//   { version: 1, cells: { "vir.pps.eu": { streak, days: ["2026-10-09", …], events } } }
+//   { version: 2, cells: { "vir.pps.eu": { level, streak, days: ["2026-10-09", …], events, run,
+//     slipping, holdFrom, misses, missDates, last, lastMiss } } }  (version 1 had only streak, days, events)
 // streak  consecutive correct answers on the bare-form steps (scored Discriminate taps and
 //         every Transfer attempt); any miss, including "almost", resets it to 0.
 // days    distinct local dates on which Transfer's FIRST attempt was correct
@@ -10,7 +11,9 @@
 
 import { CORRECT } from './grade.js';
 
-export const VERSION = 1;
+export const VERSION = 2;
+export const HOLD_DAYS = 3;
+export const HOLD_SPAN = 7;
 export const MASTERY_STREAK = 3;
 export const MASTERY_DAYS = 2;
 
@@ -28,10 +31,44 @@ export function localDate(d = new Date()) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-const blank = () => ({ streak: 0, days: [], events: 0 });
+export function blankRecord() {
+  return {
+    level: 0, streak: 0, days: [], events: 0, run: 0, slipping: null, holdFrom: null,
+    misses: { recall: 0, echo: 0, discriminate: 0, transfer: 0 },
+    missDates: [], last: null, lastMiss: null,
+  };
+}
 
 export function cellRecord(progress, key) {
-  return progress?.cells?.[key] ?? blank();
+  return progress?.cells?.[key] ?? blankRecord();
+}
+
+// Days between two "YYYY-MM-DD" dates, counted on the calendar (no clock-change effects).
+function dayNumber(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+}
+
+// Holding: among the dates strictly after `from` (all when null), at least HOLD_DAYS different
+// ones, and the last at least HOLD_SPAN calendar days after the first.
+export function isHolding(days, from = null) {
+  const list = [...new Set(days)].filter(d => from == null || d > from).sort();
+  if (list.length < HOLD_DAYS) return false;
+  return dayNumber(list[list.length - 1]) - dayNumber(list[0]) >= HOLD_SPAN;
+}
+
+// Convert a valid version 1 progress object to version 2. The input is not changed.
+export function migrateV1(progress) {
+  const cells = {};
+  for (const [key, rec] of Object.entries(progress.cells)) {
+    const days = rec.days.slice();
+    const level = isHolding(days) ? 4 : days.length ? 3 : rec.events > 0 ? 1 : 0;
+    cells[key] = {
+      ...blankRecord(), level, streak: rec.streak, days, events: rec.events,
+      last: days.length ? days[days.length - 1] : null,
+    };
+  }
+  return { version: VERSION, cells };
 }
 
 // Does this event count toward mastery? Only the bare-form steps, for Discriminate only
@@ -55,6 +92,7 @@ export function applyEvent(progress, event, today) {
   const addDay = correct && event.step === 'transfer' && event.firstAttempt === true &&
     !old.days.includes(today);
   const rec = {
+    ...old,
     streak: correct ? old.streak + 1 : 0,
     days: addDay ? [...old.days, today].sort() : old.days.slice(),
     events: old.events + 1,
@@ -78,21 +116,62 @@ export function groupMastered(progress, keys) {
   return keys.length > 0 && keys.every(k => cellStatus(progress, k) === 'mastered');
 }
 
-// Check a value read from storage or an imported file. Returns { ok: true, progress } (a
-// clean copy) or { ok: false, error } with a short reason.
-export function validateProgress(value) {
-  if (!isObj(value)) return { ok: false, error: 'not a progress file (expected a JSON object)' };
-  if (value.version !== VERSION) return { ok: false, error: `unsupported version ${JSON.stringify(value.version)} (expected ${VERSION})` };
-  if (!isObj(value.cells)) return { ok: false, error: '"cells" is missing or not an object' };
+const isDate = d => typeof d === 'string' && DATE.test(d);
+const isDateOrNull = d => d === null || isDate(d);
+const MISS_STEPS = ['recall', 'echo', 'discriminate', 'transfer'];
+const MAX_MISS_DATES = 20;
+
+function checkV1(value) {
   const cells = {};
   for (const [key, rec] of Object.entries(value.cells)) {
     if (!isObj(rec)) return { ok: false, error: `cell ${key} is not an object` };
     if (!isCount(rec.streak)) return { ok: false, error: `cell ${key}: streak must be a whole number ≥ 0` };
     if (!isCount(rec.events)) return { ok: false, error: `cell ${key}: events must be a whole number ≥ 0` };
-    if (!Array.isArray(rec.days) || !rec.days.every(d => typeof d === 'string' && DATE.test(d))) {
+    if (!Array.isArray(rec.days) || !rec.days.every(isDate)) {
       return { ok: false, error: `cell ${key}: days must be a list of "YYYY-MM-DD" dates` };
     }
     cells[key] = { streak: rec.streak, days: [...new Set(rec.days)].sort(), events: rec.events };
   }
+  return { ok: true, progress: migrateV1({ version: 1, cells }) };
+}
+
+function checkV2(value) {
+  const cells = {};
+  for (const [key, rec] of Object.entries(value.cells)) {
+    const bad = (field, what) => ({ ok: false, error: `cell ${key}: ${field} must be ${what}` });
+    if (!isObj(rec)) return { ok: false, error: `cell ${key} is not an object` };
+    if (!Number.isInteger(rec.level) || rec.level < 0 || rec.level > 5) return bad('level', 'a whole number 0 to 5');
+    for (const f of ['streak', 'events', 'run']) {
+      if (!isCount(rec[f])) return bad(f, 'a whole number ≥ 0');
+    }
+    if (!Array.isArray(rec.days) || !rec.days.every(isDate)) return bad('days', 'a list of "YYYY-MM-DD" dates');
+    for (const f of ['slipping', 'holdFrom', 'last', 'lastMiss']) {
+      if (!isDateOrNull(rec[f])) return bad(f, 'null or a "YYYY-MM-DD" date');
+    }
+    if (!isObj(rec.misses) || !MISS_STEPS.every(s => isCount(rec.misses[s]))) {
+      return bad('misses', 'an object with whole numbers ≥ 0 for recall, echo, discriminate and transfer');
+    }
+    if (!Array.isArray(rec.missDates) || !rec.missDates.every(isDate)) return bad('missDates', 'a list of "YYYY-MM-DD" dates');
+    cells[key] = {
+      level: rec.level, streak: rec.streak, days: [...new Set(rec.days)].sort(), events: rec.events,
+      run: rec.run, slipping: rec.slipping, holdFrom: rec.holdFrom,
+      misses: Object.fromEntries(MISS_STEPS.map(s => [s, rec.misses[s]])),
+      missDates: [...rec.missDates].sort().slice(-MAX_MISS_DATES),
+      last: rec.last, lastMiss: rec.lastMiss,
+    };
+  }
   return { ok: true, progress: { version: VERSION, cells } };
+}
+
+// Check a value read from storage or an imported file (version 1 or 2). Returns
+// { ok: true, progress, from } (a clean version 2 copy; `from` is the version found) or
+// { ok: false, error } with a short reason.
+export function validateProgress(value) {
+  if (!isObj(value)) return { ok: false, error: 'not a progress file (expected a JSON object)' };
+  if (value.version !== 1 && value.version !== 2) {
+    return { ok: false, error: `unsupported version ${JSON.stringify(value.version)} (expected 1 or 2)` };
+  }
+  if (!isObj(value.cells)) return { ok: false, error: '"cells" is missing or not an object' };
+  const r = value.version === 1 ? checkV1(value) : checkV2(value);
+  return r.ok ? { ...r, from: value.version } : r;
 }
