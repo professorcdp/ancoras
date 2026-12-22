@@ -139,7 +139,15 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** c487875 (on stage-2)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** ad9c259. Test-writer: 8 tests in test/progress.test.mjs (`formDetails`,
+  `formLabel`, `summarizeForms`) and 16 in the new test/home-levels.test.mjs (checks made by
+  reading js/picker.js and style.css); no existing test needed changing. Only those two
+  files changed. Lead ran `node --test`: 361 tests, 338 pass, 23 fail, for the expected
+  reasons (the three functions missing; the picker still `aria-hidden`, still says "streak",
+  has no panel; style.css has no `.sq.lv0`). One new test passes on purpose (a guard that
+  `.mastered-tag` and `.reset-tag` stay, for slice 2-06). Points 6 and 7 can only be checked
+  loosely from source, so the reviewer reads the code for them; the lead's browser check
+  covers the rest.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
