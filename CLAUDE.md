@@ -33,7 +33,8 @@
   Transfer / summary screens; the typed steps share one input-grade-retry routine),
   `js/data-view.js` (M0 tables at `#data`), `js/forms.js` (the forms grid shared with the
   Data view, and the Forms panel), `js/dom.js` (DOM helpers), `js/store.js` (saved
-  progress in localStorage, "ancoras.progress"; written against a localStorage-like object so
+  progress in localStorage; on the `stage-2` branch "ancoras.progress.v2", with the old
+  "ancoras.progress" read once and never written, decision 0022; written against a localStorage-like object so
   test/store.test.mjs can use a fake). Pure, tested modules: `js/validate.js`,
   `js/grade.js`, `js/session.js`, `js/progress.js` (mastery rules, decision 0009),
   `js/data-filter.js` (the Data view's verb filter and text search, `filterByVerb`,
@@ -96,5 +97,6 @@
   working on it.
 - Handover notes live in the runlog (docs/runlog.md) and "Current status" in PROJECT.md; the
   lead updates both after each slice.
-- Nothing is being built with /lead yet (v1 is complete; learner-feedback phase). Use it when
-  the next stage starts (SPEC.md §12, "Planned, not in v1").
+- Stage 2 (decision 0022) is being built with /lead on the `stage-2` branch: slice branches
+  start from `stage-2` and merge back into it, and it reaches `main` (the live site) only at
+  the stage exit. See "Current status" in PROJECT.md.

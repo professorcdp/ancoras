@@ -10,11 +10,11 @@ import { openFormsPanel, formsPanelOpen } from './forms.js';
 import {
   emptyTrail, trailPush, trailBack, trailForward, trailReturn, trailView, canLookBack, lookBackPeeks,
 } from './trail.js';
-import { cellRecord, cellStatus, isScored } from './progress.js';
+import { cellRecord, levelChanges, formLabel, LEVELS } from './progress.js';
 import {
   buildCells, pickMeetAnchor, pickTransfer, pickEchoAnchor, targetsIn, orderCells, requeue,
   splitOnForm, summarize, describeCells, tenseLabel, planPhases, runPhases,
-  discriminateItemsFor, sessionVerbsOf, interleave, tallyDiscriminate, PHASES, formsFocus,
+  discriminateItemsFor, sessionVerbsOf, interleave, tallyDiscriminate, PHASES, formsFocus, answerEvent, lookedUpNote, topLevel,
 } from './session.js';
 
 const ACCENTS = ['á', 'à', 'â', 'ã', 'é', 'ê', 'í', 'ó', 'ô', 'õ', 'ú', 'ç'];
@@ -44,17 +44,13 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
   });
   const results = { recall: new Map(), echo: new Map(), transfer: new Map() }; // key -> grades
   const steps = Array.isArray(selection.steps) ? selection.steps : PHASES; // decision 0014
-  const taps = []; // Discriminate: { key, counts, right } per tap, in order
+  const taps = []; // Discriminate: { key, counts, right, lookedUp } per tap, in order
   const before = progress.get(); // to show what this session changed
-  const missedThisSession = new Set(); // cells whose streak a scored miss reset
-  const recordEvent = event => {
-    if (!isScored(event)) return; // Recall, Echo and practice-only taps don't touch progress
-    if (event.result !== CORRECT) missedThisSession.add(event.key);
-    progress.record(event);
-  };
+  const recordEvent = event => progress.record(event);
   let finished = false;
-  // Attempts made after opening the Forms panel (decision 0015): step -> cell keys.
-  const lookedUp = { recall: new Set(), echo: new Set(), discriminate: new Set(), transfer: new Set() };
+  // Attempts made after opening the Forms panel (decision 0015): step -> cell key -> one flag
+  // per attempt, in step with results (first try, then the retry).
+  const lookedUp = { recall: new Map(), echo: new Map(), transfer: new Map() };
 
   // What the Forms button shows on the current screen, and what peeking does there: each
   // screen calls setFocus(cells, onPeek). onPeek marks an unanswered attempt as looked up.
@@ -64,7 +60,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     focus.onPeek?.();
     openFormsPanel(data, formsFocus(data, focus.cells, { highlight: !finished, sessionVerbs: sessionVerbsOf(builtCells) }));
   };
-  const lookedUpTag = () => el('span', { class: 'looked-tag', title: 'Forms panel opened before answering: not counted toward progress' }, 'looked up');
+  const lookedUpTag = (text = 'looked up') => el('span', { class: 'looked-tag', title: 'Forms panel opened before answering: not counted toward progress' }, text);
 
   const root = $('practice');
 
@@ -198,6 +194,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
   function meet(order, i, next) {
     if (i >= order.length) return next(order.at(-1));
     const cell = order[i];
+    recordEvent({ key: cell.key, step: 'meet' });
     const nextBtn = el('button', { type: 'button', class: 'primary', onclick: () => meet(order, i + 1, next) }, 'Next');
     show({ keys: [cell.key, ...targetKeys(cell.meet)], audio: spokenPhrase(cell.meet), pending: null, back: true },
       el('p', { class: 'step' }, `Meet · ${i + 1} of ${order.length}`),
@@ -263,8 +260,9 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         keys.forEach(k => { k.disabled = true; });
         const map = results[step.key];
         map.set(cell.key, [...(map.get(cell.key) ?? []), result]);
-        recordEvent({ key: cell.key, step: step.key, result, firstAttempt: item.attempt === 1, lookedUp: peeked });
-        if (peeked) lookedUp[step.key].add(cell.key);
+        recordEvent(answerEvent(cell, step.key, outcome, { firstAttempt: item.attempt === 1, lookedUp: peeked }));
+        const flags = lookedUp[step.key];
+        flags.set(cell.key, [...(flags.get(cell.key) ?? []), peeked]);
         queue = requeue(rest, item, result);
         done++;
 
@@ -388,9 +386,8 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         if (buttons.some(b => b.disabled)) return;
         buttons.forEach(b => { b.disabled = true; });
         const right = opt === item.answer;
-        taps.push({ key: item.key, counts: item.counts, right });
+        taps.push({ key: item.key, counts: item.counts, right, lookedUp: peeked });
         recordEvent({ key: item.key, step: 'discriminate', result: right ? CORRECT : 'wrong', counts: item.counts, lookedUp: peeked });
-        if (peeked) lookedUp.discriminate.add(item.key);
         for (const b of buttons) {
           if (b.textContent === item.answer) b.classList.add('right');
           else if (b.textContent === opt) b.classList.add('wrong');
@@ -443,16 +440,13 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     finished = true;
     const columns = [['Recall', 'recall'], ['Echo', 'echo'], ['Discriminate', 'discriminate'], ['Transfer', 'transfer']];
     const after = progress.get();
-    // Progress column: the cell's streak now, "mastered" if this session got it there, or
-    // "streak reset" if a scored miss this session reset it.
-    const progressCell = cell => {
+    // Level column: the form's level now, and one tag per change this session made.
+    const levelCell = cell => {
       const rec = cellRecord(after, cell.key);
-      const nowMastered = cellStatus(after, cell.key) === 'mastered';
-      const badge = nowMastered && cellStatus(before, cell.key) !== 'mastered'
-        ? el('span', { class: 'mastered-tag' }, 'mastered')
-        : missedThisSession.has(cell.key) && !nowMastered ? el('span', { class: 'reset-tag' }, 'streak reset') : null;
-      return el('td', { title: `${rec.days.length} day${rec.days.length === 1 ? '' : 's'} with a first-try Transfer` },
-        `streak ${rec.streak}`, badge);
+      const tags = levelChanges(cellRecord(before, cell.key), rec).map(t =>
+        el('span', { class: t.startsWith('↑') || t.startsWith('no longer') ? 'lv-tag-good' : 'lv-tag-warn' }, t));
+      const top = topLevel(data, cell.verb, cell.tense, cell.person);
+      return el('td', { title: formLabel(`${cueText(cell)} ${cell.form}`, rec, top) }, LEVELS[rec.level], ...tags);
     };
     const rows = Object.fromEntries(columns.filter(([, key]) => results[key])
       .map(([, key]) => [key, summarize(plan, results[key])]));
@@ -465,17 +459,18 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
       if (key === 'discriminate') {
         const t = tally.get(plan[i].key);
         if (!t) return el('td', { class: 'none' }, '—');
-        const { scored, practice } = t;
+        const { scored, practice, lookedUp: looked } = t;
         const style = !scored.total ? 'none' : scored.right === scored.total ? 'first'
           : scored.right ? 'partial' : 'missed';
         return el('td', { class: style }, scored.total ? `${scored.right}/${scored.total}` : '—',
           practice.total ? el('span', { class: 'practice-tag' }, ` (+${practice.right}/${practice.total} practice)`) : null,
-          lookedUp.discriminate.has(plan[i].key) ? lookedUpTag() : null);
+          looked.total ? el('span', { class: 'looked-tag' }, `(+${looked.total} looked up)`) : null);
       }
       const r = rows[key][i];
+      const note = lookedUpNote(lookedUp[key].get(plan[i].key));
       return el('td', { class: r.status }, label[r.status],
         r.almost ? el('span', { class: 'almost-tag' }, 'almost') : null,
-        lookedUp[key].has(plan[i].key) ? lookedUpTag() : null);
+        note ? lookedUpTag(note) : null);
     };
     show({ keys: [], audio: null, pending: null, back: false },
       el('h2', {}, 'Done'),
@@ -483,17 +478,17 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         ? `${firstTry} of ${plan.length} right first time in Transfer.`
         : 'Transfer was switched off for this session.'),
       el('p', { class: 'muted small' },
-        'Mastery counts the bare-form steps: Discriminate and Transfer (SPEC §8). ' +
-        'Recall and Echo are practice. Progress is saved after every answer.'),
+        'Levels: Meet makes a form Met; a first-try Recall or Echo, In a phrase; a first-try Transfer, On its own. ' +
+        'Answers you looked up are not counted. Progress is saved after every answer.'),
       el('div', { class: 'scroll' },
         el('table', { class: 'summary' },
           el('thead', {}, el('tr', {},
             el('th', { scope: 'col' }, 'Cell'), el('th', { scope: 'col' }, 'Form'),
-            columns.map(([name]) => el('th', { scope: 'col' }, name)), el('th', { scope: 'col' }, 'Progress'))),
+            columns.map(([name]) => el('th', { scope: 'col' }, name)), el('th', { scope: 'col' }, 'Level'))),
           el('tbody', {}, plan.map((cell, i) => el('tr', {},
             el('td', { lang: 'pt-PT' }, cueText(cell)),
             el('td', { lang: 'pt-PT' }, el('b', {}, cell.form)),
-            columns.map(([, key]) => status(key, i)), progressCell(cell)))))),
+            columns.map(([, key]) => status(key, i)), levelCell(cell)))))),
       el('div', { class: 'actions' },
         el('button', { type: 'button', class: 'primary', onclick: onAgain }, 'Practice again'),
         el('button', { type: 'button', onclick: onHome }, 'Home')),

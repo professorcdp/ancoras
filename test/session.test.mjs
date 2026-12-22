@@ -358,8 +358,9 @@ test('tallyDiscriminate sums scored and practice taps per cell', () => {
     { key: 'a', counts: false, right: true }, { key: 'a', counts: true, right: true },
   ];
   const t = tallyDiscriminate(taps);
-  assert.deepEqual(t.get('a'), { scored: { right: 2, total: 3 }, practice: { right: 2, total: 2 } });
-  assert.deepEqual(t.get('b'), { scored: { right: 0, total: 0 }, practice: { right: 0, total: 1 } });
+  const none = { right: 0, total: 0 };
+  assert.deepEqual(t.get('a'), { scored: { right: 2, total: 3 }, practice: { right: 2, total: 2 }, lookedUp: none });
+  assert.deepEqual(t.get('b'), { scored: { right: 0, total: 0 }, practice: { right: 0, total: 1 }, lookedUp: none });
   assert.equal(tallyDiscriminate([]).size, 0);
 });
 
@@ -575,4 +576,413 @@ test('js/practice.js imports sessionVerbsOf and passes it to discriminateItemsFo
   assert.ok(at >= 0);
   const call = src.slice(at, src.indexOf(')', src.indexOf('sessionVerbsOf', at) + 1) + 1);
   assert.match(call, /^discriminateItemsFor\(data,\s*cell,\s*[^,]+,\s*[^)]*sessionVerbsOf\(/);
+});
+
+// ---- answerEvent and the practice.js glue (brief 2-02) ----
+
+const cellOf = (form, key = 'vir.pps.eu') => ({ key, form });
+const phraseOutcome = { result: 'wrong', missing: [], forms: [{ form: 'vim', grade: 'correct' }, { form: 'vi', grade: 'wrong' }] };
+
+test('answerEvent for Transfer carries the outcome result, first try and look-up flag', () => {
+  const e = session.answerEvent(cellOf('vim'), 'transfer', { result: 'almost' }, { firstAttempt: true, lookedUp: false });
+  assert.deepEqual(e, { key: 'vir.pps.eu', step: 'transfer', result: 'almost', firstAttempt: true, lookedUp: false });
+  const r = session.answerEvent(cellOf('vim'), 'transfer', { result: 'correct' }, { firstAttempt: false, lookedUp: true });
+  assert.equal(r.firstAttempt, false);
+  assert.equal(r.lookedUp, true);
+});
+
+for (const step of ['recall', 'echo']) {
+  test(`answerEvent for ${step} takes the grade of the cell's own form in a two-form phrase`, () => {
+    assert.equal(session.answerEvent(cellOf('vim'), step, phraseOutcome, { firstAttempt: true, lookedUp: false }).result, 'correct');
+    assert.equal(session.answerEvent(cellOf('vi', 'vir.pps.ele'), step, phraseOutcome, { firstAttempt: true, lookedUp: false }).result, 'wrong');
+    const e = session.answerEvent(cellOf('vi', 'vir.pps.ele'), step, phraseOutcome, { firstAttempt: false, lookedUp: true });
+    assert.equal(e.step, step);
+    assert.equal(e.key, 'vir.pps.ele');
+    assert.equal(e.firstAttempt, false);
+    assert.equal(e.lookedUp, true);
+  });
+}
+
+test('answerEvent matches the form ignoring capitals and accent composition', () => {
+  const out = { result: 'wrong', missing: [], forms: [{ form: 'Vim', grade: 'correct' }, { form: 'fo\u0301i'.normalize('NFD'), grade: 'almost' }] };
+  assert.equal(session.answerEvent(cellOf('vim'), 'recall', out, { firstAttempt: true }).result, 'correct');
+  assert.equal(session.answerEvent(cellOf('FOI'.toLowerCase().replace('foi', 'f\u00f3i')), 'recall', out, { firstAttempt: true }).result, 'almost');
+});
+
+test('answerEvent falls back to the whole result when no entry matches the cell form', () => {
+  const out = { result: 'almost', missing: ['x'], forms: [{ form: 'vim', grade: 'correct' }] };
+  assert.equal(session.answerEvent(cellOf('venho'), 'echo', out, { firstAttempt: true }).result, 'almost');
+  assert.equal(session.answerEvent(cellOf('venho'), 'recall', { result: 'wrong', missing: [], forms: [] }, { firstAttempt: true }).result, 'wrong');
+});
+
+test('js/practice.js records a meet event in meet(), uses answerEvent, and no longer drops events before progress.record', () => {
+  const src = readFileSync(new URL('../js/practice.js', import.meta.url), 'utf8');
+  assert.match(src, /import\s*\{[^}]*\banswerEvent\b[^}]*\}\s*from\s*'\.\/session\.js'/);
+  assert.match(src, /answerEvent\(\s*cell\s*,\s*step\.key\s*,\s*outcome\s*,/);
+  const m = src.indexOf('function meet(');
+  assert.ok(m >= 0);
+  const body = src.slice(m, src.indexOf('function graded(', m));
+  assert.match(body, /recordEvent\(\s*\{[^}]*step:\s*'meet'/);
+  assert.match(body, /key:\s*cell\.key/);
+  const r = src.indexOf('const recordEvent');
+  assert.ok(r >= 0);
+  // recordEvent is either a one-line arrow or a braced block: take just that statement
+  const afterHead = src.slice(r, src.indexOf('\n', r) + 1);
+  const rBody = /=>\s*\{\s*$/.test(afterHead.trimEnd()) ? src.slice(r, src.indexOf('\n  };', r) + 5) : afterHead;
+  assert.doesNotMatch(rBody, /if\s*\(\s*!isScored\(event\)\s*\)\s*return/);
+  assert.match(rBody, /progress\.record\(event\)/);
+});
+
+test('js/practice.js does not record a Meet event from the look-back copy', () => {
+  const src = readFileSync(new URL('../js/practice.js', import.meta.url), 'utf8');
+  const count = (src.match(/step:\s*'meet'/g) || []).length;
+  assert.equal(count, 1, 'exactly one place records a meet event');
+});
+
+// ---- topLevel and tenseComplete (brief 2-04) ----
+
+const PAIR_VERBS = ['vir', 'ver', 'ir', 'ser', 'ter', 'estar', 'pôr', 'poder'];
+const formsOf = (verb, tense) => Object.keys(data.verbs[verb].forms[tense]);
+const progressWith = (verb, tense, levelFor) => ({
+  version: 2,
+  cells: Object.fromEntries(formsOf(verb, tense).map(p => [`${verb}.${tense}.${p}`, { level: levelFor(p) }])),
+});
+
+test('topLevel is 5 for the form of a pair verb that Discriminate can score, and 4 otherwise, for every real form', () => {
+  assert.equal(typeof session.topLevel, 'function');
+  let seen = 0;
+  for (const [verb, v] of Object.entries(data.verbs)) {
+    for (const [tense, persons] of Object.entries(v.forms)) {
+      for (const person of Object.keys(persons)) {
+        const pairVerb = PAIR_VERBS.includes(verb);
+        const ppsIrSer = tense === 'pps' && (verb === 'ir' || verb === 'ser');
+        const expected = pairVerb && !ppsIrSer ? 5 : 4;
+        assert.equal(session.topLevel(data, verb, tense, person), expected, `${verb}.${tense}.${person}`);
+        seen++;
+      }
+    }
+  }
+  assert.ok(seen >= 70);
+});
+
+test('topLevel: the homograph vimos is 5 for both vir present nós and ver PPS nós', () => {
+  assert.equal(session.topLevel(data, 'vir', 'pres', 'nós'), 5);
+  assert.equal(session.topLevel(data, 'ver', 'pps', 'nós'), 5);
+});
+
+test('topLevel is 4 for all ten ir and ser PPS forms and for every form of the verbs without a partner', () => {
+  for (const verb of ['ir', 'ser']) for (const p of formsOf(verb, 'pps')) assert.equal(session.topLevel(data, verb, 'pps', p), 4);
+  for (const verb of ['fazer', 'dizer', 'querer', 'saber', 'trazer', 'dar', 'haver']) {
+    for (const t of Object.keys(data.verbs[verb].forms)) {
+      for (const p of formsOf(verb, t)) assert.equal(session.topLevel(data, verb, t, p), 4, `${verb}.${t}.${p}`);
+    }
+  }
+});
+
+test('topLevel gives the same answer on repeated calls', () => {
+  for (const [verb, tense, person] of [['vir', 'pres', 'nós'], ['ir', 'pps', 'eu'], ['ter', 'pps', 'tu'], ['fazer', 'pres', 'eu']]) {
+    const first = session.topLevel(data, verb, tense, person);
+    for (let i = 0; i < 30; i++) assert.equal(session.topLevel(data, verb, tense, person), first);
+  }
+});
+
+test('topLevel is 4 for an unknown verb, tense or person', () => {
+  assert.equal(session.topLevel(data, 'nope', 'pres', 'eu'), 4);
+  assert.equal(session.topLevel(data, 'vir', 'nope', 'eu'), 4);
+  assert.equal(session.topLevel(data, 'vir', 'pres', 'nope'), 4);
+  assert.equal(session.topLevel(data, 'vir', 'pres', undefined), 4);
+});
+
+test('tenseComplete is false with empty progress, for any verb and tense', () => {
+  assert.equal(typeof session.tenseComplete, 'function');
+  for (const verb of Object.keys(data.verbs)) {
+    for (const t of Object.keys(data.verbs[verb].forms)) {
+      assert.equal(session.tenseComplete(data, { version: 2, cells: {} }, verb, t), false, `${verb}.${t}`);
+    }
+  }
+});
+
+test('tenseComplete for a pair verb is true only when all five forms are at level 5', () => {
+  assert.equal(session.tenseComplete(data, progressWith('vir', 'pres', () => 5), 'vir', 'pres'), true);
+  assert.equal(session.tenseComplete(data, progressWith('vir', 'pres', () => 4), 'vir', 'pres'), false);
+  assert.equal(session.tenseComplete(data, progressWith('ter', 'pps', p => (p === 'eles' ? 4 : 5)), 'ter', 'pps'), false);
+  assert.equal(session.tenseComplete(data, progressWith('ter', 'pps', p => (p === 'eu' ? 3 : 5)), 'ter', 'pps'), false);
+});
+
+test('tenseComplete for ir PPS is true when all five forms are at level 4, false when one is at 3', () => {
+  assert.equal(session.tenseComplete(data, progressWith('ir', 'pps', () => 4), 'ir', 'pps'), true);
+  assert.equal(session.tenseComplete(data, progressWith('ir', 'pps', p => (p === 'tu' ? 3 : 4)), 'ir', 'pps'), false);
+  // but ir present, which can reach 5, needs 5
+  assert.equal(session.tenseComplete(data, progressWith('ir', 'pres', () => 4), 'ir', 'pres'), false);
+});
+
+test('tenseComplete for fazer present is true at level 4 and false when one form is one level short', () => {
+  assert.equal(session.tenseComplete(data, progressWith('fazer', 'pres', () => 4), 'fazer', 'pres'), true);
+  assert.equal(session.tenseComplete(data, progressWith('fazer', 'pres', p => (p === 'nós' ? 3 : 4)), 'fazer', 'pres'), false);
+});
+
+test('tenseComplete for haver is true when its one form in that tense is at level 4', () => {
+  for (const t of Object.keys(data.verbs.haver.forms)) {
+    assert.equal(session.tenseComplete(data, progressWith('haver', t, () => 4), 'haver', t), true, t);
+    assert.equal(session.tenseComplete(data, progressWith('haver', t, () => 3), 'haver', t), false, t);
+  }
+});
+
+test('tenseComplete is false for an unknown verb or tense, even with matching progress', () => {
+  const p = { version: 2, cells: { 'nope.pres.eu': { level: 5 }, 'vir.nope.eu': { level: 5 } } };
+  assert.equal(session.tenseComplete(data, p, 'nope', 'pres'), false);
+  assert.equal(session.tenseComplete(data, p, 'vir', 'nope'), false);
+});
+
+test('tenseComplete looks only at that verb and tense', () => {
+  const p = progressWith('vir', 'pres', () => 5);
+  assert.equal(session.tenseComplete(data, p, 'vir', 'pps'), false);
+  assert.equal(session.tenseComplete(data, p, 'ver', 'pres'), false);
+});
+
+// ---- Brief 2-06: lookedUpNote and looked-up taps ----
+
+test('lookedUpNote: nothing looked up, or no attempts, gives null', () => {
+  assert.equal(typeof session.lookedUpNote, 'function');
+  assert.equal(session.lookedUpNote([]), null);
+  assert.equal(session.lookedUpNote([false]), null);
+  assert.equal(session.lookedUpNote([false, false]), null);
+});
+
+test('lookedUpNote: one attempt that was looked up says "looked up"', () => {
+  assert.equal(session.lookedUpNote([true]), 'looked up');
+});
+
+test('lookedUpNote: with a retry it names the try (first, retry or both)', () => {
+  assert.equal(session.lookedUpNote([true, false]), 'looked up on the first try');
+  assert.equal(session.lookedUpNote([false, true]), 'looked up on the retry');
+  assert.equal(session.lookedUpNote([true, true]), 'looked up on both tries');
+});
+
+test('tallyDiscriminate: a looked-up tap goes only in the lookedUp bucket, never scored or practice', () => {
+  const taps = [
+    { key: 'a', counts: true, right: true, lookedUp: true },
+    { key: 'a', counts: true, right: false, lookedUp: true },
+    { key: 'a', counts: false, right: true, lookedUp: true },
+    { key: 'a', counts: true, right: true, lookedUp: false },
+    { key: 'a', counts: false, right: false },
+  ];
+  assert.deepEqual(tallyDiscriminate(taps).get('a'), {
+    scored: { right: 1, total: 1 }, practice: { right: 0, total: 1 }, lookedUp: { right: 2, total: 3 },
+  });
+});
+
+test('tallyDiscriminate: a cell with only looked-up taps still appears, with empty scored and practice', () => {
+  const t = tallyDiscriminate([{ key: 'b', counts: true, right: true, lookedUp: true }]);
+  assert.deepEqual(t.get('b'), {
+    scored: { right: 0, total: 0 }, practice: { right: 0, total: 0 }, lookedUp: { right: 1, total: 1 },
+  });
+});
+
+test('tallyDiscriminate: two cells keep their looked-up counts apart', () => {
+  const t = tallyDiscriminate([
+    { key: 'a', counts: true, right: true, lookedUp: true }, { key: 'b', counts: true, right: true },
+  ]);
+  assert.deepEqual(t.get('a').lookedUp, { right: 1, total: 1 });
+  assert.deepEqual(t.get('b').lookedUp, { right: 0, total: 0 });
+  assert.deepEqual(t.get('b').scored, { right: 1, total: 1 });
+});
+
+// ---- Brief 2-07: buildCells with selection.keys ("Practice these") ----
+test('buildCells with keys: exactly those forms, in the order given, with form and anchors', () => {
+  const keys = ['ver.pps.tu', 'vir.pps.eu', 'ser.pres.ele'];
+  const { cells, skipped } = buildCells(data, { keys, steps: ['transfer'] });
+  assert.deepEqual(cells.map(c => c.key), keys);
+  assert.equal(skipped, 0);
+  for (const c of cells) {
+    const [verb, tense, person] = c.key.split('.');
+    assert.equal(c.verb, verb);
+    assert.equal(c.tense, tense);
+    assert.equal(c.person, person);
+    assert.equal(c.form, data.verbs[verb].forms[tense][person]);
+    assert.ok(c.anchors.length > 0);
+  }
+});
+
+test('buildCells with keys: verbs, tenses and persons are ignored, even when they disagree', () => {
+  const keys = ['ir.pres.eu'];
+  const { cells } = buildCells(data, { verbs: ['vir'], tenses: ['pps'], persons: ['tu'], keys, steps: [] });
+  assert.deepEqual(cells.map(c => c.key), keys);
+});
+
+test('buildCells with keys: unknown, malformed, form-less and repeated keys are left out and not counted as skipped', () => {
+  const keys = ['vir.pps.eu', 'nope.pres.eu', 'vir.nope.eu', 'vir.pps.nope', 'garbage', '', 'haver.pps.eu', 'vir.pps.eu', 'ver.pres.eu'];
+  const { cells, skipped } = buildCells(data, { keys, steps: [] });
+  assert.deepEqual(cells.map(c => c.key), ['vir.pps.eu', 'ver.pres.eu']);
+  assert.equal(skipped, 0);
+});
+
+test('buildCells with keys: a form with no anchor is left out and not counted as skipped', () => {
+  const byCell = new Map([['vir.pps.eu', [{ id: 'x' }]]]);
+  const { cells, skipped } = buildCells(data, { keys: ['ver.pps.eu', 'vir.pps.eu'], steps: [] }, byCell);
+  assert.deepEqual(cells.map(c => c.key), ['vir.pps.eu']);
+  assert.equal(skipped, 0);
+});
+
+test('buildCells with an empty keys list gives no cells (it does not fall back to verbs)', () => {
+  const { cells } = buildCells(data, { ...defaultSelection(data), verbs: ['vir'], keys: [] });
+  assert.deepEqual(cells, []);
+});
+
+// ---- Brief 2-08: the guardrail before confusable pairs ----
+const gr = {
+  FOOTHOLD_FORMS: session.FOOTHOLD_FORMS, hasFoothold: session.hasFoothold, guardrail: session.guardrail,
+  guardrailText: session.guardrailText, guardrailDrops: session.guardrailDrops,
+};
+const GUARD_STEPS = ['meet', 'recall', 'echo', 'discriminate', 'transfer'];
+const guardCells = (verbs, tenses = ['pres', 'pps'], persons = data.persons) =>
+  buildCells(data, { verbs, tenses, persons, steps: GUARD_STEPS }).cells;
+// Made-up saved progress: `levels` maps cell keys to a level.
+const guardProgress = levels => ({
+  version: 2, cells: Object.fromEntries(Object.entries(levels).map(([k, level]) => [k, { level }])),
+});
+const guardLevels = (verb, tense, level, persons = data.persons) =>
+  Object.fromEntries(persons.map(p => [`${verb}.${tense}.${p}`, level]));
+
+test('guardrail: FOOTHOLD_FORMS is 4', () => {
+  assert.equal(gr.FOOTHOLD_FORMS, 4);
+});
+
+test('hasFoothold: false with empty progress', () => {
+  assert.equal(gr.hasFoothold(data, { cells: {} }, 'vir', 'pres'), false);
+});
+
+test('hasFoothold: true with 4 of 5 forms at level 3 or above', () => {
+  const p = guardProgress(guardLevels('vir', 'pres', 3, data.persons.slice(0, 4)));
+  assert.equal(gr.hasFoothold(data, p, 'vir', 'pres'), true);
+  const q = guardProgress({ ...guardLevels('vir', 'pres', 4, data.persons.slice(0, 3)), 'vir.pres.eles': 5 });
+  assert.equal(gr.hasFoothold(data, q, 'vir', 'pres'), true);
+});
+
+test('hasFoothold: false with only 3 of 5 forms at level 3', () => {
+  const p = guardProgress(guardLevels('vir', 'pres', 3, data.persons.slice(0, 3)));
+  assert.equal(gr.hasFoothold(data, p, 'vir', 'pres'), false);
+});
+
+test('hasFoothold: level 2 does not count', () => {
+  const p = guardProgress({ ...guardLevels('vir', 'pres', 3, data.persons.slice(0, 3)), 'vir.pres.nós': 2, 'vir.pres.eles': 2 });
+  assert.equal(gr.hasFoothold(data, p, 'vir', 'pres'), false);
+});
+
+test('hasFoothold: a verb with one form in the tense (haver) has a foothold when that form is at level 3', () => {
+  assert.equal(gr.hasFoothold(data, guardProgress({ 'haver.pres.ele': 3 }), 'haver', 'pres'), true);
+  assert.equal(gr.hasFoothold(data, guardProgress({ 'haver.pres.ele': 2 }), 'haver', 'pres'), false);
+});
+
+test('hasFoothold: false for an unknown verb or tense', () => {
+  const p = guardProgress({ ...guardLevels('vir', 'pres', 5), 'nope.pres.eu': 5 });
+  assert.equal(gr.hasFoothold(data, p, 'nope', 'pres'), false);
+  assert.equal(gr.hasFoothold(data, p, 'vir', 'nope'), false);
+});
+
+test('guardrail: vir + ver in both tenses with empty progress gives one warning naming both tenses, keeping vir', () => {
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, guardCells(['vir', 'ver'])),
+    [{ pair: ['vir', 'ver'], tenses: ['pres', 'pps'], keep: 'vir' }]);
+});
+
+test('guardrail: no warning when only one verb of a pair is in the session', () => {
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, guardCells(['vir'])), []);
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, guardCells(['ver'])), []);
+});
+
+test('guardrail: no warning when vir is only in the present and ver only in the PPS', () => {
+  const cells = [...guardCells(['vir'], ['pres']), ...guardCells(['ver'], ['pps'])];
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, cells), []);
+});
+
+test('guardrail: no warning when either verb has a foothold in the tense, each way round', () => {
+  const cells = guardCells(['vir', 'ver'], ['pres']);
+  assert.deepEqual(gr.guardrail(data, guardProgress(guardLevels('vir', 'pres', 3)), cells), []);
+  assert.deepEqual(gr.guardrail(data, guardProgress(guardLevels('ver', 'pres', 3)), cells), []);
+});
+
+test('guardrail: no warning for verbs that are not a pair (vir + fazer)', () => {
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, guardCells(['vir', 'fazer'])), []);
+});
+
+test('guardrail: a foothold in one tense removes only that tense (vir steady in the present leaves pps)', () => {
+  const w = gr.guardrail(data, guardProgress(guardLevels('vir', 'pres', 3)), guardCells(['vir', 'ver']));
+  assert.equal(w.length, 1);
+  assert.deepEqual(w[0].tenses, ['pps']);
+  assert.deepEqual(w[0].pair, ['vir', 'ver']);
+});
+
+test('guardrail: keep is the verb with more progress in the warned tenses, counting forms outside the session', () => {
+  // ver has the higher levels (2 on all five forms, but only the eu cell is in the session)
+  const cells = guardCells(['vir', 'ver'], ['pres'], ['eu']);
+  const p = guardProgress({ ...guardLevels('ver', 'pres', 2), 'vir.pres.eu': 1 });
+  const w = gr.guardrail(data, p, cells);
+  assert.equal(w.length, 1);
+  assert.equal(w[0].keep, 'ver');
+});
+
+test('guardrail: keep sums only the warned tenses (progress in a tense that is not warned does not count)', () => {
+  // vir is steady in pres (so only pps is warned); ver has more in pps; vir's pres levels must not win
+  const p = guardProgress({ ...guardLevels('vir', 'pres', 5), ...guardLevels('ver', 'pps', 2) });
+  const w = gr.guardrail(data, p, guardCells(['vir', 'ver']));
+  assert.deepEqual(w[0].tenses, ['pps']);
+  assert.equal(w[0].keep, 'ver');
+});
+
+test('guardrail: equal progress keeps the first of the pair, whichever way the pair is selected', () => {
+  const p = guardProgress({ ...guardLevels('vir', 'pres', 2), ...guardLevels('ver', 'pres', 2) });
+  const w = gr.guardrail(data, p, guardCells(['ver', 'vir'], ['pres']));
+  assert.equal(w[0].keep, 'vir');
+  assert.deepEqual(w[0].pair, ['vir', 'ver']);
+  const w2 = gr.guardrail(data, { cells: {} }, guardCells(['pôr', 'poder'], ['pps']));
+  assert.deepEqual(w2, [{ pair: ['pôr', 'poder'], tenses: ['pps'], keep: 'pôr' }]);
+});
+
+test('guardrail: two pairs at once give two warnings in data.verbs order', () => {
+  const w = gr.guardrail(data, { cells: {} }, guardCells(['ser', 'ver', 'ir', 'vir']));
+  assert.deepEqual(w.map(x => x.pair), [['vir', 'ver'], ['ir', 'ser']]);
+  assert.deepEqual(w.map(x => x.keep), ['vir', 'ir']);
+});
+
+test('guardrail: an empty or missing cells list gives no warnings', () => {
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, []), []);
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, undefined), []);
+  assert.deepEqual(gr.guardrail(data, { cells: {} }, null), []);
+});
+
+test('guardrailText: the line for one tense and for two tenses, word for word', () => {
+  assert.deepEqual(gr.guardrailText([{ pair: ['vir', 'ver'], tenses: ['pps'], keep: 'vir' }]).lines,
+    ['vir and ver are easy to mix up, and neither is steady yet in the PPS.']);
+  assert.deepEqual(gr.guardrailText([{ pair: ['vir', 'ver'], tenses: ['pres', 'pps'], keep: 'vir' }]).lines,
+    ['vir and ver are easy to mix up, and neither is steady yet in the present or the PPS.']);
+});
+
+test('guardrailText: the keep label for one, two and three warnings, word for word', () => {
+  const w = (a, b, keep) => ({ pair: [a, b], tenses: ['pres'], keep });
+  assert.equal(gr.guardrailText([w('vir', 'ver', 'vir')]).keepLabel, 'Practice vir only');
+  assert.equal(gr.guardrailText([w('vir', 'ver', 'vir'), w('ir', 'ser', 'ir')]).keepLabel, 'Practice vir and ir only');
+  assert.equal(gr.guardrailText([w('vir', 'ver', 'vir'), w('ir', 'ser', 'ir'), w('ter', 'estar', 'ter')]).keepLabel,
+    'Practice vir, ir and ter only');
+  assert.equal(gr.guardrailText([w('vir', 'ver', 'ver')]).keepLabel, 'Practice ver only');
+});
+
+test('guardrailDrops: gives the other verb of each pair', () => {
+  assert.deepEqual(gr.guardrailDrops([
+    { pair: ['vir', 'ver'], tenses: ['pres'], keep: 'vir' },
+    { pair: ['ir', 'ser'], tenses: ['pps'], keep: 'ser' },
+  ]), ['ver', 'ir']);
+  assert.deepEqual(gr.guardrailDrops([]), []);
+});
+
+test('guardrail: the progress and the cells passed in are not changed', () => {
+  const cells = guardCells(['vir', 'ver']);
+  const progress = guardProgress({ ...guardLevels('vir', 'pres', 2), 'ver.pps.eu': 1 });
+  const cellsBefore = JSON.stringify(cells);
+  const progressBefore = JSON.stringify(progress);
+  const warnings = gr.guardrail(data, progress, cells);
+  gr.guardrailText(warnings);
+  gr.guardrailDrops(warnings);
+  gr.hasFoothold(data, progress, 'vir', 'pres');
+  assert.equal(JSON.stringify(cells), cellsBefore);
+  assert.equal(JSON.stringify(progress), progressBefore);
 });

@@ -606,3 +606,111 @@ new until Jim reports back from practising.
 - Next: Stage 2 (#50–#53, #13) waits for its design by the advisor and Jim; once it is in
   SPEC.md with an exit, start a fresh /lead chat.
 
+## 2026-12-21: Stage 2 designed and started (third /lead chat)
+- Jim and the advisor designed Stage 2 (learning core). Recorded as decision 0022 (levels per
+  form 0–5, slipping after a miss, what is saved, the trouble list, the pair guardrail, more
+  Transfer sentences), which replaces 0009. SPEC.md §4, §5, §6, §8 updated; §11 has the
+  Stage 2 exit.
+- **Stage 2 is built on the `stage-2` branch, not `main`.** Pushing `main` publishes the site
+  and the first slice changes how progress is saved, so slices merge into `stage-2` (pushed
+  to GitHub as a backup) and reach `main` only at the stage exit. Slice branches start from
+  `stage-2`. Do not push `stage-2` work to `main` before the exit.
+- DECISIONS-FOR-JIM.md has one open note: the details the lead filled in (the `stage-2`
+  branch, what counts as a miss, how a drop is re-earned, ir/ser PPS topping out at level 4,
+  the new storage key, the made-up fixture, the guardrail button, the advisor's defaults).
+  The lead builds on them meanwhile.
+- **Slices planned:** 2-01 format and conversion; 2-02 levels 0–4, misses and dates, Meet
+  events; 2-03 slipping and drops; 2-04 level 5, top level, "complete"; 2-05 grid by level
+  with tap-for-details (#29); 2-06 summary by level (#28, #40); 2-07 trouble list and
+  "Practice these"; 2-08 guardrail. Then the stage exit. Side track, not needed for the exit
+  (#13): T-01 hide unchecked Transfer sentences and validate them; T-02 review page and
+  review-import; T-03 draft the 109 sentences.
+- **Slice [2-01](briefs/2-01-progress-v2-format.md), merged into `stage-2` as f15bf20:** saved
+  progress is version 2 (level, run, slipping, holdFrom, misses per step, missDates, last,
+  lastMiss, plus the old streak/days/events), saved under "ancoras.progress.v2"; a version 1
+  value in the browser or in an export file is converted (`migrateV1`), and the old
+  "ancoras.progress" value is never written or removed. Nothing the learner sees changed.
+  Test-writer: 20 new tests, 5 old assertions updated. Builder: first try. Reviewer: PASS
+  first round; one side finding, #64 (for 2-02). `node --test` 225/225; `node validate.mjs` OK.
+- The fixture test/fixtures/progress-v1-export.json was built with the live site's own code
+  in Node (made-up practice), because the browser tool would not connect. Still to do at the
+  stage exit: a real export from the live site in a browser, imported into the new version;
+  and Jim imports his own export.
+- 2026-12-22: Jim said to carry on through Stage 2 without stopping between slices (stop at
+  the stage exit, a blocking question, or a stuck slice).
+- **Slice [2-02](briefs/2-02-levels-0-to-4.md), merged into `stage-2` as 32659d8:** `applyEvent`
+  now sets the level (Met from Meet or any answer; In a phrase from a first-try Recall or
+  Echo; On its own from a first-try Transfer; Holding from `isHolding`), saves misses per
+  step, `missDates`, `last`, `lastMiss`, and copies everything (#64 fixed, closed). New
+  `LEVELS`, `levelOf`; new pure `answerEvent` in js/session.js (Recall and Echo are judged
+  on the form's own grade); js/practice.js records Meet, Recall and Echo events. Nothing the
+  learner sees changed. Test-writer: 39 tests; the builder stopped at two tests that
+  contradicted the brief, a fresh test-writer corrected them. Reviewer: PASS first round, no
+  findings. `node --test` 264/264.
+- **Slice [2-03](briefs/2-03-slipping.md), merged into `stage-2` as 9c96612:** a miss on a form at
+  level 3 or above keeps the level and sets `slipping`; a first-try Transfer on a later day
+  clears it; a further later-day miss drops one level (from 5: `run` 0; from 4: `holdFrom`
+  set, so Holding is re-earned from after the drop; below 3 the mark goes). New
+  `isSlipping`. Test-writer: 44 tests, three older ones narrowed. Builder: first try.
+  Reviewer: PASS first round, no findings. `node --test` 308/308.
+- **Slice [2-04](briefs/2-04-contrast-proof.md), merged into `stage-2` as 3853ec0:** scored
+  Discriminate taps build `run`; a level 4 form that is not slipping with a run of 3
+  (`CONTRAST_RUN`) becomes level 5, checked on every event. New pure `topLevel` (5 where
+  Discriminate can score the form, else 4: the ir/ser PPS and verbs without a partner) and
+  `tenseComplete` in js/session.js. Test-writer: 29 tests, two older ones adjusted. Builder:
+  first try. Reviewer: PASS first round, no findings. `node --test` 337/337. The rules for
+  #50 and #51 are now complete; the screens still show the old three states.
+- **Slice [2-05](briefs/2-05-grid-by-level.md), merged into `stage-2` as aa70e55:** the home grid is
+  colored by level (`lv0`–`lv5`) with a dot for slipping; the grid is one button per verb
+  that opens a panel of large form buttons, and tapping a form says its level, days and
+  misses in words (`formDetails`, `formLabel`, `summarizeForms` in js/progress.js); "✓ tense"
+  means complete; new legend and Steps note. Test-writer: 24 tests (new
+  test/home-levels.test.mjs reads the source). Builder: first try. Reviewer: PASS first
+  round; side findings #65, #66, #67. Lead: checked in headless Chrome at 412×915 light and
+  dark, and 1280×800. `node --test` 361/361. #29 is done on `stage-2` (close it at the exit).
+- **Slice [2-06](briefs/2-06-summary-by-level.md), merged into `stage-2` as d997575:** the summary's
+  last column is "Level": the level name plus tags from the new `levelChanges` (↑ / ↓ from
+  the old level, slipping, no longer slipping); "looked up" is kept per attempt
+  (`lookedUpNote`: "looked up on the first try" etc.) and Discriminate counts looked-up taps
+  apart (`tallyDiscriminate`); the old mastered code and styles are removed (`cellStatus`,
+  `isMastered`, `groupMastered`, `.reset-tag`; #65 closed). Test-writer: 30 tests; the
+  builder stopped at one older assertion that contradicted the brief, corrected by a fresh
+  test-writer. Reviewer: PASS first round. Lead: a 20-screen session played in headless
+  Chrome at 412×915; the saved values matched, which also settles slice 2-02's owed check.
+  New issue #68 (summary layout on phones). `node --test` 384/384. #28 and #40 are done on
+  `stage-2` (close them at the exit).
+- **Slice [2-07](briefs/2-07-trouble-forms.md), merged into `stage-2` as a239138:** a "Giving you
+  trouble" box on the home screen (new pure `troubleForms`, `troubleReason`: slipping first,
+  then 2 or more misses in the last 14 days, 8 at most) with "Practice these", which starts
+  a session of exactly those forms (`buildCells` takes `selection.keys`) without touching
+  the remembered selection. Test-writer: 24 tests. Builder: first try. Reviewer: PASS first
+  round; side finding #69 ("Practice these" can start with no screens; planned for 2-08).
+  Lead: checked in headless Chrome at 412×915. `node --test` 408/408.
+- **Slice [2-08](briefs/2-08-pair-guardrail.md), merged into `stage-2` as d92934c:** pressing Start
+  with both verbs of a pair where neither has a foothold in a tense (4 of 5 forms at level
+  3 or above) shows a warning box with "Practice <verb> only" and "Go ahead anyway" (new
+  pure `hasFoothold`, `guardrail`, `guardrailText`, `guardrailDrops` in js/session.js);
+  "Practice these" is exempt and can no longer start with no screens (#69 fixed, closed).
+  Test-writer: 30 tests. Builder: first try. Reviewer: PASS first round, no findings. Lead:
+  checked in headless Chrome at 412×915. `node --test` 439/439.
+- **All eight Stage 2 slices are merged into `stage-2`.** Next is the stage exit.
+- **Browser checks:** the browser tool will not connect, so the lead drives headless Chrome
+  with a small script kept outside the repo (throwaway profile, local server on another
+  port). Nothing is owed now.
+- Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
+- **Stage 2 exit checked (2026-12-22), report in [evidence/stage-2.md](evidence/stage-2.md):**
+  `node --test` 439/439 and `node validate.mjs` OK on `stage-2`. In headless Chrome: the
+  fixture's made-up practice was put into the live site, the live Export button's file was
+  byte-for-byte test/fixtures/progress-v1-export.json, and that file imported into the new
+  version through Import with nothing lost (7 forms; same streak, events and days; levels
+  4, 4, 3, 3, 3, 1, 1). A browser holding old-format progress showed it converted; after one
+  answer the new key was written and the old key was unchanged byte for byte.
+- **Not published.** `stage-2` is not merged into `main`. Waiting on Jim (DECISIONS-FOR-JIM.md):
+  the go-ahead to publish, and the note "Stage 2 details the lead filled in". On his go:
+  `git switch main`, `git merge --no-ff stage-2`, run both checks, push, check the live site
+  serves the new code, close #50, #51, #52, #53, #29, #28, #40, delete the `stage-2` branch
+  (local and on GitHub), and update CLAUDE.md's two `stage-2` notes. The stage is closed
+  only when Jim says so.
+- Not started: the Transfer sentences (#13; slices T-01 to T-03). Stage 3 must not be started.
+- This chat ran eight slices; start a fresh /lead chat for whatever comes next.
+- Next: Jim reads the Stage 2 report and says whether to publish.

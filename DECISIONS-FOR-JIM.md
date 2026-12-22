@@ -18,6 +18,56 @@ When a question is answered, it moves to "Answered" with the date. A lasting dec
 **Meanwhile:** what the lead is doing until Jim answers (the safe assumption it's working on, or "this blocks [slice]").
 -->
 
+### Stage 2 details the lead filled in
+**Asked:** 2026-12-21, while planning Stage 2 (decision 0022, briefs 2-01 onward)
+**Why it matters:** the Stage 2 design left some details open. Each one below is the lead's
+plain reading. They are cheap to change now and dearer once the stage is live, so please
+read them before the stage exit.
+**Options:** leave as is, or say which to change.
+- **Nothing from Stage 2 goes live until the whole stage is done.** Pushing to `main`
+  publishes the site, and the first slice changes how progress is saved. So the slices are
+  merged into a branch called `stage-2` (pushed to GitHub as a backup, not published) and
+  reach `main` only at the stage exit. Your saved progress is then converted once, by the
+  finished rules. The cost: you can't try Stage 2 on your Pixel until the exit.
+- **What counts as a miss.** Only the first try of a question (a wrong second try is the same
+  slip, not a new one). Misses in Recall, Echo, Discriminate and Transfer all count. In
+  Recall and Echo, where a phrase can hold two forms, each form is judged on its own.
+- **Dropping a level.** A slipping form that is missed again on a later day drops one level
+  and stays slipping, so each further later-day miss drops it again, until a first-try
+  Transfer on a later day clears it or it falls below level 3. A dropped level is earned
+  again from scratch: Holding needs three new days over a week, counted from after the drop.
+- **ir/ser PPS forms top out at level 4**, because Discriminate can never ask about them
+  (the forms are identical), so they could never reach level 5.
+- **Old saved progress is left in place as a backup.** The new format is saved beside it
+  under a new name in the browser; the old one is read once and never touched again.
+- **The test file for "old progress imports cleanly"** is exported by the lead from the live
+  site using made-up practice in an empty browser profile, so nothing of yours goes into the
+  public repo. At the stage exit you also import your own real export file as a final check.
+- **"Practice <verb> only"** takes the other verb of the pair out and starts; any other verbs
+  you chose stay in. With two pairs warned at once the button names both verbs kept.
+- **"Tapping a square" on the home grid (added 2026-12-22, brief 2-05).** The grid's squares
+  are 11 pixels wide, too small for a finger. So the small grid stays as the at-a-glance
+  picture and the whole grid is one button: tapping it opens a panel under the verb with the
+  same forms as large buttons, and tapping one of those says its level, days and misses in
+  words.
+- **Advisor's defaults** are built as given: a run of 3 for level 5, 4 of 5 forms for a
+  foothold, 14 days and 8 forms for the trouble list, unchecked Transfer sentences hidden.
+**Recommended:** leave as is.
+**Meanwhile:** the lead builds on these readings (decision 0022).
+
+### Publish Stage 2 to the live site?
+**Asked:** 2026-12-22, at the Stage 2 exit (report: docs/evidence/stage-2.md)
+**Why it matters:** Stage 2 is finished on the `stage-2` branch but nobody sees it until it
+is merged into `main`, which publishes the site. From then on, opening the site converts
+saved progress to the new format (the old copy stays in the browser as a backup).
+**Options:**
+- A: publish now. Before that, press "Export progress" on the live site on each device you
+  practice on, as a second backup.
+- B: wait, and change something first (for example one of the readings in the note below).
+**Recommended:** A, after reading the report.
+**Meanwhile:** nothing is published; the lead waits. The Transfer sentences (#13) can start
+on your word, on their own track.
+
 ## Answered
 
 <!-- ### [Short question]

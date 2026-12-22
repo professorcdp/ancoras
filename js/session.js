@@ -3,6 +3,7 @@
 
 import { isObject, cellKey, formRegex } from './validate.js';
 import { CORRECT } from './grade.js';
+import { levelOf } from './progress.js';
 
 const list = x => (Array.isArray(x) ? x : []);
 const verbsOf = data => (isObject(data?.verbs) ? data.verbs : {});
@@ -74,6 +75,17 @@ export function buildCells(data, selection, byCell = anchorsByCell(data)) {
   const verbs = verbsOf(data);
   const cells = [];
   let skipped = 0;
+  if (Array.isArray(selection.keys)) {
+    // "Practice these": exactly these forms, in this order; unusable keys are left out.
+    for (const key of new Set(selection.keys)) {
+      const [verb, tense, person, ...rest] = typeof key === 'string' ? key.split('.') : [];
+      if (!person || rest.length || !Object.hasOwn(verbs, verb)) continue;
+      const form = verbs[verb]?.forms?.[tense]?.[person];
+      const anchors = byCell.get(key) ?? [];
+      if (typeof form === 'string' && anchors.length) cells.push({ key, verb, tense, person, form, anchors });
+    }
+    return { cells, skipped };
+  }
   for (const verb of Object.keys(verbs)) {
     if (!selection.verbs.includes(verb)) continue;
     for (const tense of selection.tenses) {
@@ -340,14 +352,42 @@ export function discriminateItemsFor(data, cell, rng = Math.random, sessionVerbs
   return items;
 }
 
-// Discriminate tally per cell from the taps in a session ({ key, counts, right } each):
-// key -> { scored: { right, total }, practice: { right, total } }. Only `scored` will feed
-// mastery (M4); `practice` is shown but scored for no cell.
+// The highest level a form can reach: 5 when Discriminate could ask a scored question about
+// it with its whole confusion set in the session, else 4. Does not depend on chance.
+export function topLevel(data, verb, tense, person) {
+  const v = verbsOf(data)[verb];
+  if (typeof v?.forms?.[tense]?.[person] !== 'string') return 4;
+  const cell = { key: cellKey(verb, tense, person), verb, tense, person };
+  const items = discriminateItemsFor(data, cell, () => 0, [verb, ...list(v.confusion_set)]);
+  return items.some(i => i.counts === true) ? 5 : 4;
+}
+
+// True when the verb has forms in the tense and every one is at its top level or above.
+export function tenseComplete(data, progress, verb, tense) {
+  const forms = verbsOf(data)[verb]?.forms?.[tense];
+  const persons = isObject(forms) ? Object.keys(forms) : [];
+  return persons.length > 0 && persons.every(p =>
+    levelOf(progress, cellKey(verb, tense, p)) >= topLevel(data, verb, tense, p));
+}
+
+// One note for a typed item from one flag per attempt (first try, then the retry if any).
+export function lookedUpNote(flags) {
+  const f = list(flags);
+  if (!f.some(Boolean)) return null;
+  if (f.length === 1) return 'looked up';
+  return f[0] && f[1] ? 'looked up on both tries' : f[0] ? 'looked up on the first try' : 'looked up on the retry';
+}
+
+// Discriminate tally per cell from the taps in a session ({ key, counts, right, lookedUp } each):
+// key -> { scored, practice, lookedUp: { right, total } }. A looked-up tap is counted only in
+// the lookedUp bucket.
 export function tallyDiscriminate(taps) {
   const out = new Map();
   for (const t of list(taps)) {
-    if (!out.has(t.key)) out.set(t.key, { scored: { right: 0, total: 0 }, practice: { right: 0, total: 0 } });
-    const bucket = out.get(t.key)[t.counts ? 'scored' : 'practice'];
+    if (!out.has(t.key)) {
+      out.set(t.key, { scored: { right: 0, total: 0 }, practice: { right: 0, total: 0 }, lookedUp: { right: 0, total: 0 } });
+    }
+    const bucket = out.get(t.key)[t.lookedUp ? 'lookedUp' : t.counts ? 'scored' : 'practice'];
     bucket.total++;
     if (t.right) bucket.right++;
   }
@@ -410,4 +450,72 @@ export function formsFocus(data, cells, { highlight = true, sessionVerbs } = {})
   const kept = limited ? order.filter(v => sessionVerbs.includes(v)) : order;
   const keys = highlight ? shown.filter(c => kept.includes(c.verb)).filter(c => c.tense && c.person).map(c => cellKey(c.verb, c.tense, c.person)) : [];
   return { verbs: kept, highlight: new Set(keys) };
+}
+
+// The event to record for a typed answer. In Recall and Echo what counts for a form is the
+// grade of that form inside the phrase, not the whole phrase (decision 0022 §1).
+export function answerEvent(cell, step, outcome, { firstAttempt, lookedUp } = {}) {
+  let result = outcome?.result;
+  if (step === 'recall' || step === 'echo') {
+    const fold = x => String(x ?? '').normalize('NFC').toLowerCase();
+    const own = (outcome?.forms ?? []).find(f => fold(f.form) === fold(cell.form));
+    if (own) result = own.grade;
+  }
+  return { key: cell.key, step, result, firstAttempt, lookedUp };
+}
+
+// ---- Guardrail before confusable pairs (decision 0022 §5) ----
+
+// A verb has a foothold in a tense when at least this many of its forms there are at level 3+.
+export const FOOTHOLD_FORMS = 4;
+
+const formsOfTense = (data, verb, tense) => {
+  const f = verbsOf(data)[verb]?.forms?.[tense];
+  return isObject(f) ? Object.keys(f) : [];
+};
+
+export function hasFoothold(data, progress, verb, tense) {
+  const persons = formsOfTense(data, verb, tense);
+  const k = persons.filter(p => levelOf(progress, cellKey(verb, tense, p)) >= 3).length;
+  return persons.length > 0 && k >= Math.min(FOOTHOLD_FORMS, persons.length);
+}
+
+// Warnings for a session's cells: { pair: [first, second], tenses, keep }, one per pair.
+export function guardrail(data, progress, cells) {
+  const inSession = list(cells);
+  if (!inSession.length) return [];
+  const verbs = verbsOf(data);
+  const order = Object.keys(verbs);
+  const tenseKeys = isObject(data?.tenses) ? Object.keys(data.tenses) : [];
+  const warnings = [];
+  for (const first of order) {
+    for (const second of list(verbs[first]?.confusion_set)) {
+      if (order.indexOf(second) <= order.indexOf(first)) continue;
+      if (!list(verbs[second]?.confusion_set).includes(first)) continue;
+      const tenses = tenseKeys.filter(t =>
+        inSession.some(c => c.verb === first && c.tense === t) &&
+        inSession.some(c => c.verb === second && c.tense === t) &&
+        !hasFoothold(data, progress, first, t) && !hasFoothold(data, progress, second, t));
+      if (!tenses.length) continue;
+      const sum = verb => tenses.reduce((total, t) => total +
+        formsOfTense(data, verb, t).reduce((s, p) => s + levelOf(progress, cellKey(verb, t, p)), 0), 0);
+      warnings.push({ pair: [first, second], tenses, keep: sum(second) > sum(first) ? second : first });
+    }
+  }
+  return warnings;
+}
+
+export function guardrailText(warnings) {
+  const ws = list(warnings);
+  const names = ws.map(w => w.keep);
+  const joined = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names.join('');
+  return {
+    lines: ws.map(w => `${w.pair[0]} and ${w.pair[1]} are easy to mix up, and neither is steady yet in the ` +
+      `${w.tenses.map(tenseLabel).join(' or the ')}.`),
+    keepLabel: `Practice ${joined} only`,
+  };
+}
+
+export function guardrailDrops(warnings) {
+  return list(warnings).map(w => (w.keep === w.pair[0] ? w.pair[1] : w.pair[0]));
 }
