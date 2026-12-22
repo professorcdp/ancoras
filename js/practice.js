@@ -444,7 +444,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     const levelCell = cell => {
       const rec = cellRecord(after, cell.key);
       const tags = levelChanges(cellRecord(before, cell.key), rec).map(t =>
-        el('span', { class: t.startsWith('↑') || t.startsWith('no longer') ? 'lv-tag-good' : 'lv-tag-warn' }, t));
+        [' ', el('span', { class: t.startsWith('↑') || t.startsWith('no longer') ? 'lv-tag-good' : 'lv-tag-warn' }, t)]);
       const top = topLevel(data, cell.verb, cell.tense, cell.person);
       return el('td', { class: 'level', title: formLabel(`${cueText(cell)} ${cell.form}`, rec, top) },
         el('span', { class: 'lv-name' }, LEVELS[rec.level]), ...tags);
