@@ -1,7 +1,7 @@
 # Brief 2-04: level 5 (Contrast-proof), top level per form, verb+tense complete
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §1)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/2-04-contrast-proof (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -117,6 +117,7 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   judging points met. The reviewer ran `node --test` (337/337) and `node validate.mjs` (OK),
   confirmed the tests were not changed after the tests commit, and that the new import in
   js/session.js creates no circular import.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** none listed (rules only). After each helper the
+  lead checked which files changed and ran the whole suite.
 - **Issues opened:**
 - **Merged as:**
