@@ -144,7 +144,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   and the step columns; `levelCell(cell)` not between the Form cell and the step cells; no
   `class: 'level'` / `lv-name` span; no `table.summary td.level` rule; no `' '` child before
   the looked-up tag. Only the test file changed.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** d5f440f. The builder changed js/practice.js (Level header and cell moved to
+  right after Form; Level `td` has class `level` with the name in `span.lv-name`; a separate
+  `' '` child before the Discriminate looked-up tag) and style.css (two rules). Lead ran
+  `node --test`: 444 tests, 444 pass, 0 fail; `node --check js/practice.js` OK; `node
+  validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". Only those two
+  files changed; the test file is unchanged since the tests commit.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
