@@ -1,7 +1,7 @@
 # Brief 2-02: answers earn levels 0 to 4; misses and dates are saved
 
 **Stage:** 2, learning core (SPEC.md §8; decision 0022 §1 to §3)
-**Status:** draft
+**Status:** merged
 **Branch:** slice/2-02-levels-0-to-4 (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -154,10 +154,36 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
-- **Tests commit:** (and the failing output, trimmed)
-- **Code commit:** (and the passing output, trimmed)
-- **Reviewer verdict:** (the round if reworked, and any findings)
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Started from commit:** a698608 (on stage-2)
+- **Tests commit:** e666a08. Test-writer: 39 new tests (progress rules in
+  test/progress.test.mjs; `answerEvent` and two source checks of js/practice.js in
+  test/session.test.mjs); one old test narrowed ("Recall, Echo … never touch progress" is no
+  longer true; the Discriminate part and the `isScored` checks are kept). Only the two test
+  files changed. Lead ran `node --test`: 264 tests, 228 pass, 36 fail, for the expected
+  reasons (`LEVELS`, `levelOf`, `answerEvent` missing; Meet/Recall/Echo events ignored; no
+  level, miss or date recorded). Four new tests pass already and are guards for behavior
+  that must stay (non-counting taps, looked-up events, old `cellStatus`). The test-writer
+  read "a retry changes nothing more" as: a retry still sets `last` and level 1, which is
+  what the brief's "every event that is not ignored" line says.
+- **Tests corrected:** 8abe91b. The builder's code passed 262 of 264 and the builder stopped at two
+  tests that contradicted the brief (it did not touch them). The lead read both and agreed:
+  (1) the 2-01 test "applyEvent on version 2 keeps the other fields…" still expected `last`
+  unchanged and no miss after a wrong tap; (2) the #64 blank-record test read the wrong
+  form, so it compared against an empty record. A fresh test-writer corrected only those two
+  tests in test/progress.test.mjs (the first now also checks `missDates`, `lastMiss`, `run`,
+  `slipping`, `holdFrom`; nothing weakened). The reviewer's "tests commit" is this one.
+- **Code commit:** e4263ef. Builder: changed only js/progress.js, js/session.js, js/practice.js.
+  Lead ran `node --test`: 264 tests, 264 pass, 0 fail; `node --check js/practice.js` OK;
+  `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered".
+- **Reviewer verdict:** PASS, round 1, no blocking items and no other findings; all 14
+  judging points met. The reviewer ran `node --test` (264/264), `node validate.mjs` (OK) and
+  `node --check js/practice.js` (OK), confirmed the code commit did not touch the tests, and
+  judged the two corrected tests stricter than before, not weaker.
+- **Checked by the lead, not the reviewer:** `node --check js/practice.js` passes. **The
+  browser check was not done:** the browser tool would not connect (two tries on 2026-12-21,
+  one on 2026-12-22). As the brief allows, it moves to the stage exit: run a short session
+  and read the saved value (Meet gives level ≥ 1 and `last`; first-try Recall level 2;
+  first-try Transfer level 3 with today in `days`; a wrong first try adds a miss; a
+  looked-up answer changes nothing).
 - **Issues opened:**
 - **Merged as:**

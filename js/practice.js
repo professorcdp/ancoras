@@ -14,7 +14,7 @@ import { cellRecord, cellStatus, isScored } from './progress.js';
 import {
   buildCells, pickMeetAnchor, pickTransfer, pickEchoAnchor, targetsIn, orderCells, requeue,
   splitOnForm, summarize, describeCells, tenseLabel, planPhases, runPhases,
-  discriminateItemsFor, sessionVerbsOf, interleave, tallyDiscriminate, PHASES, formsFocus,
+  discriminateItemsFor, sessionVerbsOf, interleave, tallyDiscriminate, PHASES, formsFocus, answerEvent,
 } from './session.js';
 
 const ACCENTS = ['á', 'à', 'â', 'ã', 'é', 'ê', 'í', 'ó', 'ô', 'õ', 'ú', 'ç'];
@@ -48,8 +48,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
   const before = progress.get(); // to show what this session changed
   const missedThisSession = new Set(); // cells whose streak a scored miss reset
   const recordEvent = event => {
-    if (!isScored(event)) return; // Recall, Echo and practice-only taps don't touch progress
-    if (event.result !== CORRECT) missedThisSession.add(event.key);
+    if (isScored(event) && event.result !== CORRECT) missedThisSession.add(event.key);
     progress.record(event);
   };
   let finished = false;
@@ -198,6 +197,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
   function meet(order, i, next) {
     if (i >= order.length) return next(order.at(-1));
     const cell = order[i];
+    recordEvent({ key: cell.key, step: 'meet' });
     const nextBtn = el('button', { type: 'button', class: 'primary', onclick: () => meet(order, i + 1, next) }, 'Next');
     show({ keys: [cell.key, ...targetKeys(cell.meet)], audio: spokenPhrase(cell.meet), pending: null, back: true },
       el('p', { class: 'step' }, `Meet · ${i + 1} of ${order.length}`),
@@ -263,7 +263,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         keys.forEach(k => { k.disabled = true; });
         const map = results[step.key];
         map.set(cell.key, [...(map.get(cell.key) ?? []), result]);
-        recordEvent({ key: cell.key, step: step.key, result, firstAttempt: item.attempt === 1, lookedUp: peeked });
+        recordEvent(answerEvent(cell, step.key, outcome, { firstAttempt: item.attempt === 1, lookedUp: peeked }));
         if (peeked) lookedUp[step.key].add(cell.key);
         queue = requeue(rest, item, result);
         done++;

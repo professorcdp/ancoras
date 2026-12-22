@@ -56,12 +56,16 @@ test('mastered is derived: streak ≥ 3 and 2 days; a miss un-derives it, days s
   assert.equal(cellStatus(run([transfer('correct'), tap('correct'), tap('correct')]), K), 'learning');
 });
 
-test('Recall, Echo and practice-only Discriminate taps never touch progress', () => {
+// Changed by brief 2-02: Recall and Echo events now reach progress (level and misses), so the old
+// "never touch progress" claim is narrowed to practice-only Discriminate taps; isScored is unchanged.
+test('practice-only Discriminate taps never touch progress; Recall and Echo are still not "scored"', () => {
   const start = emptyProgress();
-  for (const e of [{ key: K, step: 'recall', result: 'correct' }, { key: K, step: 'echo', result: 'wrong' },
-    tap('correct', false), tap('wrong', false)]) {
+  for (const e of [tap('correct', false), tap('wrong', false)]) {
     assert.equal(isScored(e), false);
     assert.equal(applyEvent(start, e, '2026-10-09'), start);
+  }
+  for (const e of [{ key: K, step: 'recall', result: 'correct' }, { key: K, step: 'echo', result: 'wrong' }]) {
+    assert.equal(isScored(e), false);
   }
   assert.equal(cellStatus(start, K), 'new');
 });
@@ -312,7 +316,7 @@ test('a version 1 value that was refused before is still refused', () => {
   assert.match(validateProgress({ version: 1, cells: { a: { streak: -1, days: [], events: 0 } } }).error, /streak/);
 });
 
-test('applyEvent on version 2 keeps the other fields, moves streak/days/events, returns version 2', () => {
+test('applyEvent on version 2 keeps level, run, slipping and holdFrom, moves streak/days/events/last, counts a wrong tap as a miss', () => {
   const start = v2({ level: 4, streak: 2, days: ['2026-10-01'], events: 3, run: 1, slipping: '2026-10-02',
     holdFrom: '2026-10-01', misses: { recall: 1, echo: 2, discriminate: 3, transfer: 4 },
     missDates: ['2026-10-02'], last: '2026-10-05', lastMiss: '2026-10-02' });
@@ -320,12 +324,268 @@ test('applyEvent on version 2 keeps the other fields, moves streak/days/events, 
   const p = applyEvent(start, transfer('correct'), '2026-10-09');
   assert.deepEqual(start, copy);
   assert.equal(p.version, 2);
-  assert.deepEqual(p.cells[K], { ...copy.cells[K], streak: 3, days: ['2026-10-01', '2026-10-09'], events: 4 });
+  assert.deepEqual(p.cells[K], { ...copy.cells[K], streak: 3, days: ['2026-10-01', '2026-10-09'], events: 4, last: '2026-10-09' });
   const q = applyEvent(p, tap('wrong'), '2026-10-10');
   assert.equal(q.cells[K].streak, 0);
   assert.equal(q.cells[K].level, 4);
-  assert.deepEqual(q.cells[K].misses, { recall: 1, echo: 2, discriminate: 3, transfer: 4 });
+  assert.deepEqual(q.cells[K].misses, { recall: 1, echo: 2, discriminate: 4, transfer: 4 });
+  assert.deepEqual(q.cells[K].missDates, ['2026-10-02', '2026-10-10']);
+  assert.equal(q.cells[K].lastMiss, '2026-10-10');
+  assert.equal(q.cells[K].last, '2026-10-10');
+  assert.equal(q.cells[K].run, 1);
+  assert.equal(q.cells[K].slipping, '2026-10-02');
+  assert.equal(q.cells[K].holdFrom, '2026-10-01');
   // a first answer on an empty cell gives a full version 2 record
   assert.deepEqual(applyEvent(emptyProgress(), transfer('correct'), '2026-10-09').cells[K],
-    { ...BLANK, streak: 1, days: ['2026-10-09'], events: 1 });
+    { ...BLANK, level: 3, streak: 1, days: ['2026-10-09'], events: 1, last: '2026-10-09' });
+});
+
+// ---- Levels 0 to 4, misses and dates (brief 2-02) ----
+
+const ev = (step, result, extra = {}) => ({ key: K, step, result, firstAttempt: true, ...extra });
+const rec = p => cellRecord(p, K);
+const at = (events, day, start = emptyProgress()) => run(events, day, start);
+
+test('LEVELS has the six names in order', () => {
+  assert.deepEqual(P.LEVELS, ['New', 'Met', 'In a phrase', 'On its own', 'Holding', 'Contrast-proof']);
+});
+
+test('levelOf is 0 for an unknown form and the stored level otherwise', () => {
+  assert.equal(P.levelOf(emptyProgress(), 'nope.pps.eu'), 0);
+  assert.equal(P.levelOf(undefined, K), 0);
+  const p = { version: 2, cells: { [K]: { ...blankRecord(), level: 3 } } };
+  assert.equal(P.levelOf(p, K), 3);
+  assert.equal(P.levelOf(p, 'ver.pps.eu'), 0);
+});
+
+test('a Meet event gives level 1 and the last date; nothing else changes', () => {
+  const p = at([{ key: K, step: 'meet' }], '2026-10-09');
+  const r = rec(p);
+  assert.equal(r.level, 1);
+  assert.equal(r.last, '2026-10-09');
+  assert.equal(r.streak, 0);
+  assert.deepEqual(r.days, []);
+  assert.equal(r.events, 0);
+  assert.deepEqual(r.misses, blankRecord().misses);
+  assert.deepEqual(r.missDates, []);
+  assert.equal(r.lastMiss, null);
+});
+
+for (const step of ['recall', 'echo']) {
+  test(`${step}: a correct first try gives level 2 and leaves streak, days and events alone`, () => {
+    const r = rec(at([ev(step, 'correct')], '2026-10-09'));
+    assert.equal(r.level, 2);
+    assert.equal(r.last, '2026-10-09');
+    assert.equal(r.streak, 0);
+    assert.deepEqual(r.days, []);
+    assert.equal(r.events, 0);
+    assert.equal(r.misses[step], 0);
+  });
+
+  test(`${step}: a correct retry gives only level 1`, () => {
+    const r = rec(at([ev(step, 'correct', { firstAttempt: false })]));
+    assert.equal(r.level, 1);
+    assert.equal(r.misses[step], 0);
+  });
+
+  for (const bad of ['wrong', 'almost']) {
+    test(`${step}: a ${bad} first try keeps level 1 and is one miss with its date`, () => {
+      const r = rec(at([ev(step, bad)], '2026-10-09'));
+      assert.equal(r.level, 1);
+      assert.equal(r.misses[step], 1);
+      assert.deepEqual(r.missDates, ['2026-10-09']);
+      assert.equal(r.lastMiss, '2026-10-09');
+      assert.equal(r.streak, 0);
+      assert.equal(r.events, 0);
+      assert.deepEqual(r.days, []);
+    });
+  }
+
+  test(`${step}: a wrong retry adds no miss`, () => {
+    const r = rec(at([ev(step, 'wrong', { firstAttempt: false })]));
+    assert.equal(r.level, 1);
+    assert.equal(r.misses[step], 0);
+    assert.deepEqual(r.missDates, []);
+    assert.equal(r.lastMiss, null);
+  });
+
+  test(`${step}: a miss then a correct retry is one miss and level 1`, () => {
+    const r = rec(at([ev(step, 'wrong'), ev(step, 'correct', { firstAttempt: false })]));
+    assert.equal(r.level, 1);
+    assert.equal(r.misses[step], 1);
+  });
+}
+
+test('Transfer: a correct first try gives level 3 and adds the day', () => {
+  const r = rec(at([transfer('correct')], '2026-10-09'));
+  assert.equal(r.level, 3);
+  assert.deepEqual(r.days, ['2026-10-09']);
+  assert.equal(r.streak, 1);
+  assert.equal(r.events, 1);
+  assert.equal(r.last, '2026-10-09');
+});
+
+test('Transfer: a correct retry gives only level 1 and is not a miss', () => {
+  const r = rec(at([transfer('correct', false)]));
+  assert.equal(r.level, 1);
+  assert.deepEqual(r.days, []);
+  assert.equal(r.streak, 1);
+  assert.equal(r.events, 1);
+  assert.equal(r.misses.transfer, 0);
+});
+
+test('Transfer: a wrong first try is one transfer miss; streak and events move as before', () => {
+  let p = at([transfer('correct')], '2026-10-08');
+  p = at([transfer('wrong')], '2026-10-09', p);
+  const r = rec(p);
+  assert.equal(r.misses.transfer, 1);
+  assert.deepEqual(r.missDates, ['2026-10-09']);
+  assert.equal(r.lastMiss, '2026-10-09');
+  assert.equal(r.streak, 0);
+  assert.equal(r.events, 2);
+  assert.equal(r.level, 3);
+});
+
+test('Transfer: a wrong retry is not a miss', () => {
+  const r = rec(at([transfer('wrong', false)]));
+  assert.equal(r.misses.transfer, 0);
+  assert.equal(r.streak, 0);
+  assert.equal(r.events, 1);
+  assert.equal(r.level, 1);
+});
+
+test('Holding: three correct first tries over 7 or more days give level 4 on the third', () => {
+  let p = at([transfer('correct')], '2026-10-01');
+  p = at([transfer('correct')], '2026-10-04', p);
+  assert.equal(rec(p).level, 3);
+  p = at([transfer('correct')], '2026-10-08', p);
+  assert.equal(rec(p).level, 4);
+});
+
+test('Holding: three dates spanning only 6 days stay at level 3', () => {
+  let p = at([transfer('correct')], '2026-10-01');
+  p = at([transfer('correct')], '2026-10-04', p);
+  p = at([transfer('correct')], '2026-10-07', p);
+  assert.equal(rec(p).level, 3);
+});
+
+test('Holding: with holdFrom set, only days after it count', () => {
+  const start = { version: 2, cells: { [K]: { ...blankRecord(), level: 3, days: ['2026-10-01', '2026-10-04'], holdFrom: '2026-10-04' } } };
+  // 10-01 and 10-04 do not count (not after holdFrom); so 10-08 alone is not enough
+  let p = at([transfer('correct')], '2026-10-08', start);
+  assert.equal(rec(p).level, 3);
+  p = at([transfer('correct')], '2026-10-10', p);
+  p = at([transfer('correct')], '2026-10-15', p);
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).holdFrom, '2026-10-04');
+});
+
+test('Discriminate: a counting correct tap gives level 1 and moves streak and events', () => {
+  const r = rec(at([tap('correct')], '2026-10-09'));
+  assert.equal(r.level, 1);
+  assert.equal(r.streak, 1);
+  assert.equal(r.events, 1);
+  assert.equal(r.last, '2026-10-09');
+  assert.equal(r.misses.discriminate, 0);
+});
+
+test('Discriminate: a wrong counting tap is one miss even with no firstAttempt', () => {
+  const r = rec(at([{ key: K, step: 'discriminate', result: 'wrong', counts: true }], '2026-10-09'));
+  assert.equal(r.misses.discriminate, 1);
+  assert.deepEqual(r.missDates, ['2026-10-09']);
+  assert.equal(r.lastMiss, '2026-10-09');
+  assert.equal(r.streak, 0);
+  assert.equal(r.events, 1);
+  assert.equal(r.level, 1);
+});
+
+test('Discriminate: a tap that does not count changes nothing', () => {
+  const start = emptyProgress();
+  for (const t of [tap('correct', false), tap('wrong', false), { key: K, step: 'discriminate', result: 'wrong' }, tap('wrong', 'yes')]) {
+    assert.equal(applyEvent(start, t, '2026-10-09'), start);
+  }
+});
+
+test('looked-up events of every step, events without a key, and unknown steps change nothing', () => {
+  const start = at([transfer('correct')], '2026-10-08');
+  const ignored = [
+    { key: K, step: 'meet', lookedUp: true },
+    ev('recall', 'correct', { lookedUp: true }), ev('echo', 'wrong', { lookedUp: true }),
+    ev('transfer', 'correct', { lookedUp: true }), null,
+    { key: undefined, step: 'meet' }, { step: 'meet' }, { key: 5, step: 'transfer', result: 'correct', firstAttempt: true },
+    { key: K, step: 'dance', result: 'correct', firstAttempt: true },
+  ];
+  ignored[4] = { ...tap('wrong'), lookedUp: true };
+  for (const e of ignored) assert.equal(applyEvent(start, e, '2026-10-09'), start, JSON.stringify(e));
+});
+
+test('a level never goes down: a level 4 form keeps it after Meet, a wrong Recall and a wrong Transfer', () => {
+  const start = { version: 2, cells: { [K]: { ...blankRecord(), level: 4, days: ['2026-10-01', '2026-10-04', '2026-10-09'], events: 3, streak: 3 } } };
+  let p = at([{ key: K, step: 'meet' }], '2026-10-20', start);
+  assert.equal(rec(p).level, 4);
+  p = at([ev('recall', 'wrong')], '2026-10-20', p);
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).misses.recall, 1);
+  p = at([transfer('wrong')], '2026-10-20', p);
+  assert.equal(rec(p).level, 4);
+  assert.equal(rec(p).misses.transfer, 1);
+  p = at([ev('echo', 'correct')], '2026-10-20', p);
+  assert.equal(rec(p).level, 4);
+});
+
+test('missDates keeps only the latest 20 entries, sorted', () => {
+  let p = emptyProgress();
+  for (let d = 1; d <= 25; d++) p = at([ev('recall', 'wrong')], `2026-10-${String(d).padStart(2, '0')}`, p);
+  const r = rec(p);
+  assert.equal(r.missDates.length, 20);
+  assert.equal(r.missDates[0], '2026-10-06');
+  assert.equal(r.missDates.at(-1), '2026-10-25');
+  assert.deepEqual(r.missDates, [...r.missDates].sort());
+  assert.equal(r.misses.recall, 25);
+});
+
+test('applyEvent leaves its input unchanged, including after a miss, and shares nothing with the old record (#64)', () => {
+  const start = at([transfer('correct'), ev('recall', 'wrong')], '2026-10-08');
+  const copy = JSON.parse(JSON.stringify(start));
+  const oldRec = rec(start);
+  for (const e of [ev('recall', 'wrong'), transfer('wrong'), transfer('correct'), tap('wrong'), { key: K, step: 'meet' }]) {
+    const next = applyEvent(start, e, '2026-10-09');
+    assert.deepEqual(start, copy, JSON.stringify(e));
+    const nr = rec(next);
+    assert.notEqual(nr, oldRec);
+    assert.notEqual(nr.days, oldRec.days);
+    assert.notEqual(nr.misses, oldRec.misses);
+    assert.notEqual(nr.missDates, oldRec.missDates);
+  }
+});
+
+test('a new form record from a blank start shares nothing with another blank record (#64)', () => {
+  const a = rec(at([transfer('wrong'), { key: K, step: 'meet' }]));
+  const b = cellRecord(at([transfer('wrong', true, 'ver.pps.eu'), { key: 'ver.pps.eu', step: 'meet' }]), 'ver.pps.eu');
+  assert.equal(a.last, '2026-10-09');
+  assert.equal(b.last, '2026-10-09');
+  assert.notEqual(a.days, b.days);
+  assert.notEqual(a.misses, b.misses);
+  assert.notEqual(a.missDates, b.missDates);
+});
+
+test('run, slipping and holdFrom are never changed and no event gives level 5', () => {
+  const base = { ...blankRecord(), level: 4, run: 2, slipping: '2026-10-01', holdFrom: '2026-09-01',
+    days: ['2026-10-01', '2026-10-04', '2026-10-09'] };
+  let p = { version: 2, cells: { [K]: base } };
+  const events = [{ key: K, step: 'meet' }, ev('recall', 'correct'), ev('echo', 'wrong'), transfer('correct'),
+    transfer('wrong'), tap('correct'), tap('wrong'), tap('correct'), tap('correct'), tap('correct')];
+  events.forEach((e, i) => {
+    p = applyEvent(p, e, `2026-10-${10 + i}`);
+    assert.equal(rec(p).run, 2);
+    assert.equal(rec(p).slipping, '2026-10-01');
+    assert.equal(rec(p).holdFrom, '2026-09-01');
+    assert.ok(rec(p).level <= 4);
+    assert.equal(rec(p).last, `2026-10-${10 + i}`); // the event did take effect
+  });
+});
+
+test('existing cellStatus and mastery still follow streak and days after the new events', () => {
+  const p = at([{ key: K, step: 'meet' }, ev('recall', 'correct')]);
+  assert.equal(cellStatus(p, K), 'new'); // no scored answer yet
 });

@@ -83,20 +83,54 @@ export function isScored(event) {
   return false;
 }
 
-// Apply one answer: { key, step: 'discriminate'|'transfer'|…, result, firstAttempt, counts }.
+export const LEVELS = ['New', 'Met', 'In a phrase', 'On its own', 'Holding', 'Contrast-proof'];
+
+// The form's stored level (0 when it has no record).
+export function levelOf(progress, key) {
+  return progress?.cells?.[key]?.level ?? 0;
+}
+
+const STEPS = ['meet', 'recall', 'echo', 'discriminate', 'transfer'];
+const MAX_MISS_DATES = 20;
+
+// Apply one answer (decision 0022): { key, step, result, firstAttempt, counts, lookedUp }.
 // Returns a new progress object; the input is not changed. `today` is "YYYY-MM-DD".
 export function applyEvent(progress, event, today) {
-  if (!isScored(event) || typeof event.key !== 'string') return progress;
+  if (typeof event?.key !== 'string' || event.lookedUp === true || !STEPS.includes(event.step)) return progress;
+  if (event.step === 'discriminate' && event.counts !== true) return progress;
   const old = cellRecord(progress, event.key);
+  const { step } = event;
   const correct = event.result === CORRECT;
-  const addDay = correct && event.step === 'transfer' && event.firstAttempt === true &&
-    !old.days.includes(today);
+  const first = event.firstAttempt === true;
   const rec = {
-    ...old,
-    streak: correct ? old.streak + 1 : 0,
-    days: addDay ? [...old.days, today].sort() : old.days.slice(),
-    events: old.events + 1,
+    ...old, days: old.days.slice(), misses: { ...old.misses }, missDates: old.missDates.slice(),
+    last: today, level: Math.max(old.level, 1),
   };
+  let miss = false;
+  if (step === 'recall' || step === 'echo') {
+    if (first) {
+      if (correct) rec.level = Math.max(rec.level, 2);
+      else miss = true;
+    }
+  } else if (step === 'transfer') {
+    rec.streak = correct ? old.streak + 1 : 0;
+    rec.events = old.events + 1;
+    if (first) {
+      if (correct) {
+        if (!rec.days.includes(today)) rec.days = [...rec.days, today].sort();
+        rec.level = Math.max(rec.level, isHolding(rec.days, rec.holdFrom) ? 4 : 3);
+      } else miss = true;
+    }
+  } else if (step === 'discriminate') {
+    rec.streak = correct ? old.streak + 1 : 0;
+    rec.events = old.events + 1;
+    miss = !correct;
+  }
+  if (miss) {
+    rec.misses[step] = (rec.misses[step] ?? 0) + 1;
+    rec.missDates = [...rec.missDates, today].sort().slice(-MAX_MISS_DATES);
+    rec.lastMiss = today;
+  }
   return { ...progress, version: VERSION, cells: { ...progress.cells, [event.key]: rec } };
 }
 
@@ -119,7 +153,6 @@ export function groupMastered(progress, keys) {
 const isDate = d => typeof d === 'string' && DATE.test(d);
 const isDateOrNull = d => d === null || isDate(d);
 const MISS_STEPS = ['recall', 'echo', 'discriminate', 'transfer'];
-const MAX_MISS_DATES = 20;
 
 function checkV1(value) {
   const cells = {};

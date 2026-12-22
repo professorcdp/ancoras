@@ -576,3 +576,63 @@ test('js/practice.js imports sessionVerbsOf and passes it to discriminateItemsFo
   const call = src.slice(at, src.indexOf(')', src.indexOf('sessionVerbsOf', at) + 1) + 1);
   assert.match(call, /^discriminateItemsFor\(data,\s*cell,\s*[^,]+,\s*[^)]*sessionVerbsOf\(/);
 });
+
+// ---- answerEvent and the practice.js glue (brief 2-02) ----
+
+const cellOf = (form, key = 'vir.pps.eu') => ({ key, form });
+const phraseOutcome = { result: 'wrong', missing: [], forms: [{ form: 'vim', grade: 'correct' }, { form: 'vi', grade: 'wrong' }] };
+
+test('answerEvent for Transfer carries the outcome result, first try and look-up flag', () => {
+  const e = session.answerEvent(cellOf('vim'), 'transfer', { result: 'almost' }, { firstAttempt: true, lookedUp: false });
+  assert.deepEqual(e, { key: 'vir.pps.eu', step: 'transfer', result: 'almost', firstAttempt: true, lookedUp: false });
+  const r = session.answerEvent(cellOf('vim'), 'transfer', { result: 'correct' }, { firstAttempt: false, lookedUp: true });
+  assert.equal(r.firstAttempt, false);
+  assert.equal(r.lookedUp, true);
+});
+
+for (const step of ['recall', 'echo']) {
+  test(`answerEvent for ${step} takes the grade of the cell's own form in a two-form phrase`, () => {
+    assert.equal(session.answerEvent(cellOf('vim'), step, phraseOutcome, { firstAttempt: true, lookedUp: false }).result, 'correct');
+    assert.equal(session.answerEvent(cellOf('vi', 'vir.pps.ele'), step, phraseOutcome, { firstAttempt: true, lookedUp: false }).result, 'wrong');
+    const e = session.answerEvent(cellOf('vi', 'vir.pps.ele'), step, phraseOutcome, { firstAttempt: false, lookedUp: true });
+    assert.equal(e.step, step);
+    assert.equal(e.key, 'vir.pps.ele');
+    assert.equal(e.firstAttempt, false);
+    assert.equal(e.lookedUp, true);
+  });
+}
+
+test('answerEvent matches the form ignoring capitals and accent composition', () => {
+  const out = { result: 'wrong', missing: [], forms: [{ form: 'Vim', grade: 'correct' }, { form: 'fo\u0301i'.normalize('NFD'), grade: 'almost' }] };
+  assert.equal(session.answerEvent(cellOf('vim'), 'recall', out, { firstAttempt: true }).result, 'correct');
+  assert.equal(session.answerEvent(cellOf('FOI'.toLowerCase().replace('foi', 'f\u00f3i')), 'recall', out, { firstAttempt: true }).result, 'almost');
+});
+
+test('answerEvent falls back to the whole result when no entry matches the cell form', () => {
+  const out = { result: 'almost', missing: ['x'], forms: [{ form: 'vim', grade: 'correct' }] };
+  assert.equal(session.answerEvent(cellOf('venho'), 'echo', out, { firstAttempt: true }).result, 'almost');
+  assert.equal(session.answerEvent(cellOf('venho'), 'recall', { result: 'wrong', missing: [], forms: [] }, { firstAttempt: true }).result, 'wrong');
+});
+
+test('js/practice.js records a meet event in meet(), uses answerEvent, and no longer drops events before progress.record', () => {
+  const src = readFileSync(new URL('../js/practice.js', import.meta.url), 'utf8');
+  assert.match(src, /import\s*\{[^}]*\banswerEvent\b[^}]*\}\s*from\s*'\.\/session\.js'/);
+  assert.match(src, /answerEvent\(\s*cell\s*,\s*step\.key\s*,\s*outcome\s*,/);
+  const m = src.indexOf('function meet(');
+  assert.ok(m >= 0);
+  const body = src.slice(m, src.indexOf('function graded(', m));
+  assert.match(body, /recordEvent\(\s*\{[^}]*step:\s*'meet'/);
+  assert.match(body, /key:\s*cell\.key/);
+  const r = src.indexOf('const recordEvent');
+  const rBody = src.slice(r, src.indexOf('};', r));
+  assert.doesNotMatch(rBody, /if\s*\(\s*!isScored\(event\)\s*\)\s*return/);
+  assert.match(rBody, /progress\.record\(event\)/);
+  // missedThisSession keeps its meaning: only scored, not-correct events
+  assert.match(rBody, /isScored\(event\)[^;]*missedThisSession|missedThisSession[\s\S]*isScored\(event\)/);
+});
+
+test('js/practice.js does not record a Meet event from the look-back copy', () => {
+  const src = readFileSync(new URL('../js/practice.js', import.meta.url), 'utf8');
+  const count = (src.match(/step:\s*'meet'/g) || []).length;
+  assert.equal(count, 1, 'exactly one place records a meet event');
+});
