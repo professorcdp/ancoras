@@ -1,7 +1,7 @@
 # Brief 2-08: a warning before mixing a confusable pair too early
 
 **Stage:** 2, learning core (SPEC.md §5; decision 0022 §5; issues #53, #69)
-**Status:** draft
+**Status:** merged
 **Branch:** slice/2-08-pair-guardrail (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -147,10 +147,41 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
-- **Tests commit:** (and the failing output, trimmed)
-- **Code commit:** (and the passing output, trimmed)
-- **Reviewer verdict:** (the round if reworked, and any findings)
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Started from commit:** d214f56 (on stage-2)
+- **Tests commit:** aed917d. Test-writer: 21 tests in test/session.test.mjs (`hasFoothold`,
+  `guardrail` against the real anchors.json, `guardrailText`, `guardrailDrops`) and 9 source
+  checks in test/home-levels.test.mjs; one slice 2-07 check rewritten (the "Practice these"
+  disabled state now lives in `syncPractice`, which must still mention `disabled`, `ok` and
+  `steps`). Only those two files changed. Lead ran `node --test`: 439 tests, 410 pass, 29
+  fail (28 new tests, plus the file entry), for the expected reasons (the four functions and
+  `FOOTHOLD_FORMS` missing; Start still calls `onStart(read())` directly; no alert box; no
+  `startBlocker` in `syncPractice`). Two new tests pass already and are guards. The source
+  checks pin that `update()` hides the box and that the existing `syncPractice` and
+  `setVerbs` names stay; behavior on screen is the lead's browser check.
+- **Code commit:** f68da74. Builder: first try; changed only js/session.js, js/picker.js and
+  style.css. Test files unchanged since the tests commit. Lead ran `node --test` on the
+  final files: 439 tests, 439 pass, 0 fail; `node --check js/picker.js` OK;
+  `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". The
+  builder did not open a browser.
+- **Reviewer verdict:** PASS, round 1, no blocking items and no other findings; all 11 judging
+  points met (9 and 10 by reading js/picker.js). The reviewer ran `node --test` (439/439),
+  `node --check js/picker.js` and `node validate.mjs` (OK), and confirmed no test changed
+  after the tests commit.
+- **Checked by the lead, not the reviewer:** done 2026-12-22 in headless Chrome driven by a
+  script, throwaway profile, local server, 412×915 touch, light and dark. Empty progress,
+  the "vir + ver" preset, Start: the box showed "Before you mix these / vir and ver are easy
+  to mix up, and neither is steady yet in the present or the PPS. / It usually goes better
+  to get one steady on its own first." with "Practice vir only" and "Go ahead anyway", and
+  no session started; the page was not wider than the screen. Ticking a checkbox hid the
+  box; so did a preset button. "Go ahead anyway" started "Meet · 1 of 20" with vir and ver
+  still selected. "Practice vir only" started "Meet · 1 of 10"; the remembered selection
+  then held vir only, and after a reload only vir was ticked. With only Discriminate chosen,
+  "Practice vir only" did not start: Start was disabled with the "nothing to practice"
+  message. With made-up progress giving ver a foothold in both tenses, Start began the
+  session with no box; with a foothold only in the present, the box named only the PPS.
+  With two slipping forms from the pair, "Practice these" started "Meet · 1 of 2" with no
+  box. #69: with only Discriminate chosen and one slipping fazer form, "Practice these" was
+  disabled with the "nothing to practice" message beside it, and enabled again with
+  Transfer. No console errors. Not checked: a real phone, a screen reader.
+- **Issues opened:** none. #69 (from slice 2-07) is fixed here and closed.
 - **Merged as:**

@@ -181,11 +181,14 @@ test('trouble section: nothing is rendered when the list is empty', () => {
   assert.match(picker, /troubleForms\([^\n]*\)[\s\S]{0,400}(\.length\s*(===?\s*0|<\s*1)|!\s*\w+\.length)/);
 });
 
-test('trouble section: the button is disabled by ok and by no step chosen', () => {
-  const at = picker.indexOf('Practice these');
-  const around = picker.slice(Math.max(0, at - 1200), at + 1200);
-  assert.match(around, /disabled/);
-  assert.match(around, /\bok\b/);
+test('trouble section: the button is still disabled by ok and by no step chosen (brief 2-08 moved this into startBlocker)', () => {
+  // Updated for brief 2-08: the earlier check looked 1200 characters around the label for the
+  // words disabled and ok; the disabling now goes through startBlocker({ ok, cells, steps, screens }).
+  const m = picker.match(/const syncPractice = \(\) => \{([\s\S]*?)\n  \};/);
+  assert.ok(m, 'syncPractice not found');
+  assert.match(m[1], /disabled/);
+  assert.match(m[1], /\bok\b/);
+  assert.match(m[1], /steps/);
 });
 
 test('trouble section: rows use the sq lv<level> swatch with slipping, a pt-PT form, and style.css styles the section', () => {
@@ -195,4 +198,81 @@ test('trouble section: rows use the sq lv<level> swatch with slipping, a pt-PT f
   assert.match(around, /slipping/);
   assert.match(around, /pt-PT/);
   assert.match(css, /trouble/i);
+});
+
+// ---- Brief 2-08: the guardrail warning box and "Practice these" with nothing to practice (#69) ----
+// The handler of the "Practice these" button, up to its closing line.
+const practiceHandler = () => {
+  const m = picker.match(/practiceThese\.onclick\s*=\s*\(\)\s*=>\s*\{[\s\S]*?\n  \};/);
+  assert.ok(m, 'the "Practice these" handler was not found');
+  return m[0];
+};
+
+test('guardrail box: the picker imports guardrail, guardrailText and guardrailDrops from session.js', () => {
+  const fromSession = importsFrom(picker, 'session.js');
+  for (const name of ['guardrail', 'guardrailText', 'guardrailDrops']) {
+    assert.match(fromSession, new RegExp(`\\b${name}\\b`), `${name} not imported from session.js`);
+    assert.match(picker, new RegExp(`\\b${name}\\(`), `${name} not called`);
+  }
+});
+
+test('guardrail box: Start no longer calls onStart(read()) directly, it goes through guardrail(', () => {
+  assert.doesNotMatch(picker, /class:\s*['"]primary['"],\s*onclick:\s*\(\)\s*=>\s*onStart\(read\(\)\)/);
+  assert.match(picker, /guardrail\(\s*data\s*,\s*progress\.get\(\)/);
+  // onStart(read()) may still happen, but not as the whole of the Start button's handler
+  assert.doesNotMatch(picker, /const start = el\('button'[^\n]*onclick:\s*\(\)\s*=>\s*onStart\(read\(\)\)/);
+});
+
+test('guardrail box: it has role="alert", the heading, the sentence and the two buttons word for word', () => {
+  assert.match(picker, /role['"]?:\s*['"]alert['"]/);
+  assert.ok(picker.includes('Before you mix these'));
+  assert.ok(picker.includes('It usually goes better to get one steady on its own first.'));
+  assert.ok(picker.includes('Go ahead anyway'));
+  assert.match(picker, /\.keepLabel\b|keepLabel/);
+});
+
+test('guardrail box: the keep button unticks the dropped verbs and runs the normal update', () => {
+  assert.match(picker, /guardrailDrops\(/);
+  assert.match(picker, /boxes\.verbs\.get\([^)]*\)[^\n]*\.checked\s*=\s*false|\.checked\s*=\s*false/);
+  // after unticking, update() runs and Start's own state decides whether to start
+  const at = picker.indexOf('guardrailDrops(');
+  const near = picker.slice(at, at + 900);
+  assert.match(near, /update\(\)/);
+  assert.match(near, /start\.disabled|disabled/);
+});
+
+test('guardrail box: any checkbox change and any preset / All / None button hides the box', () => {
+  assert.match(picker, /hidden\s*=\s*true|\.hidden\s*=|replaceChildren\(\)/);
+  const upd = picker.match(/function update\(\) \{([\s\S]*?)\n  \}/);
+  assert.ok(upd, 'update() not found');
+  assert.match(upd[1], /[hH]ide\w*\(|[wW]arn\w*\.(hidden|replaceChildren)|[bB]ox\w*\.(hidden|replaceChildren)/,
+    'update() (run on every checkbox change and by setVerbs) does not hide the warning box');
+  const sv = picker.match(/function setVerbs\([^)]*\) \{([\s\S]*?)\n  \}/);
+  assert.ok(sv && /update\(\)/.test(sv[1]), 'setVerbs must run update()');
+});
+
+test('guardrail box: "Practice these" never calls guardrail(', () => {
+  assert.doesNotMatch(practiceHandler(), /guardrail/);
+  assert.match(practiceHandler(), /onStart\(/);
+});
+
+test('#69: "Practice these" is blocked through startBlocker and screenCount, and shows the message', () => {
+  const m = picker.match(/const syncPractice = \(\) => \{([\s\S]*?)\n  \};/);
+  assert.ok(m, 'syncPractice not found');
+  assert.match(m[1], /startBlocker\(/);
+  assert.match(m[1], /screenCount\(/);
+  assert.match(m[1], /\.message\b/);
+  assert.match(m[1], /buildCells\(/);
+  assert.match(m[1], /troubleKeys|keys/);
+});
+
+test('#69: the Steps checkboxes and refresh() recompute the "Practice these" state', () => {
+  const upd = picker.match(/function update\(\) \{([\s\S]*?)\n  \}/);
+  assert.match(upd[1], /syncPractice\(\)/);
+  const m = picker.match(/const refresh = \(\) => \{([\s\S]*?)\n  \};/);
+  assert.match(m[1], /[Tt]rouble\(|syncPractice\(/);
+});
+
+test('guardrail box: style.css styles the warning box', () => {
+  assert.match(css, /guard|warn-box|alert/i);
 });

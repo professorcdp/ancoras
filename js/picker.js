@@ -6,7 +6,7 @@ import { isObject, cellKey } from './validate.js';
 import { $, el } from './dom.js';
 import {
   anchorsByCell, buildCells, presets, restoreSelection, tenseLabel, screenCount, startBlocker, PHASES,
-  formsFocus, topLevel, tenseComplete,
+  formsFocus, topLevel, tenseComplete, guardrail, guardrailText, guardrailDrops,
 } from './session.js';
 import { openFormsPanel } from './forms.js';
 
@@ -80,7 +80,47 @@ export function renderPicker(data, { ok, onStart, progress }) {
 
   const count = el('span', { class: 'cell-count' });
   const skipped = el('span', { class: 'skipped' });
-  const start = el('button', { type: 'button', class: 'primary', onclick: () => onStart(read()) }, 'Start');
+  const start = el('button', { type: 'button', class: 'primary', onclick: () => onPressStart() }, 'Start');
+  // The warning before mixing a confusable pair too early (advice, never a lock).
+  const guardBox = el('div', { class: 'guard-box', role: 'alert', hidden: true });
+  const hideGuard = () => {
+    guardBox.hidden = true;
+    guardBox.replaceChildren();
+  };
+  function onPressStart() {
+    const cells = buildCells(data, read(), byCell).cells;
+    const warnings = guardrail(data, progress.get(), cells);
+    if (!warnings.length) {
+      onStart(read());
+      return;
+    }
+    const { lines, keepLabel } = guardrailText(warnings);
+    const drops = guardrailDrops(warnings);
+    const keepBtn = el('button', {
+      type: 'button',
+      onclick: () => {
+        for (const verb of drops) {
+          const box = boxes.verbs.get(verb);
+          if (box) box.checked = false;
+        }
+        update(); // count, saved selection and Start's state follow; this also hides the box
+        if (!start.disabled) onStart(read());
+      },
+    }, keepLabel);
+    const goBtn = el('button', {
+      type: 'button', class: 'quiet',
+      onclick: () => {
+        hideGuard();
+        onStart(read());
+      },
+    }, 'Go ahead anyway');
+    guardBox.replaceChildren(
+      el('p', { class: 'guard-title' }, el('b', {}, 'Before you mix these')),
+      ...lines.map(line => el('p', {}, line)),
+      el('p', {}, 'It usually goes better to get one steady on its own first.'),
+      el('div', { class: 'guard-actions' }, keepBtn, goBtn));
+    guardBox.hidden = false;
+  }
   const note = ok ? null : el('p', { class: 'start-note' },
     'Start is off until anchors.json is fixed: see the problems above, the ',
     el('a', { href: '#data' }, 'Data'), ' page, or run ', el('code', {}, 'node validate.mjs'), '.');
@@ -91,6 +131,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
   }
 
   function update() {
+    hideGuard();
     const sel = read();
     save(sel);
     const result = buildCells(data, sel, byCell);
@@ -230,8 +271,15 @@ export function renderPicker(data, { ok, onStart, progress }) {
   const trouble = el('fieldset', { class: 'trouble' });
   const practiceThese = el('button', { type: 'button', class: 'primary' }, 'Practice these');
   // Disabled when anchors.json has problems (ok false) or no step is chosen; also run by update().
+  // Also disabled when its session would have no screens (#69); the blocker's message shows beside it.
+  const practiceNote = el('span', { class: 'small muted' });
   const syncPractice = () => {
-    practiceThese.disabled = !ok || ![...boxes.steps.values()].some(b => b.checked);
+    const steps = [...boxes.steps].filter(([, b]) => b.checked).map(([v]) => v);
+    const cells = buildCells(data, { keys: troubleKeys }, byCell).cells;
+    const screens = cells.length && steps.length ? screenCount(data, cells, steps) : 0;
+    const blocked = startBlocker({ ok, cells: cells.length, steps: steps.length, screens });
+    practiceThese.disabled = Boolean(blocked);
+    practiceNote.textContent = blocked?.message ?? '';
   };
   let troubleKeys = [];
   practiceThese.onclick = () => {
@@ -258,7 +306,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
           el('span', { class: 'muted' }, ` ${verb} · ${tenseLabel(t)} · ${person} · `),
           el('span', {}, troubleReason(item)));
       })),
-      el('div', { class: 'start-row' }, practiceThese));
+      el('div', { class: 'start-row' }, practiceThese, practiceNote));
     syncPractice();
   }
   const saveNote = el('p', { class: 'muted small' });
@@ -375,6 +423,7 @@ export function renderPicker(data, { ok, onStart, progress }) {
       el('p', { class: 'muted small steps-note' },
         "Every step feeds a form's level: Meet (Met), Recall and Echo (In a phrase), Transfer (On its own, Holding), Discriminate (Contrast-proof). Recall uses the Meet phrase even when Meet is off.")),
     el('div', { class: 'start-row' }, start, el('span', {}, count, ' ', skipped)),
+    guardBox,
     note,
     el('fieldset', { class: 'progress-box' },
       el('legend', {}, 'Progress and settings'),
