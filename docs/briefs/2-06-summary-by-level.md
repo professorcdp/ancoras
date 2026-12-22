@@ -146,7 +146,15 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   streak, mastered; the old CSS still there). Point 5 (#40) is covered by the
   `lookedUpNote([true, false])` test plus a loose source check; the lead's browser check
   covers the screen.
-- **Code commit:** (and the passing output, trimmed)
+- **Test corrected:** 3ca53e7. The builder's code passed 383 of 384 and the builder stopped at one
+  older test in test/session.test.mjs (from slice 2-02) whose last assertion required
+  `missedThisSession` in `recordEvent`, which this brief removes. The lead read it and
+  agreed. A fresh test-writer removed that one assertion and made the test look only at
+  `recordEvent` itself; every other assertion kept. The reviewer's "tests commit" is this one.
+- **Code commit:** 12c9bca. Builder: changed only js/progress.js, js/session.js, js/practice.js and
+  style.css. Lead ran `node --test`: 384 tests, 384 pass, 0 fail; `node --check
+  js/practice.js` OK; `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142
+  cells covered". The builder did not open a browser.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
