@@ -155,7 +155,13 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** f54edb5 (on stage-2)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** d40e3a8. Test-writer: 20 new tests (13 in test/progress.test.mjs, 7 in
+  test/store.test.mjs) and 5 existing assertions changed because version 2 makes them untrue
+  (version numbers; the fake storage gained a call log). Only the two test files changed.
+  Lead ran `node --test`: 225 tests, 204 pass, 21 fail, all for the expected reasons (e.g.
+  "migrateV1 is not a function"; `KEY` still 'ancoras.progress'; version 2 refused). Two new
+  tests pass already and are guards: "a version 3 value is refused" and "a version 1 value
+  that was refused before is still refused" (today's code already refuses both).
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
