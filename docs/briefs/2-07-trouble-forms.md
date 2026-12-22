@@ -1,7 +1,7 @@
 # Brief 2-07: "Giving you trouble" list and "Practice these"
 
 **Stage:** 2, learning core (SPEC.md §5; decision 0022 §4; issue #52)
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/2-07-trouble-forms (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -127,7 +127,7 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
-- **Started from commit:**
+- **Started from commit:** be5aa00 (on stage-2)
 - **Tests commit:** (and the failing output, trimmed)
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
