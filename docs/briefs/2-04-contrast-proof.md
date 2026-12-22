@@ -109,7 +109,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `tenseComplete` missing; `run` never counted; nothing promotes to 5). Four new tests pass
   already and are guards (ignored events leave `run` alone and do not promote; input
   unchanged).
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** 461be3d. Builder: first try; changed only js/progress.js and js/session.js.
+  Test files unchanged since the tests commit (`git diff c13e018 -- test/` is empty). Lead
+  ran `node --test`: 337 tests, 337 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
+  verbs, 150 anchors, 142 cells covered".
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
