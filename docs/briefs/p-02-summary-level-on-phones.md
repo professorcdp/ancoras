@@ -1,7 +1,7 @@
 # Brief p-02: session summary on phones, Level column in view (#68)
 
 **Stage:** between stages (leftover from Stage 2, slice 2-06; issue #68, priority next)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/p-02-summary-level-on-phones
 
 ## Goal
@@ -203,8 +203,6 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   - *1280×800:* the same session; the table reads well, Level right after Form. The table
     (718 px) is still wider than the practice card (640 px), so the last step columns need a
     sideways scroll there too; that was already so before this slice (744 px). In the issue.
-- **Issues opened:**
-- **Merged as:**
 - **Rework round 1, tests commit:** cb47731. One test added ("p-02: in the Level cell every change
   tag is preceded by a separate space child"); no existing test changed. Lead ran
   `node --test`: 445 tests, 444 pass, 1 fail (the new one: "tags are not built as
@@ -216,3 +214,6 @@ Filled in by the lead as each step finishes, and committed each time, not at the
 - **Rework round 1, reviewer verdict (fresh reviewer):** PASS, no blocking items and no other
   findings. All nine judging points met; `node --test` 445/445, `node --check
   js/practice.js` and `node validate.mjs` OK; test file unchanged since cb47731.
+- **Issues opened:** #70 (chore, later): one rare longest tag is cut off by 15 px on phones; the
+  table is wider than the card on laptops. #68 closed by the merge.
+- **Merged as:** 07d34aa (2026-12-22)

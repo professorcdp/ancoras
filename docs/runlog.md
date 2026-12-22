@@ -737,3 +737,13 @@ new until Jim reports back from practising.
 - Jim said to consider Stage 2 closed. **Stage 2 is closed** (report: docs/evidence/stage-2.md).
 - Jim gave the go-ahead for #68 (session summary on phones) as one small slice:
   docs/briefs/p-02-summary-level-on-phones.md.
+- **Slice p-02 merged as 07d34aa** (#68 closed). Session summary: Level now sits right after
+  Form, its change tags drop under the level name when there is no room, and "(+N looked
+  up)" in the Discriminate column has a real space before it. Test-writer: 5 tests, then 1
+  more for the rework. Builder: js/practice.js, style.css. Reviewer: PASS round 1; the lead's
+  phone check then failed (tags could not wrap, there was no space to break at: a hole in the
+  brief), so one rework round, then a fresh reviewer: PASS. Lead: headless Chrome at 412×915
+  and 1280×800. `node --test` 445/445, `node validate.mjs` OK. New issue #70 (later).
+- Nothing is open in DECISIONS-FOR-JIM.md. The GitHub purge ticket is unchanged.
+- Next: the Transfer sentences (#13; slices T-01 to T-03), on Jim's word; show him the
+  three-slice plan first. Stage 3 is not designed and must not be started.
