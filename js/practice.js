@@ -444,9 +444,10 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
     const levelCell = cell => {
       const rec = cellRecord(after, cell.key);
       const tags = levelChanges(cellRecord(before, cell.key), rec).map(t =>
-        el('span', { class: t.startsWith('↑') || t.startsWith('no longer') ? 'lv-tag-good' : 'lv-tag-warn' }, t));
+        [' ', el('span', { class: t.startsWith('↑') || t.startsWith('no longer') ? 'lv-tag-good' : 'lv-tag-warn' }, t)]);
       const top = topLevel(data, cell.verb, cell.tense, cell.person);
-      return el('td', { title: formLabel(`${cueText(cell)} ${cell.form}`, rec, top) }, LEVELS[rec.level], ...tags);
+      return el('td', { class: 'level', title: formLabel(`${cueText(cell)} ${cell.form}`, rec, top) },
+        el('span', { class: 'lv-name' }, LEVELS[rec.level]), ...tags);
     };
     const rows = Object.fromEntries(columns.filter(([, key]) => results[key])
       .map(([, key]) => [key, summarize(plan, results[key])]));
@@ -464,7 +465,7 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
           : scored.right ? 'partial' : 'missed';
         return el('td', { class: style }, scored.total ? `${scored.right}/${scored.total}` : '—',
           practice.total ? el('span', { class: 'practice-tag' }, ` (+${practice.right}/${practice.total} practice)`) : null,
-          looked.total ? el('span', { class: 'looked-tag' }, `(+${looked.total} looked up)`) : null);
+          looked.total ? [' ', el('span', { class: 'looked-tag' }, `(+${looked.total} looked up)`)] : null);
       }
       const r = rows[key][i];
       const note = lookedUpNote(lookedUp[key].get(plan[i].key));
@@ -484,11 +485,11 @@ export function startSession(data, selection, { onHome, onAgain, progress }) {
         el('table', { class: 'summary' },
           el('thead', {}, el('tr', {},
             el('th', { scope: 'col' }, 'Cell'), el('th', { scope: 'col' }, 'Form'),
-            columns.map(([name]) => el('th', { scope: 'col' }, name)), el('th', { scope: 'col' }, 'Level'))),
+            el('th', { scope: 'col' }, 'Level'), columns.map(([name]) => el('th', { scope: 'col' }, name)))),
           el('tbody', {}, plan.map((cell, i) => el('tr', {},
             el('td', { lang: 'pt-PT' }, cueText(cell)),
             el('td', { lang: 'pt-PT' }, el('b', {}, cell.form)),
-            columns.map(([, key]) => status(key, i)), levelCell(cell)))))),
+            levelCell(cell), columns.map(([, key]) => status(key, i))))))),
       el('div', { class: 'actions' },
         el('button', { type: 'button', class: 'primary', onclick: onAgain }, 'Practice again'),
         el('button', { type: 'button', onclick: onHome }, 'Home')),

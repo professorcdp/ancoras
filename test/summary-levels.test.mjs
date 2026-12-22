@@ -24,7 +24,7 @@ test('practice.js imports levelChanges, formLabel (progress) and lookedUpNote, t
   assert.match(code, /\bLEVELS\b/);
 });
 
-test('the summary table\'s last column is headed Level, not Progress', () => {
+test('the summary table has a Level header and no Progress header', () => {
   assert.match(code, /el\('th',\s*\{[^}]*\},\s*'Level'\)/);
   assert.doesNotMatch(code, /el\('th',\s*\{[^}]*\},\s*'Progress'\)/);
 });
@@ -86,4 +86,56 @@ test('style.css: .reset-tag, --sq-learning and --sq-mastered are gone; .mastered
   assert.doesNotMatch(css, /--sq-learning/);
   assert.doesNotMatch(css, /--sq-mastered/);
   assert.match(css, /\.mastered-tag/);
+});
+
+// Brief p-02: Level sits right after Form, may wrap, and "(+N looked up)" follows a real space.
+
+test('p-02: the summary header lists Level right after Form and before the step columns', () => {
+  const form = code.indexOf("el('th', { scope: 'col' }, 'Form')");
+  const level = code.search(/el\('th',\s*\{[^}]*\},\s*'Level'\)/);
+  const steps = code.indexOf('columns.map(([name])');
+  assert.ok(form > -1 && level > -1 && steps > -1, 'header pieces not found');
+  assert.ok(form < level && level < steps, 'Level header is not between Form and the step columns');
+  const afterSteps = code.slice(steps, code.indexOf('el(\'tbody\'', steps));
+  assert.doesNotMatch(afterSteps, /'Level'/, 'a Level header still comes after the step columns');
+});
+
+test('p-02: in each body row the Level cell comes after the Form cell and before the step cells', () => {
+  const form = code.indexOf('el(\'b\', {}, cell.form)');
+  const level = code.indexOf('levelCell(cell)', form);
+  const steps = code.indexOf('columns.map(([, key]) => status(key, i))');
+  assert.ok(form > -1 && level > -1 && steps > -1, 'row pieces not found');
+  assert.ok(form < level && level < steps, 'levelCell(cell) is not between the Form cell and the step cells');
+});
+
+test('p-02: the Level cell has class level, keeps its title, and holds the name in a lv-name span before the tags', () => {
+  const start = code.indexOf('const levelCell');
+  const cellCode = code.slice(start, code.indexOf('const rows', start));
+  assert.match(cellCode, /el\('td',\s*\{[^}]*class:\s*'level'[^}]*\}/);
+  assert.match(cellCode, /title:\s*formLabel\(/);
+  assert.match(cellCode, /el\('span',\s*\{\s*class:\s*'lv-name'\s*\},\s*LEVELS\[rec\.level\]\s*\)\s*,\s*\.\.\.tags/);
+});
+
+test('p-02: css lets the Level cell wrap but keeps the level name on one line', () => {
+  assert.match(css, /table\.summary td\.level\s*\{[^}]*white-space:\s*normal/);
+  assert.match(css, /\.lv-name\s*\{[^}]*white-space:\s*nowrap/);
+  // the other cells stay nowrap
+  assert.match(css, /table\.summary th,\s*table\.summary td\s*\{[^}]*white-space:\s*nowrap/);
+});
+
+test('p-02: "(+N looked up)" is preceded by its own space, present only with the tag, and the tag text has none', () => {
+  assert.ok(joined.includes('`(+${looked.total} looked up)`'), 'tag text changed or has a leading space');
+  assert.match(joined, /looked\.total\s*\?\s*\[\s*' ',\s*el\('span',\s*\{\s*class:\s*'looked-tag'\s*\}/);
+  assert.match(joined, /\]\s*:\s*null/);
+});
+
+// Brief p-02, rework round 1: a browser only breaks a line at a space, so each change tag
+// needs its own ' ' text child before it.
+
+test('p-02: in the Level cell every change tag is preceded by a separate space child', () => {
+  const start = code.indexOf('const levelCell');
+  const cellCode = code.slice(start, code.indexOf('const rows', start));
+  assert.ok(start > -1, 'levelCell not found');
+  assert.match(cellCode, /const tags\s*=\s*levelChanges\([^\n]*\.map\(\s*\w+\s*=>\s*\[\s*' ',\s*el\('span'/,
+    'tags are not built as [\' \', el(\'span\', ...)] pairs');
 });
