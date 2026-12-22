@@ -647,7 +647,13 @@ new until Jim reports back from practising.
   learner sees changed. Test-writer: 39 tests; the builder stopped at two tests that
   contradicted the brief, a fresh test-writer corrected them. Reviewer: PASS first round, no
   findings. `node --test` 264/264.
+- **Slice [2-03](briefs/2-03-slipping.md), merged into `stage-2` as 9c96612:** a miss on a form at
+  level 3 or above keeps the level and sets `slipping`; a first-try Transfer on a later day
+  clears it; a further later-day miss drops one level (from 5: `run` 0; from 4: `holdFrom`
+  set, so Holding is re-earned from after the drop; below 3 the mark goes). New
+  `isSlipping`. Test-writer: 44 tests, three older ones narrowed. Builder: first try.
+  Reviewer: PASS first round, no findings. `node --test` 308/308.
 - **Browser checks owed at the stage exit** (the browser tool will not connect): slice 2-02's
   saved-value check (listed in its Record).
 - Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
-- Next: slice 2-03 (slipping and drops), from `stage-2`.
+- Next: slice 2-04 (level 5, top level per form, verb+tense complete), from `stage-2`.

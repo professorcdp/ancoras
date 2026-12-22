@@ -118,5 +118,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   older tests necessary and not weakened.
 - **Checked by the lead, not the reviewer:** none listed (rules only). After each helper the
   lead checked which files changed and ran the whole suite.
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none.
+- **Merged as:** 9c96612, into `stage-2`. `node --test` 308/308 before merging.
