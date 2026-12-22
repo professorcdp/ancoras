@@ -48,14 +48,14 @@ calls, accounts/backend/sync/analytics, extra tenses in v1, or speech recognitio
 - ~~Where to host once it works~~ Resolved 2026-10-10: GitHub Pages (decision 0011); since 2026-10-11 https://professorcdp.github.io/ancoras/ (decision 0012)
 
 ## Current status
-2026-12-20: v1 is complete (M0–M5) and live at https://professorcdp.github.io/ancoras/
-(BUSINESS, decision 0012). Jim gave practice feedback and agreed a staged roadmap with the
-advisor (decision 0020). **Stage 1 (quick fixes) is built, live and closed** (report:
-docs/evidence/stage-1.md): American English (#47), Discriminate only when both verbs of a
-pair are in the session (#45), the Forms panel shows only the session's verbs (#46), text
-search on the Data page (#48), and a Back control inside practice (#49, decision 0021).
-Nothing is in progress. **Stage 2 (#50–#53, #13) is not to be started** until the advisor and
-Jim have designed it and it is in SPEC.md with an exit. Nothing is open in
-DECISIONS-FOR-JIM.md. The GitHub Support purge request was sent 2026-12-19 (one commit
-address; 25 more IDs to add by replying to the ticket); when GitHub reports it done, re-check
-that all 26 commit addresses return 404.
+2026-12-21: v1 is complete (M0–M5) and live at https://professorcdp.github.io/ancoras/
+(BUSINESS, decision 0012). Stage 1 (quick fixes) is built, live and closed
+(docs/evidence/stage-1.md). **Stage 2 (learning core) is designed (decision 0022, SPEC.md §8
+and §11) and being built with /lead on the `stage-2` branch.** It reaches `main`, and so the
+live site, only at the stage exit: do not push Stage 2 work to `main` before then, and start
+slice branches from `stage-2`. Slice 2-01 (saved progress version 2, conversion of old
+progress) is merged into `stage-2`; next is 2-02 (levels 0–4, misses and dates; covers #64).
+The slice list is in the runlog entry of 2026-12-21. One note is open in
+DECISIONS-FOR-JIM.md (details the lead filled in). Stage 3 is not to be started. The GitHub
+Support purge request was sent 2026-12-19 (one commit address; 25 more IDs to add by replying
+to the ticket); when GitHub reports it done, re-check that all 26 commit addresses return 404.

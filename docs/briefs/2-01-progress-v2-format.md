@@ -1,7 +1,7 @@
 # Brief 2-01: saved progress, version 2 (format, conversion, new storage key)
 
 **Stage:** 2, learning core (SPEC.md §8 and §11 "Stages after v1"; decision 0022)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/2-01-progress-v2-format (from `stage-2`, not from `main`; merges back into `stage-2`)
 
 ## Goal
@@ -174,6 +174,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   written). One other finding: `applyEvent` builds the new record with a shallow copy, so it
   shares its `misses` object and `missDates` list with the input; harmless today, but slice
   2-02 must not change them in place (chore, next).
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
-- **Merged as:**
+- **Checked by the lead, not the reviewer:** the fixture: built on 2026-12-21 by running the
+  live site's own js/store.js and js/progress.js (downloaded from the live address; identical
+  to `main`) in Node with made-up answers over seven dates, written as the Export button
+  writes it. The browser tool would not connect, so it was not clicked out of a browser; a
+  real in-browser export is a stage-exit check. Nothing in this slice changes what the
+  learner sees, so there was no browser check.
+- **Issues opened:** #64 (the reviewer's finding; to be dealt with in slice 2-02).
+- **Merged as:** f15bf20, into `stage-2` (not `main`; see decision 0022). `node --test` 225/225 before merging.

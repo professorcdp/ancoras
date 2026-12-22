@@ -606,3 +606,36 @@ new until Jim reports back from practising.
 - Next: Stage 2 (#50–#53, #13) waits for its design by the advisor and Jim; once it is in
   SPEC.md with an exit, start a fresh /lead chat.
 
+## 2026-12-21: Stage 2 designed and started (third /lead chat)
+- Jim and the advisor designed Stage 2 (learning core). Recorded as decision 0022 (levels per
+  form 0–5, slipping after a miss, what is saved, the trouble list, the pair guardrail, more
+  Transfer sentences), which replaces 0009. SPEC.md §4, §5, §6, §8 updated; §11 has the
+  Stage 2 exit.
+- **Stage 2 is built on the `stage-2` branch, not `main`.** Pushing `main` publishes the site
+  and the first slice changes how progress is saved, so slices merge into `stage-2` (pushed
+  to GitHub as a backup) and reach `main` only at the stage exit. Slice branches start from
+  `stage-2`. Do not push `stage-2` work to `main` before the exit.
+- DECISIONS-FOR-JIM.md has one open note: the details the lead filled in (the `stage-2`
+  branch, what counts as a miss, how a drop is re-earned, ir/ser PPS topping out at level 4,
+  the new storage key, the made-up fixture, the guardrail button, the advisor's defaults).
+  The lead builds on them meanwhile.
+- **Slices planned:** 2-01 format and conversion; 2-02 levels 0–4, misses and dates, Meet
+  events; 2-03 slipping and drops; 2-04 level 5, top level, "complete"; 2-05 grid by level
+  with tap-for-details (#29); 2-06 summary by level (#28, #40); 2-07 trouble list and
+  "Practice these"; 2-08 guardrail. Then the stage exit. Side track, not needed for the exit
+  (#13): T-01 hide unchecked Transfer sentences and validate them; T-02 review page and
+  review-import; T-03 draft the 109 sentences.
+- **Slice [2-01](briefs/2-01-progress-v2-format.md), merged into `stage-2` as f15bf20:** saved
+  progress is version 2 (level, run, slipping, holdFrom, misses per step, missDates, last,
+  lastMiss, plus the old streak/days/events), saved under "ancoras.progress.v2"; a version 1
+  value in the browser or in an export file is converted (`migrateV1`), and the old
+  "ancoras.progress" value is never written or removed. Nothing the learner sees changed.
+  Test-writer: 20 new tests, 5 old assertions updated. Builder: first try. Reviewer: PASS
+  first round; one side finding, #64 (for 2-02). `node --test` 225/225; `node validate.mjs` OK.
+- The fixture test/fixtures/progress-v1-export.json was built with the live site's own code
+  in Node (made-up practice), because the browser tool would not connect. Still to do at the
+  stage exit: a real export from the live site in a browser, imported into the new version;
+  and Jim imports his own export.
+- Waiting on Jim: the open note in DECISIONS-FOR-JIM.md; the GitHub purge ticket (unchanged).
+- Next: slice 2-02 (levels 0–4, misses and dates, Meet events), from `stage-2`. Its brief
+  must cover #64.
