@@ -186,3 +186,7 @@ Filled in by the lead as each step finishes, and committed each time, not at the
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
+- **Rework round 1, tests commit:** cb47731. One test added ("p-02: in the Level cell every change
+  tag is preceded by a separate space child"); no existing test changed. Lead ran
+  `node --test`: 445 tests, 444 pass, 1 fail (the new one: "tags are not built as
+  [' ', el('span', ...)] pairs").
