@@ -45,6 +45,11 @@ read them before the stage exit.
   public repo. At the stage exit you also import your own real export file as a final check.
 - **"Practice <verb> only"** takes the other verb of the pair out and starts; any other verbs
   you chose stay in. With two pairs warned at once the button names both verbs kept.
+- **"Tapping a square" on the home grid (added 2026-12-22, brief 2-05).** The grid's squares
+  are 11 pixels wide, too small for a finger. So the small grid stays as the at-a-glance
+  picture and the whole grid is one button: tapping it opens a panel under the verb with the
+  same forms as large buttons, and tapping one of those says its level, days and misses in
+  words.
 - **Advisor's defaults** are built as given: a run of 3 for level 5, 4 of 5 forms for a
   foothold, 14 days and 8 forms for the trouble list, unchecked Transfer sentences hidden.
 **Recommended:** leave as is.
