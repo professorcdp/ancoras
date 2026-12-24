@@ -148,7 +148,12 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 3c02088 (main, 2026-12-24)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 6ca8466. The test-writer added 18 tests: 16 in test/review.test.mjs, 2 in the
+  new test/review-import.test.mjs (run in a temporary folder that is removed afterward). Lead
+  ran `node --test`: 482 tests, 464 pass, 18 fail, all new: `reviewItems`, `applyToAnchors`,
+  `reviewProgress` and `defaultFilter` don't exist; review.js and index.html aren't updated;
+  the import skips the Transfer ids as unknown. No existing test changed; no file left
+  behind in the project.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
