@@ -18,17 +18,11 @@ When a question is answered, it moves to "Answered" with the date. A lasting dec
 **Meanwhile:** what the lead is doing until Jim answers (the safe assumption it's working on, or "this blocks [slice]").
 -->
 
-### Have you finished reading the 109 draft sentences?
-**Asked:** 2026-12-24, before slice T-03 (#13)
-**Why it matters:** once the reviewer has checked a sentence, changing its Portuguese means
-asking her again. The drafts are in docs/briefs/t-03-transfer-sentences.md, grouped by verb.
-**Options:**
-- A: they're fine as they are.
-- B: fine with these changes (edit the file, or list them in chat).
-**Recommended:** change any sentence you can make true of your own life; leave the rest.
-**Meanwhile:** this blocks T-03. Nothing else waits for it.
-
 ## Answered
+
+### Have you finished reading the 109 draft sentences?
+**Answered:** 2026-12-24: yes, "fine as they are", and go ahead with T-03. The list is in
+docs/briefs/t-03-transfer-sentences.md.
 
 ### Is the native reviewer willing to check about 109 new sentences?
 **Answered:** 2026-12-24: yes, she's willing. Jim did not say one round or batches; the lead

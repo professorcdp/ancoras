@@ -482,7 +482,13 @@
      "form": "vimos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Nós vimos sempre de comboio.",
+     "en": "We always come by train.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "vir-pres-eles-1",
@@ -545,7 +551,13 @@
      "form": "vim"
     }
    ],
-   "transfer": [],
+   "transfer": [
+    {
+     "pt": "Vieste de carro ou de metro?",
+     "en": "Did you come by car or by metro?",
+     "needs_native_check": true
+    }
+   ],
    "turns": [
     "Como vieste?",
     "Vim a pé."
@@ -661,7 +673,13 @@
      "form": "disse"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Tu vês bem sem óculos?",
+     "en": "Can you see well without glasses?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ver-pres-ele-1",
@@ -695,7 +713,13 @@
      "form": "vemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Vemos o telejornal todas as noites.",
+     "en": "We watch the news every night.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ver-pres-eles-1",
@@ -752,7 +776,13 @@
      "form": "vi"
     }
    ],
-   "transfer": [],
+   "transfer": [
+    {
+     "pt": "Viste o jogo ontem à noite?",
+     "en": "Did you watch the game last night?",
+     "needs_native_check": true
+    }
+   ],
    "turns": [
     "Viste as minhas chaves?",
     "Não vi."
@@ -852,7 +882,13 @@
      "form": "foi"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela foi a Lisboa de comboio.",
+     "en": "She went to Lisbon by train.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "vir-pps-nós-2",
@@ -984,7 +1020,13 @@
      "form": "vou"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Amanhã vou ao médico.",
+     "en": "I'm going to the doctor tomorrow.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ir-pres-tu-1",
@@ -1001,7 +1043,13 @@
      "form": "vais"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Vais de férias em agosto?",
+     "en": "Are you going on vacation in August?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ir-pres-ele-1",
@@ -1018,7 +1066,13 @@
      "form": "vai"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela vai para o trabalho de bicicleta.",
+     "en": "She goes to work by bike.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ir-pres-nós-1",
@@ -1035,7 +1089,13 @@
      "form": "vamos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Vamos à praia todos os verões.",
+     "en": "We go to the beach every summer.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ir-pres-eles-1",
@@ -1052,7 +1112,13 @@
      "form": "vão"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles vão ao cinema ao sábado.",
+     "en": "They go to the movies on Saturdays.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ir-pps-eu-1",
@@ -1069,7 +1135,13 @@
      "form": "fui"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ontem fui ao mercado.",
+     "en": "Yesterday I went to the market.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ir-pps-tu-1",
@@ -1086,7 +1158,13 @@
      "form": "foste"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Foste à reunião ontem?",
+     "en": "Did you go to the meeting yesterday?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ir-pps-nós-1",
@@ -1109,7 +1187,13 @@
      "form": "viemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Fomos ao cinema no sábado.",
+     "en": "We went to the movies on Saturday.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ir-pps-eles-1",
@@ -1126,7 +1210,13 @@
      "form": "foram"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles foram para casa cedo.",
+     "en": "They went home early.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ser-pres-eu-1",
@@ -1143,7 +1233,13 @@
      "form": "sou"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eu sou o irmão mais velho.",
+     "en": "I'm the oldest brother.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ser-pres-tu-1",
@@ -1160,7 +1256,13 @@
      "form": "és"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "És sempre o primeiro a chegar.",
+     "en": "You're always the first to arrive.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ser-pres-ele-1",
@@ -1177,7 +1279,13 @@
      "form": "é"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "A minha irmã é médica.",
+     "en": "My sister is a doctor.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ser-pres-nós-1",
@@ -1194,7 +1302,13 @@
      "form": "somos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Somos cinco lá em casa.",
+     "en": "There are five of us at home.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ser-pres-eles-1",
@@ -1211,7 +1325,13 @@
      "form": "são"
     }
    ],
-   "transfer": [],
+   "transfer": [
+    {
+     "pt": "Os meus pais são do Norte.",
+     "en": "My parents are from the North.",
+     "needs_native_check": true
+    }
+   ],
    "turns": [
     "Que horas são?",
     "São três."
@@ -1271,7 +1391,13 @@
      "form": "foi"
     }
    ],
-   "transfer": [],
+   "transfer": [
+    {
+     "pt": "Foste muito corajoso.",
+     "en": "You were very brave.",
+     "needs_native_check": true
+    }
+   ],
    "turns": [
     "Foste tu?",
     "Não fui eu, foi ele."
@@ -1313,7 +1439,13 @@
      "form": "fomos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Fomos colegas na universidade.",
+     "en": "We were classmates in college.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ser-pps-eles-1",
@@ -1330,7 +1462,13 @@
      "form": "foram"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "As férias foram ótimas.",
+     "en": "The vacation was great.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pres-eu-1",
@@ -1347,7 +1485,13 @@
      "form": "tenho"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Tenho dois irmãos.",
+     "en": "I have two brothers.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pres-tu-1",
@@ -1364,7 +1508,13 @@
      "form": "tens"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Tens tempo para um café?",
+     "en": "Do you have time for a coffee?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pres-ele-1",
@@ -1381,7 +1531,13 @@
      "form": "tem"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela tem um cão muito grande.",
+     "en": "She has a very big dog.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pres-nós-1",
@@ -1398,7 +1554,13 @@
      "form": "temos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Temos uma reunião às dez.",
+     "en": "We have a meeting at ten.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pres-eles-1",
@@ -1415,7 +1577,13 @@
      "form": "têm"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Os meus pais têm uma casa no campo.",
+     "en": "My parents have a house in the country.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pps-eu-1",
@@ -1432,7 +1600,13 @@
      "form": "tive"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ontem tive muito trabalho.",
+     "en": "I had a lot of work yesterday.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pps-tu-1",
@@ -1449,7 +1623,13 @@
      "form": "tiveste"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Tiveste medo?",
+     "en": "Were you scared?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pps-ele-1",
@@ -1483,7 +1663,13 @@
      "form": "tivemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Tivemos uma semana difícil.",
+     "en": "We had a hard week.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "ter-pps-eles-1",
@@ -1500,7 +1686,13 @@
      "form": "tiveram"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles tiveram de esperar uma hora.",
+     "en": "They had to wait an hour.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "estar-pres-eu-1",
@@ -1517,7 +1709,13 @@
      "form": "estou"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Hoje estou muito cansado.",
+     "en": "I'm very tired today.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "estar-pres-tu-1",
@@ -1534,7 +1732,13 @@
      "form": "estás"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Estás em casa?",
+     "en": "Are you home?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "estar-pres-ele-1",
@@ -1551,7 +1755,13 @@
      "form": "está"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "O café está frio.",
+     "en": "The coffee is cold.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "estar-pres-nós-1",
@@ -1568,7 +1778,13 @@
      "form": "estamos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Estamos à tua espera.",
+     "en": "We're waiting for you.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "estar-pres-eles-1",
@@ -1585,7 +1801,13 @@
      "form": "estão"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "As chaves estão na cozinha.",
+     "en": "The keys are in the kitchen.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "estar-pps-tu-1",
@@ -1608,7 +1830,18 @@
      "form": "estive"
     }
    ],
-   "transfer": [],
+   "transfer": [
+    {
+     "pt": "Estive no Algarve no verão passado.",
+     "en": "I was in the Algarve last summer.",
+     "needs_native_check": true
+    },
+    {
+     "pt": "Já estiveste em Coimbra?",
+     "en": "Have you ever been to Coimbra?",
+     "needs_native_check": true
+    }
+   ],
    "turns": [
     "Onde estiveste?",
     "Estive em casa."
@@ -1646,7 +1879,13 @@
      "form": "estivemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Estivemos à espera duas horas.",
+     "en": "We waited for two hours.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "estar-pps-eles-1",
@@ -1663,7 +1902,13 @@
      "form": "estiveram"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles estiveram de férias em julho.",
+     "en": "They were on vacation in July.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "estar-pps-ele-2",
@@ -1703,7 +1948,13 @@
      "form": "ponho"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ponho sempre açúcar no café.",
+     "en": "I always put sugar in my coffee.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "pôr-pres-tu-1",
@@ -1720,7 +1971,13 @@
      "form": "pões"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Pões sal na sopa?",
+     "en": "Do you put salt in the soup?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "pôr-pres-ele-1",
@@ -1737,7 +1994,13 @@
      "form": "põe"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela põe o despertador para as sete.",
+     "en": "She sets the alarm for seven.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "pôr-pres-nós-1",
@@ -1754,7 +2017,13 @@
      "form": "pomos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "No inverno pomos mais um cobertor na cama.",
+     "en": "In winter we put another blanket on the bed.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "pôr-pres-eles-1",
@@ -1771,7 +2040,13 @@
      "form": "põem"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles põem a música muito alta.",
+     "en": "They play the music very loud.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "pôr-pps-tu-1",
@@ -1794,7 +2069,13 @@
      "form": "pus"
     }
    ],
-   "transfer": [],
+   "transfer": [
+    {
+     "pt": "Puseste o lixo lá fora?",
+     "en": "Did you put the trash out?",
+     "needs_native_check": true
+    }
+   ],
    "turns": [
     "Onde puseste as chaves?",
     "Pus em cima da mesa."
@@ -1866,7 +2147,13 @@
      "form": "posso"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Posso abrir a janela?",
+     "en": "Can I open the window?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "poder-pres-tu-1",
@@ -1883,7 +2170,13 @@
      "form": "podes"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Podes ajudar-me com isto?",
+     "en": "Can you help me with this?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "poder-pres-ele-1",
@@ -1900,7 +2193,13 @@
      "form": "pode"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela pode vir connosco.",
+     "en": "She can come with us.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "poder-pres-nós-1",
@@ -1917,7 +2216,13 @@
      "form": "podemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Podemos pagar com cartão?",
+     "en": "Can we pay by card?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "poder-pres-eles-1",
@@ -1934,7 +2239,13 @@
      "form": "podem"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Vocês podem ficar cá em casa.",
+     "en": "You guys can stay at our place.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "poder-pps-eu-1",
@@ -1968,7 +2279,13 @@
      "form": "pudeste"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Pudeste falar com ele?",
+     "en": "Were you able to talk to him?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "fazer-pps-ele-1",
@@ -2100,7 +2417,13 @@
      "form": "faço"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Faço o jantar todas as noites.",
+     "en": "I make dinner every night.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "fazer-pres-tu-1",
@@ -2117,7 +2440,13 @@
      "form": "fazes"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "O que fazes ao fim de semana?",
+     "en": "What do you do on the weekend?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "fazer-pres-ele-1",
@@ -2134,7 +2463,13 @@
      "form": "faz"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "A minha mãe faz um bolo ótimo.",
+     "en": "My mother makes a great cake.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "fazer-pres-nós-1",
@@ -2151,7 +2486,13 @@
      "form": "fazemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Fazemos compras ao sábado de manhã.",
+     "en": "We go shopping on Saturday mornings.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "fazer-pres-eles-1",
@@ -2168,7 +2509,13 @@
      "form": "fazem"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "O que é que eles fazem ao domingo?",
+     "en": "What do they do on Sundays?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "fazer-pps-eu-1",
@@ -2220,7 +2567,13 @@
      "form": "fez"
     }
    ],
-   "transfer": [],
+   "transfer": [
+    {
+     "pt": "O que fizeste no fim de semana?",
+     "en": "What did you do over the weekend?",
+     "needs_native_check": true
+    }
+   ],
    "turns": [
     "Fizeste tu?",
     "Não fiz, fez ele."
@@ -2338,7 +2691,13 @@
      "form": "digo"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Digo-te amanhã.",
+     "en": "I'll tell you tomorrow.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dizer-pres-tu-1",
@@ -2355,7 +2714,13 @@
      "form": "dizes"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Porque é que não dizes a verdade?",
+     "en": "Why don't you tell the truth?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dizer-pres-ele-1",
@@ -2372,7 +2737,13 @@
      "form": "diz"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela diz que não tem tempo.",
+     "en": "She says she doesn't have time.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dizer-pres-nós-1",
@@ -2389,7 +2760,13 @@
      "form": "dizemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Dizemos sempre «bom dia» ao vizinho.",
+     "en": "We always say \"good morning\" to the neighbor.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dizer-pres-eles-1",
@@ -2406,7 +2783,13 @@
      "form": "dizem"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Os médicos dizem que faz bem andar a pé.",
+     "en": "Doctors say walking is good for you.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dizer-pps-eu-1",
@@ -2440,7 +2823,13 @@
      "form": "disseste"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Disseste-lhe a verdade?",
+     "en": "Did you tell him the truth?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dizer-pps-ele-1",
@@ -2457,7 +2846,13 @@
      "form": "disse"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela disse que estava cansada.",
+     "en": "She said she was tired.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dizer-pps-nós-1",
@@ -2474,7 +2869,13 @@
      "form": "dissemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Não dissemos nada a ninguém.",
+     "en": "We didn't tell anyone anything.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dizer-pps-eles-1",
@@ -2491,7 +2892,13 @@
      "form": "disseram"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "O que é que eles disseram?",
+     "en": "What did they say?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pres-eu-1",
@@ -2508,7 +2915,13 @@
      "form": "quero"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Quero aprender português.",
+     "en": "I want to learn Portuguese.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pres-tu-1",
@@ -2525,7 +2938,13 @@
      "form": "queres"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Queres vir connosco?",
+     "en": "Do you want to come with us?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pres-ele-1",
@@ -2542,7 +2961,13 @@
      "form": "quer"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela quer mudar de emprego.",
+     "en": "She wants to change jobs.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pres-nós-1",
@@ -2559,7 +2984,13 @@
      "form": "queremos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Queremos comprar uma casa.",
+     "en": "We want to buy a house.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pres-eles-1",
@@ -2576,7 +3007,13 @@
      "form": "querem"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Os miúdos querem um gelado.",
+     "en": "The kids want an ice cream.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pps-eu-1",
@@ -2593,7 +3030,13 @@
      "form": "quis"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Nunca quis morar numa cidade grande.",
+     "en": "I never wanted to live in a big city.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pps-tu-1",
@@ -2610,7 +3053,13 @@
      "form": "quiseste"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Porque é que não quiseste ir?",
+     "en": "Why didn't you want to go?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pps-ele-1",
@@ -2627,7 +3076,13 @@
      "form": "quis"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela não quis sobremesa.",
+     "en": "She didn't want dessert.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pps-nós-1",
@@ -2644,7 +3099,13 @@
      "form": "quisemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Quisemos fazer-te uma surpresa.",
+     "en": "We wanted to surprise you.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "querer-pps-eles-1",
@@ -2661,7 +3122,13 @@
      "form": "quiseram"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles quiseram pagar o jantar.",
+     "en": "They wanted to pay for dinner.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pres-eu-1",
@@ -2678,7 +3145,13 @@
      "form": "sei"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Não sei onde ele mora.",
+     "en": "I don't know where he lives.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pres-tu-1",
@@ -2695,7 +3168,13 @@
      "form": "sabes"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Sabes cozinhar?",
+     "en": "Can you cook?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pres-ele-1",
@@ -2712,7 +3191,13 @@
      "form": "sabe"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela sabe falar três línguas.",
+     "en": "She can speak three languages.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pres-nós-1",
@@ -2729,7 +3214,13 @@
      "form": "sabemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Sabemos que é difícil.",
+     "en": "We know it's hard.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pres-eles-1",
@@ -2746,7 +3237,13 @@
      "form": "sabem"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Vocês sabem onde fica a estação?",
+     "en": "Do you guys know where the station is?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pps-eu-1",
@@ -2763,7 +3260,13 @@
      "form": "soube"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Soube da notícia pela rádio.",
+     "en": "I heard the news on the radio.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pps-tu-1",
@@ -2780,7 +3283,13 @@
      "form": "soubeste"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Soubeste do que aconteceu?",
+     "en": "Did you hear about what happened?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pps-ele-1",
@@ -2797,7 +3306,13 @@
      "form": "soube"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ele só soube da festa no dia seguinte.",
+     "en": "He only found out about the party the next day.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pps-nós-1",
@@ -2814,7 +3329,13 @@
      "form": "soubemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Soubemos a novidade ontem à noite.",
+     "en": "We heard the news last night.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "saber-pps-eles-1",
@@ -2831,7 +3352,13 @@
      "form": "souberam"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Como é que eles souberam?",
+     "en": "How did they find out?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "trazer-pres-eu-1",
@@ -2871,7 +3398,13 @@
      "form": "trago"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Trazes-me um copo de água?",
+     "en": "Will you bring me a glass of water?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "trazer-pres-ele-1",
@@ -2888,7 +3421,13 @@
      "form": "traz"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "O carteiro traz o correio de manhã.",
+     "en": "The mail carrier brings the mail in the morning.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "trazer-pres-nós-1",
@@ -2911,7 +3450,18 @@
      "form": "trazem"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Trazemos sempre pão fresco da padaria.",
+     "en": "We always bring fresh bread from the bakery.",
+     "needs_native_check": true
+    },
+    {
+     "pt": "Os avós trazem sempre prendas.",
+     "en": "The grandparents always bring presents.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "trazer-pps-tu-1",
@@ -2934,7 +3484,18 @@
      "form": "trouxe"
     }
    ],
-   "transfer": [],
+   "transfer": [
+    {
+     "pt": "Eu trouxe um bolo para a sobremesa.",
+     "en": "I brought a cake for dessert.",
+     "needs_native_check": true
+    },
+    {
+     "pt": "Trouxeste o teu passaporte?",
+     "en": "Did you bring your passport?",
+     "needs_native_check": true
+    }
+   ],
    "turns": [
     "Trouxeste o guarda-chuva?",
     "Trouxe."
@@ -2955,7 +3516,13 @@
      "form": "trouxe"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela trouxe flores para a mãe.",
+     "en": "She brought flowers for her mother.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "trazer-pps-nós-1",
@@ -2972,7 +3539,13 @@
      "form": "trouxemos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Trouxemos os miúdos connosco.",
+     "en": "We brought the kids with us.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "trazer-pps-eles-1",
@@ -2989,7 +3562,13 @@
      "form": "trouxeram"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles trouxeram uma garrafa de vinho.",
+     "en": "They brought a bottle of wine.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pres-eu-1",
@@ -3006,7 +3585,13 @@
      "form": "dou"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Dou aulas de inglês.",
+     "en": "I teach English.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pres-tu-1",
@@ -3023,7 +3608,13 @@
      "form": "dás"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Dás-me o teu número de telefone?",
+     "en": "Will you give me your phone number?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pres-ele-1",
@@ -3040,7 +3631,13 @@
      "form": "dá"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Esta janela dá para o jardim.",
+     "en": "This window looks onto the garden.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pres-nós-1",
@@ -3057,7 +3654,13 @@
      "form": "damos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Damos uma festa no sábado.",
+     "en": "We're throwing a party on Saturday.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pres-eles-1",
@@ -3074,7 +3677,13 @@
      "form": "dão"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles dão comida aos gatos da rua.",
+     "en": "They feed the street cats.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pps-eu-1",
@@ -3091,7 +3700,13 @@
      "form": "dei"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Dei o livro ao meu irmão.",
+     "en": "I gave the book to my brother.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pps-tu-1",
@@ -3108,7 +3723,13 @@
      "form": "deste"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Deste comida ao gato?",
+     "en": "Did you feed the cat?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pps-ele-1",
@@ -3125,7 +3746,13 @@
      "form": "deu"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ela deu-me uma boa ideia.",
+     "en": "She gave me a good idea.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pps-nós-1",
@@ -3142,7 +3769,13 @@
      "form": "demos"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Demos um presente à professora.",
+     "en": "We gave the teacher a present.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "dar-pps-eles-1",
@@ -3159,7 +3792,13 @@
      "form": "deram"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Eles deram-nos boleia até casa.",
+     "en": "They gave us a ride home.",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "haver-pres-ele-1",
@@ -3176,7 +3815,13 @@
      "form": "há"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Há um café aqui perto?",
+     "en": "Is there a café near here?",
+     "needs_native_check": true
+    }
+   ]
   },
   {
    "id": "haver-pps-ele-1",
@@ -3193,7 +3838,13 @@
      "form": "houve"
     }
    ],
-   "transfer": []
+   "transfer": [
+    {
+     "pt": "Ontem houve greve dos comboios.",
+     "en": "There was a train strike yesterday.",
+     "needs_native_check": true
+    }
+   ]
   }
  ],
  "uncovered_cells": []
