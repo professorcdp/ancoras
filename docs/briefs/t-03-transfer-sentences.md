@@ -1,7 +1,7 @@
 # Brief t-03: the 109 Transfer sentences (#13)
 
 **Stage:** side track of Stage 2 (decision 0022, section 6; issue #13), third of three slices
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/t-03-transfer-sentences
 
 ## Goal
@@ -305,4 +305,4 @@ Filled in by the lead as each step finishes, and committed each time, not at the
     session of dar and querer · present · eu, tu, ele showed the bare prompt for all six.
   - *After pushing:* see the runlog entry for the merge.
 - **Issues opened:** #73 (chore, later): exact cell counts in the new tests.
-- **Merged as:**
+- **Merged as:** 564c3fc (2026-12-24)

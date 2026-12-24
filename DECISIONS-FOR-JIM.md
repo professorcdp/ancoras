@@ -18,6 +18,18 @@ When a question is answered, it moves to "Answered" with the date. A lasting dec
 **Meanwhile:** what the lead is doing until Jim answers (the safe assumption it's working on, or "this blocks [slice]").
 -->
 
+### Have the reviewer's answers on the 109 new sentences arrived?
+**Asked:** 2026-12-24, after slice T-03 (#13)
+**Why it matters:** the new Transfer sentences stay hidden in the app until her answers are
+imported. Jim sends her the link https://professorcdp.github.io/ancoras/review/ (it opens on
+the 109 new cards); she taps Copy answers and sends him the text.
+**Options:**
+- A: yes: paste the text into a /lead chat (or save it as a file) and the lead imports it.
+- B: not yet.
+**Recommended:** import soon after the answers arrive, and don't edit the `transfer` lists in
+anchors.json meanwhile (her answers are matched to sentences by position).
+**Meanwhile:** nothing is blocked; the bare prompts stay.
+
 ## Answered
 
 ### Have you finished reading the 109 draft sentences?

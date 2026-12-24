@@ -773,3 +773,14 @@ new until Jim reports back from practising.
   (status draft; checked by script: each contains its form once, none repeats an anchor).
 - Waiting on Jim: to read the drafts and say which to change. Then T-03 runs (the builder adds
   them to anchors.json as unchecked), then Jim sends the reviewer the review page link.
+- Jim read the drafts, said "fine as they are" and to go ahead with T-03.
+- **Slice t-03 merged as 564c3fc** (#13 stays open until the answers are imported). anchors.json has
+  109 new Transfer sentences, one for each form that had only the bare prompt, all unchecked,
+  so learners see no change yet. Test-writer: 6 tests (4 failing first, 2 guards). Builder:
+  anchors.json only. Reviewer: PASS, round 1. Lead: compared the entries with the approved
+  list by script; review page opens on the 109 CHECK cards of 259. `node --test` 488/488.
+  New issue #73 (later).
+- Waiting on Jim: send the reviewer https://professorcdp.github.io/ancoras/review/ and bring her
+  answers text back. Don't edit `transfer` lists meanwhile. The GitHub purge ticket is unchanged.
+- Next: import her answers (`node review-import.mjs <file>`, then `--write`), check the app
+  shows the sentences, close #13. This chat has run five slices: start a fresh /lead chat.
