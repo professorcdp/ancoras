@@ -288,7 +288,13 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   the project. Lead ran `node --test`: 488 tests, 488 pass, 0 fail; `node validate.mjs`:
   "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". Test files unchanged since the
   tests commit.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 6 judging points met. The reviewer
+  ran `node --test` (488/488) and `node validate.mjs` (OK), and compared the brief's table with
+  anchors.json by its own script: 109 entries added, text, anchor and order as in the table,
+  nothing else changed. Other findings: (1) DECISIONS-FOR-JIM.md changed in the start commit;
+  that was the lead recording Jim's go-ahead, not a helper. (2) Two of the new tests check
+  "more than 100 cells" and "at least one single-anchor cell" rather than exact counts
+  (chore, later).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
