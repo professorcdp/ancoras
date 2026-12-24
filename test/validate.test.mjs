@@ -176,3 +176,124 @@ test('wrong-shaped top-level fields are reported, not a crash', () => {
   }
   assert.ok(validate(null).problems.length);
 });
+
+// ---- t-01: the validator checks each anchor's `transfer` (#13) ----
+
+// Put `transfer` on the anchor and return the messages about it ("transfer ..."), as "ref: msg".
+function transferProblems(transfer, id = 'vir-pps-ele-1', edit = () => {}) {
+  const d = sample();
+  const a = anchor(d, id);
+  if (transfer === undefined) delete a.transfer; else a.transfer = transfer;
+  edit(a);
+  return validate(d).problems.filter(p => /transfer/.test(p.msg)).map(p => `${p.ref}: ${p.msg}`);
+}
+const REF = 'anchor vir-pps-ele-1';
+
+test('transfer: valid entries, an empty list and a missing transfer give no problem', () => {
+  assert.deepEqual(transferProblems(['Ele veio cedo.']), []);
+  assert.deepEqual(transferProblems([{ pt: 'Ele veio cedo.', en: 'He came early.' }]), []);
+  assert.deepEqual(transferProblems([{ pt: 'Ele veio cedo.', en: 'He came early.', needs_native_check: true }]), []);
+  assert.deepEqual(transferProblems([{ pt: 'Ele veio cedo.', en: 'He came early.', needs_native_check: false }]), []);
+  assert.deepEqual(transferProblems([]), []);
+  assert.deepEqual(transferProblems(undefined), []);
+  assert.deepEqual(validate(sample()).problems, []);
+});
+
+test('transfer: a transfer that is not a list is reported', () => {
+  for (const bad of ['Ele veio.', { pt: 'Ele veio.' }, 5]) {
+    assert.deepEqual(transferProblems(bad), [`${REF}: "transfer" is not a list`], JSON.stringify(bad));
+  }
+});
+
+test('transfer: an entry that is neither a string nor an object is reported with its position', () => {
+  assert.deepEqual(transferProblems([{ pt: 'Ele veio.', en: 'x' }, 7]), [`${REF}: transfer #2 is not a string or an object`]);
+  assert.deepEqual(transferProblems([null]), [`${REF}: transfer #1 is not a string or an object`]);
+  assert.deepEqual(transferProblems([['Ele veio.']]), [`${REF}: transfer #1 is not a string or an object`]);
+});
+
+test('transfer: a blank string, or an object with a missing, non-string or blank pt, has no pt', () => {
+  assert.deepEqual(transferProblems(['']), [`${REF}: transfer #1 has no pt`]);
+  assert.deepEqual(transferProblems(['Ele veio.', '   ']), [`${REF}: transfer #2 has no pt`]);
+  assert.deepEqual(transferProblems([{ en: 'He came.' }]), [`${REF}: transfer #1 has no pt`]);
+  assert.deepEqual(transferProblems([{ pt: 3, en: 'He came.' }]), [`${REF}: transfer #1 has no pt`]);
+  assert.deepEqual(transferProblems([{ pt: ' ', en: 'He came.' }]), [`${REF}: transfer #1 has no pt`]);
+});
+
+test('transfer: an object with a missing, non-string or blank en has no en; a string entry is not reported for it', () => {
+  assert.deepEqual(transferProblems([{ pt: 'Ele veio.' }]), [`${REF}: transfer #1 has no en`]);
+  assert.deepEqual(transferProblems([{ pt: 'Ele veio.', en: 4 }]), [`${REF}: transfer #1 has no en`]);
+  assert.deepEqual(transferProblems(['Ele veio.', { pt: 'Ele veio.', en: '  ' }]), [`${REF}: transfer #2 has no en`]);
+  assert.deepEqual(transferProblems(['Ele veio.']), []);
+});
+
+test('transfer: needs_native_check that is not true or false is reported; true and false are not', () => {
+  for (const bad of ['true', 1, 0, null, 'no']) {
+    assert.deepEqual(
+      transferProblems([{ pt: 'Ele veio.', en: 'He came.', needs_native_check: bad }]),
+      [`${REF}: transfer #1 needs_native_check is not true or false`], JSON.stringify(bad));
+  }
+  assert.deepEqual(transferProblems([{ pt: 'Ele veio.', en: 'He came.', needs_native_check: true }]), []);
+  assert.deepEqual(transferProblems([{ pt: 'Ele veio.', en: 'He came.', needs_native_check: false }]), []);
+});
+
+test('transfer: Portuguese without any of the anchor\'s target forms is reported with the sentence', () => {
+  assert.deepEqual(transferProblems(['Ele chegou cedo.']),
+    [`${REF}: transfer #1 "Ele chegou cedo." contains none of the anchor's target forms`]);
+  assert.deepEqual(transferProblems([{ pt: 'Ele chegou cedo.', en: 'He arrived early.' }, 'Ele veio.', 'Nada.']),
+    [`${REF}: transfer #1 "Ele chegou cedo." contains none of the anchor's target forms`,
+     `${REF}: transfer #3 "Nada." contains none of the anchor's target forms`]);
+});
+
+test('transfer: the form check follows containsForm (capital counts; inside a longer word or without the accent does not)', () => {
+  assert.deepEqual(transferProblems(['Veio tarde.']), []);                       // capitalized form counts
+  assert.equal(transferProblems(['Ele reveio tarde.']).length, 1);              // inside a longer word
+  assert.equal(transferProblems(['Ele veios tarde.']).length, 1);
+  // accent: the form is "vê" in ver-pres-ele? use an anchor whose form has an accent
+  const accented = transferProblems(['Eu ve isso.'], 'ver-pres-eu-1', a => { a.targets[0].form = 'vê'; });
+  assert.deepEqual(accented, [`anchor ver-pres-eu-1: transfer #1 "Eu ve isso." contains none of the anchor's target forms`]);
+  assert.deepEqual(transferProblems(['Eu vê isso.'], 'ver-pres-eu-1', a => { a.targets[0].form = 'vê'; }), []);
+});
+
+test('transfer: in an anchor with two targets, either form is enough', () => {
+  const only = pt => transferProblems([pt], 'vir-pps-eu-1');   // targets: vim, vi
+  assert.deepEqual(only('Eu vim cedo.'), []);
+  assert.deepEqual(only('Eu vi isso.'), []);
+  assert.deepEqual(only('Eu fui cedo.'),
+    [`anchor vir-pps-eu-1: transfer #1 "Eu fui cedo." contains none of the anchor's target forms`]);
+});
+
+test('transfer: one entry with several problems gets each reported', () => {
+  assert.deepEqual(
+    transferProblems([{ pt: 'Ele chegou.', needs_native_check: 'x' }]).sort(),
+    [`${REF}: transfer #1 has no en`,
+     `${REF}: transfer #1 needs_native_check is not true or false`,
+     `${REF}: transfer #1 "Ele chegou." contains none of the anchor's target forms`].sort(),
+  );
+});
+
+test('transfer: the form check is skipped without Portuguese, or without a usable target form', () => {
+  assert.deepEqual(transferProblems(['']), [`${REF}: transfer #1 has no pt`]);          // no "contains none" as well
+  assert.deepEqual(transferProblems(['Ele chegou.'], 'vir-pps-ele-1', a => { a.targets[0].form = ''; }), []);
+  assert.deepEqual(transferProblems(['Ele chegou.'], 'vir-pps-ele-1', a => { a.targets[0].form = 5; }), []);
+});
+
+test('transfer: an anchor whose targets is missing or not a list still gets the other transfer checks', () => {
+  for (const targets of [undefined, 'veio', null]) {
+    const got = transferProblems(['Ele chegou.', 5, { pt: 'Ele veio.' }], 'vir-pps-ele-1', a => {
+      if (targets === undefined) delete a.targets; else a.targets = targets;
+    });
+    assert.ok(got.includes(`${REF}: transfer #2 is not a string or an object`), JSON.stringify(targets));
+    assert.ok(got.includes(`${REF}: transfer #3 has no en`), JSON.stringify(targets));
+    assert.ok(!got.some(m => /contains none/.test(m)), JSON.stringify(targets));
+  }
+  const notList = transferProblems('x', 'vir-pps-ele-1', a => { delete a.targets; });
+  assert.deepEqual(notList, [`${REF}: "transfer" is not a list`]);
+});
+
+test('transfer: malformed entries never make validate throw', () => {
+  const junk = [null, undefined, 0, NaN, [], [[]], {}, { pt: null }, { pt: [], en: {} }, () => 1, Symbol.iterator.toString()];
+  assert.doesNotThrow(() => transferProblems(junk));
+  assert.doesNotThrow(() => transferProblems(junk, 'vir-pps-eu-1', a => { a.targets = [null, 3, { form: null }]; }));
+  assert.doesNotThrow(() => transferProblems(junk, 'vir-pps-eu-1', a => { delete a.targets; }));
+  for (const bad of [null, 0, 'x', {}, [null]]) assert.doesNotThrow(() => transferProblems(bad));
+});

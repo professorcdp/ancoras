@@ -170,6 +170,7 @@ export function pickTransfer(cell, meet, rng = Math.random) {
   }
   for (const a of [meet, ...cell.anchors.filter(a => a !== meet)]) {
     for (const entry of list(a.transfer)) {
+      if (isObject(entry) && entry.needs_native_check) continue; // unchecked: never shown (decision 0022)
       const pt = typeof entry === 'string' ? entry : entry?.pt;
       if (has(pt)) return { source: 'transfer', pt, en: isObject(entry) ? entry.en : undefined };
     }

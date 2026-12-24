@@ -130,6 +130,33 @@ export function validate(data) {
       }
     }
 
+    if ('transfer' in a) {
+      if (!Array.isArray(a.transfer)) add(ref, '"transfer" is not a list');
+      else {
+        const forms = (Array.isArray(a.targets) ? a.targets : [])
+          .map(t => (isObject(t) ? t.form : undefined))
+          .filter(f => typeof f === 'string' && f.trim());
+        const blank = x => typeof x !== 'string' || !x.trim();
+        a.transfer.forEach((e, k) => {
+          const n = k + 1;
+          const obj = isObject(e);
+          if (typeof e !== 'string' && !obj) {
+            add(ref, `transfer #${n} is not a string or an object`);
+            return;
+          }
+          const pt = obj ? e.pt : e;
+          if (blank(pt)) add(ref, `transfer #${n} has no pt`);
+          if (obj && blank(e.en)) add(ref, `transfer #${n} has no en`);
+          if (obj && 'needs_native_check' in e && typeof e.needs_native_check !== 'boolean') {
+            add(ref, `transfer #${n} needs_native_check is not true or false`);
+          }
+          if (!blank(pt) && forms.length && !forms.some(f => containsForm(pt, f))) {
+            add(ref, `transfer #${n} "${pt}" contains none of the anchor's target forms`);
+          }
+        });
+      }
+    }
+
     if (!Array.isArray(a.targets)) {
       add(ref, '"targets" is missing or not a list');
       return;
