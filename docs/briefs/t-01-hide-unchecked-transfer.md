@@ -126,6 +126,12 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   ran `node --test` (464/464) and `node validate.mjs` (OK), and found no other way for an
   unchecked sentence to reach the screen. One other finding: `transfer: null` is handled
   correctly but has no test (chore, later).
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Checked by the lead, not the reviewer:** passed, 2026-12-24, headless Chrome at 412×915 on
+  a throwaway copy of the site with two made-up sentences: a checked one on dar · present ·
+  eu, an unchecked one on dar · present · tu. A Transfer-only session of the two forms, all
+  answers wrong: eu showed "Eu ____ uma ajuda amanhã." with its English, both tries; tu
+  showed the bare prompt "dar · present · tu → ____", both tries; the unchecked sentence and
+  its English were never on screen, including the feedback after a miss. Control: with the
+  flag set to false the same script does see that sentence.
+- **Issues opened:** #71 (chore, later): a test for `transfer: null`.
 - **Merged as:**
