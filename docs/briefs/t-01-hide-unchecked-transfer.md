@@ -118,7 +118,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   464 tests, 448 pass, 16 fail: 5 `pickTransfer:` tests get the unchecked sentence back; 11
   `transfer:` tests get no problem where one is expected. The other 3 new tests pass already
   and guard behavior that must stay. No existing test changed.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** fe9b488. The builder changed js/session.js (one line in `pickTransfer`) and
+  js/validate.js (the `transfer` checks, made before the early return on bad `targets`). Lead
+  ran `node --test`: 464 tests, 464 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
+  verbs, 150 anchors, 142 cells covered". Test files unchanged since the tests commit.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
