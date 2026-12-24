@@ -278,7 +278,11 @@ Not checked: whether a native speaker would say them. That is the reviewer's job
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 7f28f9c (main, 2026-12-24)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 4b2302d. The test-writer added 6 tests in the new
+  test/transfer-sentences.test.mjs. Lead ran `node --test`: 488 tests, 484 pass, 4 fail, all
+  new: no Transfer entries yet (two tests), cells left with only the bare prompt, and
+  "vir.pres.nós: source is bare". The other 2 new tests pass already as guards (the file has
+  its 142 cells; no unchecked entry is offered). No sentence's wording or flag is pinned.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
