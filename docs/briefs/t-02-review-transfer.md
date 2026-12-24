@@ -154,7 +154,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   `reviewProgress` and `defaultFilter` don't exist; review.js and index.html aren't updated;
   the import skips the Transfer ids as unknown. No existing test changed; no file left
   behind in the project.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** 1d88f6a. The builder changed review/review-core.js (the four functions),
+  review/review.js, review/index.html and review-import.mjs. Lead ran `node --test`: 482
+  tests, 482 pass, 0 fail; `node --check review/review.js` OK; `node validate.mjs` OK. Test
+  files unchanged since the tests commit; no file left behind in the project.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
