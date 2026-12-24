@@ -45,7 +45,9 @@
   `validate.mjs` is the Node wrapper; `serve.mjs` the local server; `test/` holds the
   `node --test` files.
 - **Native-speaker review** (#7, decision 0016): `review/` is a page served by Pages at
-  https://professorcdp.github.io/ancoras/review/ (one card per anchor; OK / CHANGE / FORM;
+  https://professorcdp.github.io/ancoras/review/ (one card per anchor and
+  per Transfer sentence, whose id is `<anchor id>-t<position in its transfer list>`, so don't
+  reorder a `transfer` list while answers are out; opens on the CHECK cards; OK / CHANGE / FORM;
   answers saved in the reviewer's browser under "ancoras.review.v1"; Copy / Download answers
   as plain text). Shared, tested logic in `review/review-core.js` (test/review.test.mjs).
   To apply her pasted answers: save them to a file, then `node review-import.mjs <file>`

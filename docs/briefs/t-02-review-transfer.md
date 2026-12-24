@@ -1,7 +1,7 @@
 # Brief t-02: Transfer sentences on the review page and in the import (#13)
 
 **Stage:** side track of Stage 2 (decision 0022, section 6; issue #13), second of three slices
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/t-02-review-transfer
 
 ## Goal
@@ -174,4 +174,4 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   - *The app afterward, Transfer only:* eu showed "Eu ____ uma ajuda amanhã.", tu the
     corrected "Tu ____-lhe sempre boleia.", ele (FORM, still unchecked) the bare prompt.
 - **Issues opened:** #72 (chore, later): the longer progress text squeezes the bar on phones.
-- **Merged as:**
+- **Merged as:** bf5c74a (2026-12-24)

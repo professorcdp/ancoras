@@ -18,6 +18,27 @@ When a question is answered, it moves to "Answered" with the date. A lasting dec
 **Meanwhile:** what the lead is doing until Jim answers (the safe assumption it's working on, or "this blocks [slice]").
 -->
 
+### Is the native reviewer willing to check about 109 new sentences?
+**Asked:** 2026-12-24, before slice T-03 (#13)
+**Why it matters:** each new Transfer sentence stays hidden from learners until she has answered
+it, so without her the sentences would never be seen.
+**Options:**
+- A: yes, all in one round (the page opens on just the new ones; she can stop and come back).
+- B: yes, but in smaller batches, starting with the verbs you practice most.
+- C: no, or not now: leave the bare prompts.
+**Recommended:** A if she has the time, otherwise B.
+**Meanwhile:** this blocks T-03. Nothing else waits for it.
+
+### Do you want to read the drafts before they go to her?
+**Asked:** 2026-12-24, before slice T-03 (#13)
+**Why it matters:** sentences that are true of your own life stick better (SPEC.md §13), and
+changing one after she has checked it means asking her again.
+**Options:**
+- A: yes, a quick skim of the list, grouped by verb, before anything is merged.
+- B: no, send them straight to her.
+**Recommended:** A.
+**Meanwhile:** this blocks T-03 only.
+
 ## Answered
 
 <!-- ### [Short question]

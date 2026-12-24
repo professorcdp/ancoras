@@ -758,3 +758,13 @@ new until Jim reports back from practising.
   Builder: js/session.js, js/validate.js. Reviewer: PASS, round 1. Lead: headless Chrome on a
   throwaway copy with one checked and one unchecked sentence. `node --test` 464/464. New
   issue #71 (later). Learners see no change: every `transfer` list is still empty.
+- **Slice t-02 merged as bf5c74a** (#13 stays open). The review page shows each Transfer sentence
+  as its own card (id `<anchor id>-t<position>`), opens on the CHECK cards when there are any,
+  and `review-import.mjs` applies the answers to the right sentence. Test-writer: 18 tests, all
+  failing first. Builder: review/review-core.js, review/review.js, review/index.html,
+  review-import.mjs. Reviewer: PASS, round 1, no findings. Lead: full round trip in headless
+  Chrome on a throwaway copy (review page, answers text, import, the app's Transfer step).
+  `node --test` 482/482. New issue #72 (later).
+- Waiting on Jim (DECISIONS-FOR-JIM.md): is the reviewer willing to do another round, and does he
+  want to read the drafts first. Both block T-03 only. The GitHub purge ticket is unchanged.
+- Next: T-03 (draft the 109 sentences), best in a fresh /lead chat. Stage 3 must not be started.
