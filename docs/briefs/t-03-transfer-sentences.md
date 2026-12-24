@@ -283,7 +283,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   new: no Transfer entries yet (two tests), cells left with only the bare prompt, and
   "vir.pres.nós: source is bare". The other 2 new tests pass already as guards (the file has
   its 142 cells; no unchecked entry is offered). No sentence's wording or flag is pinned.
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** b3de9da. The builder changed anchors.json only (757 lines added; the only
+  lines removed are 106 empty `"transfer": []` lines), using a throwaway script kept outside
+  the project. Lead ran `node --test`: 488 tests, 488 pass, 0 fail; `node validate.mjs`:
+  "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". Test files unchanged since the
+  tests commit.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
