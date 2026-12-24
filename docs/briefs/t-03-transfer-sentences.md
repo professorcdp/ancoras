@@ -1,29 +1,90 @@
 # Brief t-03: the 109 Transfer sentences (#13)
 
 **Stage:** side track of Stage 2 (decision 0022, section 6; issue #13), third of three slices
-**Status:** draft
+**Status:** in progress
 **Branch:** slice/t-03-transfer-sentences
-
-> **Not started.** The sentences below are the lead's drafts, waiting for Jim to read them
-> (DECISIONS-FOR-JIM.md). The rest of this brief (facts, files, judging points) is written when
-> Jim has finished, and the slice starts only then.
 
 ## Goal
 Each of the 109 forms that has only a bare prompt in Transfer gets one fill-in sentence, added
 to `anchors.json` as unchecked, so it appears on the review page and stays hidden in the app
 until the native reviewer has answered it.
 
-## The drafts, for Jim to read
-One sentence per form. The form to be typed is in **bold**; in the app it is the blank.
+## Facts
+- Static page, plain JavaScript modules, no build step, no dependencies. Tests: `node --test`.
+  American English in English glosses, comments and docs.
+- `anchors.json` holds 150 anchors; each has `targets: [{verb, tense, person, form}]` and a
+  `transfer` list, all empty today. A "cell" is verb + tense + person. SPEC.md §4 on `transfer`:
+  > Extra gap-fill sentences for step 5 (empty until #13). An entry is a string or
+  > `{pt, en}`; an entry marked `needs_native_check: true` is never shown to learners
+  > (decision 0022).
+- 109 of the 142 cells are targeted by exactly one anchor. For those the Transfer step has only
+  the bare prompt. `pickTransfer(cell, meet)` in `js/session.js` returns
+  `{ source: 'anchor' | 'transfer' | 'bare', … }`: another anchor of the cell first, then a
+  checked `transfer` entry containing the cell's form as a whole word, then bare. `buildCells`
+  and `pickMeetAnchor` in the same file give the cells and the Meet anchor.
+- The file is written as `JSON.stringify(data, null, 1)` with no newline at the end
+  (`review-import.mjs` writes it that way). Keep that, so the change shows only added lines.
+- Jim read the drafts below on 2026-12-24 and said they are fine as they are. The native
+  reviewer has not seen them: every new entry is `needs_native_check: true`. Later the import
+  will set flags to `false` and may reword sentences, so **no test may pin a sentence's wording
+  or its flag**; tests check the shape and that every cell has a sentence to offer.
 
-How to change one: edit the Portuguese or the English right here, or tell the lead in chat
-(for example "ter eu: Tenho três irmãs"). Keep the bold form exactly as it is, once in the
-sentence. A sentence that is true of your own life sticks better (SPEC.md §13).
+### What to build
+Add each sentence in the table below to `anchors.json`, as an entry
+`{ "pt": <Portuguese>, "en": <English>, "needs_native_check": true }` (those three keys, in that
+order; the table's `**` marks are not part of the text) at the end of the `transfer` list of the
+one anchor that targets that cell. Three anchors target two such cells and get two entries, in
+the table's order. Nothing else in the file changes: no anchor's own fields, no order, no
+formatting. Do it with a throwaway script rather than by hand, and do not leave the script in
+the project.
 
-Things the lead guessed and you may want to make true: the family in the sentences (two
-brothers, a sister who is a doctor, parents from the North), "I teach English", "I'm the
-oldest brother", and masculine forms for "I" and "you" (cansado, corajoso).
+## Files it may touch
+### Tests (test-writer)
+- test/transfer-sentences.test.mjs (new)
+### Code (builder)
+- anchors.json
+### Read only (for reference)
+- js/session.js, js/validate.js, test/american-english.test.mjs, review/review-core.js
 
+## Out of scope
+- Any change to code in js/ or review/, to SPEC.md, or to an existing test.
+- Rewording a draft, or adding sentences for cells that already have two anchors.
+- Clearing any `needs_native_check` flag: only the reviewer's answers do that.
+
+## How it will be judged
+1. Tested: in the real anchors.json every `transfer` entry is an object with a non-blank string
+   `pt`, a non-blank string `en` and a boolean `needs_native_check`, and no two entries in the
+   file have the same `pt`.
+2. Tested: every cell has a sentence to offer once checked: with every `transfer` flag set to
+   `false` on a copy of the data, `pickTransfer` returns something other than `{ source:
+   'bare' }` for every one of the 142 cells, and for each cell that has a single anchor it
+   returns `source: 'transfer'` with a `pt` that contains the cell's form exactly once as a
+   whole word.
+3. Tested: on the data as it is, `pickTransfer` never returns an entry whose flag is not
+   `false`.
+4. `node validate.mjs` is OK, and `node --test` passes in full, including the existing
+   American English test (it reads every `en` in `transfer`).
+5. By reading the change: exactly 109 entries are added, each with `needs_native_check: true`
+   and the keys `pt`, `en`, `needs_native_check` in that order; their text equals the table
+   below, in the right anchor and order; the diff of anchors.json has added lines only, apart
+   from each `"transfer": []` line that becomes a list.
+6. Only the files listed above are changed, and no script is left in the project.
+
+## Done or checked by the lead
+- **By script:** the 109 entries in anchors.json equal the lead's draft list exactly (cell,
+  Portuguese, English), and everything else in the file is unchanged.
+- **In the browser, before merging:** the review page on this branch opens on CHECK only with
+  109 cards; the app's Transfer step still shows the bare prompt for a few of these forms.
+- **After pushing:** the live site serves the new anchors.json, and the live review page shows
+  the 109 cards. Then Jim gets the link to send to the reviewer.
+
+**Blocks this slice:** any point above not met; a failing, fake or weakened test; a file changed outside the lists above; a security, privacy or data-loss risk; a secret in the code.
+
+## Rework
+Filled in by the lead only if the reviewer blocked the slice: the blocking items, and who fixes each.
+
+## The sentences (read and approved by Jim, 2026-12-24)
+One sentence per form, in the order to add them. The form is in **bold**.
 
 ### vir (to come)
 
@@ -215,4 +276,11 @@ its form exactly once as a whole word (the app's own rule); none repeats an exis
 Not checked: whether a native speaker would say them. That is the reviewer's job.
 
 ## Record
-- **Started from commit:**
+Filled in by the lead as each step finishes, and committed each time, not at the end.
+- **Started from commit:** 7f28f9c (main, 2026-12-24)
+- **Tests commit:** (and the failing output, trimmed)
+- **Code commit:** (and the passing output, trimmed)
+- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Issues opened:**
+- **Merged as:**
