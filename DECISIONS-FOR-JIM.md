@@ -30,6 +30,22 @@ the 109 new cards); she taps Copy answers and sends him the text.
 anchors.json meanwhile (her answers are matched to sentences by position).
 **Meanwhile:** nothing is blocked; the bare prompts stay.
 
+### Should the ancoras repo be private?
+**Asked:** 2026-12-24, after slice T-03
+**Why it matters:** the repo was made public only because the professorcdp organization is on
+GitHub's free plan, which won't publish a site from a private repo (decision 0012). Jim's
+paid plan is on his personal account and doesn't cover the organization. Making the repo
+private with nothing else changed would take the app and the review page offline.
+**Options:**
+- A: upgrade professorcdp to the Team plan (Jim does this on GitHub's website), then the lead
+  makes the repo private and checks the site and review page still load. Same address.
+- B: move the repo back to Jim's personal account. No extra cost, but the address changes
+  (losing the business name), and learners' saved progress doesn't carry over.
+- C: keep it public, as now.
+**Recommended:** A if Jim wants it private; in any case not until the reviewer's answers are
+imported, so her review page stays up.
+**Meanwhile:** the repo stays public; personal details and the reviewer's name stay out of it.
+
 ## Answered
 
 ### Have you finished reading the 109 draft sentences?
