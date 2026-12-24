@@ -8,7 +8,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { applyAnswer, parseAnswers } from './review/review-core.js';
+import { applyToAnchors, parseAnswers } from './review/review-core.js';
 import { validate, formatProblem, summary } from './js/validate.js';
 import { localDate } from './js/progress.js';
 
@@ -41,13 +41,11 @@ console.log(`Raw answers kept as ${rawPath}`);
 // 2. Parse and work out what each answer does.
 const { answers, errors } = parseAnswers(raw);
 const data = JSON.parse(readFileSync(here('anchors.json'), 'utf8'));
-const index = new Map(data.anchors.map((a, i) => [a.id, i]));
 const report = { applied: [], skipped: [], flagged: [] };
 for (const answer of answers) {
-  const i = index.get(answer.id);
-  const r = applyAnswer(i === undefined ? undefined : data.anchors[i], answer);
+  const r = applyToAnchors(data.anchors, answer);
   report[r.status].push(`${answer.id}: ${r.reason}`);
-  if (r.status === 'applied') data.anchors[i] = r.anchor;
+  if (r.status === 'applied') data.anchors[r.index] = r.anchor;
 }
 for (const e of errors) report.skipped.push(`line ${e.line}: ${e.reason} — ${e.text.trim()}`);
 
