@@ -768,3 +768,8 @@ new until Jim reports back from practising.
 - Waiting on Jim (DECISIONS-FOR-JIM.md): is the reviewer willing to do another round, and does he
   want to read the drafts first. Both block T-03 only. The GitHub purge ticket is unchanged.
 - Next: T-03 (draft the 109 sentences), best in a fresh /lead chat. Stage 3 must not be started.
+- Later the same day Jim answered both: the reviewer is willing, and he wants to read the drafts
+  first. The lead drafted all 109 sentences into docs/briefs/t-03-transfer-sentences.md
+  (status draft; checked by script: each contains its form once, none repeats an anchor).
+- Waiting on Jim: to read the drafts and say which to change. Then T-03 runs (the builder adds
+  them to anchors.json as unchecked), then Jim sends the reviewer the review page link.

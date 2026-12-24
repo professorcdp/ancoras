@@ -55,8 +55,9 @@ exported his progress; the live files were compared with the merged code and mat
 tests. The `stage-2` branch is deleted: slice branches start from `main` again. Report:
 docs/evidence/stage-2.md. **Stage 2 was closed by Jim on 2026-12-22.**
 Jim confirmed the lead's Stage 2 readings on 2026-12-22. In progress: the Transfer sentences (#13): T-01 (hide
-unchecked sentences, validate them) and T-02 (review page and import) merged 2026-12-24; T-03 (draft the
-109 sentences) waits for Jim's answers in DECISIONS-FOR-JIM.md; leftovers #66, #67, #70 (all priority later). Stage 3 is not designed
+unchecked sentences, validate them) and T-02 (review page and import) merged 2026-12-24; T-03 (the 109
+sentences): the reviewer is willing; the lead's drafts are in docs/briefs/t-03-transfer-sentences.md, waiting
+for Jim to read them (DECISIONS-FOR-JIM.md); leftovers #66, #67, #70 (all priority later). Stage 3 is not designed
 and must not be started. Browser checks are done by the lead with headless Chrome driven by a
 script kept outside the repo. The GitHub Support purge request was sent 2026-12-19 (one
 commit address; 25 more IDs to add by replying to the ticket); when GitHub reports it done,

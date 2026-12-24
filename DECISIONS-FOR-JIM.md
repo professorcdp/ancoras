@@ -18,28 +18,26 @@ When a question is answered, it moves to "Answered" with the date. A lasting dec
 **Meanwhile:** what the lead is doing until Jim answers (the safe assumption it's working on, or "this blocks [slice]").
 -->
 
-### Is the native reviewer willing to check about 109 new sentences?
+### Have you finished reading the 109 draft sentences?
 **Asked:** 2026-12-24, before slice T-03 (#13)
-**Why it matters:** each new Transfer sentence stays hidden from learners until she has answered
-it, so without her the sentences would never be seen.
+**Why it matters:** once the reviewer has checked a sentence, changing its Portuguese means
+asking her again. The drafts are in docs/briefs/t-03-transfer-sentences.md, grouped by verb.
 **Options:**
-- A: yes, all in one round (the page opens on just the new ones; she can stop and come back).
-- B: yes, but in smaller batches, starting with the verbs you practice most.
-- C: no, or not now: leave the bare prompts.
-**Recommended:** A if she has the time, otherwise B.
+- A: they're fine as they are.
+- B: fine with these changes (edit the file, or list them in chat).
+**Recommended:** change any sentence you can make true of your own life; leave the rest.
 **Meanwhile:** this blocks T-03. Nothing else waits for it.
 
-### Do you want to read the drafts before they go to her?
-**Asked:** 2026-12-24, before slice T-03 (#13)
-**Why it matters:** sentences that are true of your own life stick better (SPEC.md §13), and
-changing one after she has checked it means asking her again.
-**Options:**
-- A: yes, a quick skim of the list, grouped by verb, before anything is merged.
-- B: no, send them straight to her.
-**Recommended:** A.
-**Meanwhile:** this blocks T-03 only.
-
 ## Answered
+
+### Is the native reviewer willing to check about 109 new sentences?
+**Answered:** 2026-12-24: yes, she's willing. Jim did not say one round or batches; the lead
+plans one round (the page opens on just the new cards and she can stop and come back) unless
+he says otherwise.
+
+### Do you want to read the drafts before they go to her?
+**Answered:** 2026-12-24: yes. The drafts are in docs/briefs/t-03-transfer-sentences.md; T-03
+starts when Jim has read them (see Open).
 
 <!-- ### [Short question]
 **Answered:** YYYY-MM-DD: Jim's answer, and where it was recorded. -->
