@@ -122,7 +122,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   js/validate.js (the `transfer` checks, made before the early return on bad `targets`). Lead
   ran `node --test`: 464 tests, 464 pass, 0 fail; `node validate.mjs`: "anchors.json OK: 15
   verbs, 150 anchors, 142 cells covered". Test files unchanged since the tests commit.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 9 judging points met. The reviewer
+  ran `node --test` (464/464) and `node validate.mjs` (OK), and found no other way for an
+  unchecked sentence to reach the screen. One other finding: `transfer: null` is handled
+  correctly but has no test (chore, later).
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
