@@ -295,6 +295,14 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   that was the lead recording Jim's go-ahead, not a helper. (2) Two of the new tests check
   "more than 100 cells" and "at least one single-anchor cell" rather than exact counts
   (chore, later).
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Checked by the lead, not the reviewer:** passed, 2026-12-24.
+  - *By script:* 109 entries, each with the keys pt, en, needs_native_check (true); the same
+    cell, Portuguese and English as the list Jim approved; order inside the three anchors that
+    hold two (estar-pps-tu-1, trazer-pres-nós-1, trazer-pps-tu-1) as listed; with the
+    `transfer` lists emptied the file equals the one at 7f28f9c.
+  - *Browser, this branch, 412×915:* the review page opens on "CHECK only" with 109 of 259
+    cards, "0 of 109 marked CHECK answered (0 of 259 in all)". In the app, a Transfer-only
+    session of dar and querer · present · eu, tu, ele showed the bare prompt for all six.
+  - *After pushing:* see the runlog entry for the merge.
+- **Issues opened:** #73 (chore, later): exact cell counts in the new tests.
 - **Merged as:**
