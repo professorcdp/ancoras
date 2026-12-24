@@ -49,8 +49,8 @@ banner) reports a badly written Transfer sentence.
    entry and the next anchor, and ends at `{ source: 'bare' }`. What it returns is unchanged.
 2. **The validator checks each anchor's `transfer`.** All problems use the anchor's own `ref`;
    `N` is the entry's position in the list, counting from 1. The messages, word for word:
-   - `transfer` is present but not a list: `"transfer" is not a list`. A missing `transfer` is
-     fine.
+   - `transfer` is present but not a list: `"transfer" is not a list` (`null` counts as
+     present). A missing `transfer` is fine.
    - an entry that is neither a string nor a plain object: `transfer #N is not a string or an object`
    - no Portuguese (an empty or blank string entry; or an object whose `pt` is missing, not a
      string, or blank): `transfer #N has no pt`
@@ -113,7 +113,11 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 9a6d975 (main, 2026-12-24)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 4bf6923. The test-writer added 19 tests (6 in test/session.test.mjs, 13 in
+  test/validate.test.mjs; its report said 22, the lead counted 19). Lead ran `node --test`:
+  464 tests, 448 pass, 16 fail: 5 `pickTransfer:` tests get the unchecked sentence back; 11
+  `transfer:` tests get no problem where one is expected. The other 3 new tests pass already
+  and guard behavior that must stay. No existing test changed.
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
