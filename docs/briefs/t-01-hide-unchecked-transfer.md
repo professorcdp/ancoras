@@ -1,7 +1,7 @@
 # Brief t-01: hide unchecked Transfer sentences, and validate them (#13)
 
 **Stage:** side track of Stage 2 (decision 0022, section 6; issue #13), first of three slices
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/t-01-hide-unchecked-transfer
 
 ## Goal
@@ -134,4 +134,4 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   its English were never on screen, including the feedback after a miss. Control: with the
   flag set to false the same script does see that sentence.
 - **Issues opened:** #71 (chore, later): a test for `transfer: null`.
-- **Merged as:**
+- **Merged as:** 76a2eab (2026-12-24)

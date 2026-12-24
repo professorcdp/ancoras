@@ -747,3 +747,14 @@ new until Jim reports back from practising.
 - Nothing is open in DECISIONS-FOR-JIM.md. The GitHub purge ticket is unchanged.
 - Next: the Transfer sentences (#13; slices T-01 to T-03), on Jim's word; show him the
   three-slice plan first. Stage 3 is not designed and must not be started.
+
+## 2026-12-24: Transfer sentences started (fifth /lead chat, continued)
+- Jim approved the three-slice plan for #13 and said to run T-01 and carry on to T-02. Still to
+  decide before T-03: does he want to read the 109 drafts first, and is the native reviewer
+  willing to do another round.
+- **Slice t-01 merged as 76a2eab** (#13 stays open). A Transfer sentence marked
+  `needs_native_check` is never shown (the bare prompt stays), and `node validate.mjs` now
+  checks each anchor's `transfer` list. Test-writer: 19 tests (16 failing first, 3 guards).
+  Builder: js/session.js, js/validate.js. Reviewer: PASS, round 1. Lead: headless Chrome on a
+  throwaway copy with one checked and one unchecked sentence. `node --test` 464/464. New
+  issue #71 (later). Learners see no change: every `transfer` list is still empty.

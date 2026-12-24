@@ -51,12 +51,13 @@ calls, accounts/backend/sync/analytics, extra tenses in v1, or speech recognitio
 2026-12-22: v1 (M0–M5), Stage 1 (quick fixes) and **Stage 2 (learning core, decision 0022)
 are live** at https://professorcdp.github.io/ancoras/ (BUSINESS, decision 0012). Stage 2 was
 merged into `main` as 60eb8cf and published on Jim's go-ahead on 2026-12-22, after he
-exported his progress; the live files were compared with the merged code and match. Since then: slice p-02 (#68, the session summary's Level column in view on phones); 445
+exported his progress; the live files were compared with the merged code and match. Since then: slice p-02 (#68, the session summary's Level column in view on phones); 464
 tests. The `stage-2` branch is deleted: slice branches start from `main` again. Report:
 docs/evidence/stage-2.md. **Stage 2 was closed by Jim on 2026-12-22.**
 Nothing is open in DECISIONS-FOR-JIM.md (Jim confirmed the
-lead's Stage 2 readings on 2026-12-22). Not started: the Transfer sentences (#13; slices T-01 to T-03), which
-wait for Jim's word; leftovers #66, #67, #70 (all priority later). Stage 3 is not designed
+lead's Stage 2 readings on 2026-12-22). In progress: the Transfer sentences (#13): T-01 (hide
+unchecked sentences, validate them) merged 2026-12-24; T-02 (review page and import) next, then T-03 (draft the
+109 sentences), which waits for Jim's word; leftovers #66, #67, #70 (all priority later). Stage 3 is not designed
 and must not be started. Browser checks are done by the lead with headless Chrome driven by a
 script kept outside the repo. The GitHub Support purge request was sent 2026-12-19 (one
 commit address; 25 more IDs to add by replying to the ticket); when GitHub reports it done,
