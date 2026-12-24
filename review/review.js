@@ -7,7 +7,7 @@ import { formRegex, isObject, ECHO_SEPARATOR } from '../js/validate.js';
 import { describeCells } from '../js/session.js';
 import { localDate } from '../js/progress.js';
 import { initAudio, speak, audioAvailable, onVoicesChanged, NO_VOICE } from '../js/audio.js';
-import { VERDICTS, isStale, isAnswered, formatAnswers } from './review-core.js';
+import { VERDICTS, isStale, isAnswered, formatAnswers, reviewItems, reviewProgress, defaultFilter } from './review-core.js';
 
 const KEY = 'ancoras.review.v1';
 const $ = id => document.getElementById(id);
@@ -103,7 +103,7 @@ function renderCard(a) {
       el('button', { type: 'button', class: 'play', 'aria-label': 'Play', onclick: () => speak(shownPt(a)) }, '▶')),
     el('p', { class: 'en' }, a.en ?? ''),
     el('p', { class: 'small muted', lang: 'pt-PT' },
-      targets.length ? describeCells(targets, targets[0]) : '', ` · ${a.kind}`),
+      targets.length ? describeCells(targets, targets[0]) : '', ` · ${a.kind === 'transfer' ? 'extra sentence' : a.kind}`),
     earlier,
     el('div', { class: 'verdicts', role: 'group', 'aria-label': 'Verdict' }, buttons),
     changeBox,
@@ -137,9 +137,9 @@ function renderCard(a) {
 }
 
 function progress() {
-  const n = anchors.filter(a => isAnswered(store.answers[a.id], a)).length;
-  $('progress-text').textContent = `${n} of ${anchors.length} answered`;
-  $('progress-bar').style.width = `${anchors.length ? (100 * n) / anchors.length : 0}%`;
+  const { text, fraction } = reviewProgress(anchors, store.answers);
+  $('progress-text').textContent = text;
+  $('progress-bar').style.width = `${100 * fraction}%`;
 }
 
 // Filters apply when a chip is tapped, not as answers change, so a card never vanishes
@@ -208,7 +208,8 @@ async function start() {
   try {
     const res = await fetch('../anchors.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(`the server answered ${res.status}`);
-    anchors = (JSON.parse(await res.text()).anchors ?? []).filter(isObject);
+    anchors = reviewItems((JSON.parse(await res.text()).anchors ?? []).filter(isObject));
+    filter = defaultFilter(anchors);
   } catch (err) {
     $('progress-text').textContent = `Could not load the sentences (${err.message}). Please try again later.`;
     return;

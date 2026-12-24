@@ -9,6 +9,7 @@
 //   ser-pps-ele-1 FORM | note: …
 
 import { containsForm, ECHO_SEPARATOR } from '../js/validate.js';
+import { targetsIn } from '../js/session.js';
 
 export const VERDICTS = ['OK', 'CHANGE', 'FORM'];
 export const HEADER = 'ÂNCORAS REVIEW';
@@ -114,4 +115,76 @@ export function applyAnswer(anchor, answer) {
     next.pt = turns.join(ECHO_SEPARATOR);
   }
   return { status: 'applied', anchor: next, reason: `CHANGE${answer.pt ? ' pt' : ''}${answer.en ? ' en' : ''}` };
+}
+
+const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+// Every reviewable Transfer entry as { owner (index in anchors), item }. Entries count toward
+// the position (N, from 1) whether or not they are listed; only objects with a non-blank pt are.
+function transferItems(anchors) {
+  const out = [];
+  if (!Array.isArray(anchors)) return out;
+  anchors.forEach((anchor, owner) => {
+    if (!isObj(anchor) || !Array.isArray(anchor.transfer)) return;
+    anchor.transfer.forEach((entry, i) => {
+      if (!isObj(entry) || typeof entry.pt !== 'string' || !entry.pt.trim()) return;
+      out.push({
+        owner, entry, position: i,
+        item: {
+          id: `${anchor.id}-t${i + 1}`, kind: 'transfer', pt: entry.pt,
+          en: typeof entry.en === 'string' ? entry.en : '',
+          needs_native_check: Boolean(entry.needs_native_check),
+          established: false, targets: targetsIn(anchor, entry.pt),
+        },
+      });
+    });
+  });
+  return out;
+}
+
+// The things to review, in file order: each anchor, then one item per reviewable Transfer entry.
+export function reviewItems(anchors) {
+  if (!Array.isArray(anchors)) return [];
+  const extra = transferItems(anchors);
+  const out = [];
+  anchors.forEach((anchor, i) => {
+    if (!isObj(anchor)) return;
+    out.push(anchor);
+    for (const t of extra) if (t.owner === i) out.push(t.item);
+  });
+  return out;
+}
+
+// Find what an answer is about (an anchor, or a Transfer item) and apply it. Returns
+// { status, reason, index?, anchor? }. Never changes its input.
+export function applyToAnchors(anchors, answer) {
+  const list = Array.isArray(anchors) ? anchors : [];
+  const index = list.findIndex(a => isObj(a) && a.id === answer.id);
+  if (index >= 0) {
+    const r = applyAnswer(list[index], answer);
+    return r.status === 'applied' ? { ...r, index } : r;
+  }
+  const found = transferItems(list).find(t => t.item.id === answer.id);
+  if (!found) return { status: 'skipped', reason: `unknown anchor id "${answer.id}"` };
+  const r = applyAnswer(found.item, answer);
+  if (r.status !== 'applied') return r;
+  const transfer = list[found.owner].transfer.slice();
+  transfer[found.position] = { ...found.entry, pt: r.anchor.pt, en: r.anchor.en, needs_native_check: false };
+  return { status: 'applied', reason: r.reason, index: found.owner, anchor: { ...list[found.owner], transfer } };
+}
+
+// The progress line and bar fraction. Items marked CHECK, if any, are what counts.
+export function reviewProgress(items, answers) {
+  const done = item => isAnswered(answers?.[item.id], item);
+  const all = items.length;
+  const n = items.filter(done).length;
+  const check = items.filter(i => i.needs_native_check === true);
+  if (!check.length) return { text: `${n} of ${all} answered`, fraction: all ? n / all : 0 };
+  const c = check.filter(done).length;
+  return { text: `${c} of ${check.length} marked CHECK answered (${n} of ${all} in all)`, fraction: c / check.length };
+}
+
+// The filter the page opens on.
+export function defaultFilter(items) {
+  return items.some(i => i.needs_native_check === true) ? 'check' : 'all';
 }
