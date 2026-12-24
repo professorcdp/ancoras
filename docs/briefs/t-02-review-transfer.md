@@ -161,6 +161,17 @@ Filled in by the lead as each step finishes, and committed each time, not at the
 - **Reviewer verdict:** PASS, round 1, no blocking items and no other findings; all 9 judging
   points met. The reviewer ran `node --test` (482/482) and `node validate.mjs` (OK), and
   confirmed no existing test changed and no file was left behind.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
-- **Issues opened:**
+- **Checked by the lead, not the reviewer:** passed, 2026-12-24, headless Chrome at 412×915 on
+  a throwaway copy of the site.
+  - *Real data:* 150 cards, opens on All, "0 of 150 answered".
+  - *With three made-up unchecked sentences (dar · present · eu, tu, ele):* opens on CHECK
+    only with just those 3 cards of 153. Pressing OK, CHANGE (field prefilled, then edited)
+    and FORM moved the line from "0 of 3" to "3 of 3 marked CHECK answered (3 of 153 in
+    all)". Copied text: `dar-pres-eu-1-t1 OK`, `dar-pres-tu-1-t1 CHANGE | pt: Tu dás-lhe
+    sempre boleia.`, `dar-pres-ele-1-t1 FORM`.
+  - *Import of that text on the copy:* dry run 2 applied, 0 skipped, 1 flagged; `--write`
+    committed the raw file first and wrote anchors.json, which validated.
+  - *The app afterward, Transfer only:* eu showed "Eu ____ uma ajuda amanhã.", tu the
+    corrected "Tu ____-lhe sempre boleia.", ele (FORM, still unchecked) the bare prompt.
+- **Issues opened:** #72 (chore, later): the longer progress text squeezes the bar on phones.
 - **Merged as:**
