@@ -124,7 +124,11 @@ Filled in by the lead only if the reviewer blocked the slice: the blocking items
 ## Record
 Filled in by the lead as each step finishes, and committed each time, not at the end.
 - **Started from commit:** 8e82d6f (main, 2026-12-26)
-- **Tests commit:** (and the failing output, trimmed)
+- **Tests commit:** 03c7d1b. The test-writer replaced the 6 old-rule tests (5 in
+  test/session.test.mjs, 1 in test/transfer-sentences.test.mjs) with 10 tests of the new rule
+  (8 and 2), and left every other test alone (lead read the diff's test names). Lead ran
+  `node --test`: 492 tests, 482 pass, 10 fail, all 10 the new ones, each because `pickTransfer`
+  still skips a flagged entry (bare prompt or a later sentence comes back).
 - **Code commit:** (and the passing output, trimmed)
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
