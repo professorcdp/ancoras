@@ -138,6 +138,13 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   start commit 5f4e466 also changed SPEC.md, DECISIONS-FOR-JIM.md and decisions 0022 and 0023,
   which the brief's file lists don't name. Those are the lead's own records of decision 0023,
   made on purpose; no issue opened.
-- **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
+- **Checked by the lead, not the reviewer:** 2026-12-26, Chrome at 412×915 (phone emulation,
+  a separate empty browser context), the branch served locally.
+  - **Transfer:** passed. A Transfer-only session of dar, trazer and querer (30 forms, every
+    answer wrong twice). All 30 screens showed a full sentence with a blank and its English
+    (e.g. "____ o livro ao meu irmão." / "I gave the book to my brother."); none showed the
+    bare prompt; the page never scrolled sideways; the session ended on its summary.
+  - **Review page:** passed. It still shows 109 cards marked CHECK.
+  - **Live site after the push:** see below.
 - **Issues opened:**
 - **Merged as:**
