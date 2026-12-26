@@ -1,7 +1,7 @@
 # Brief t-04: show Transfer sentences that are still unchecked (#13)
 
 **Stage:** side track after Stage 2 (issue #13; decision 0023, which replaces one point of decision 0022)
-**Status:** in progress
+**Status:** merged
 **Branch:** slice/t-04-show-unchecked-transfer
 
 ## Goal
@@ -146,5 +146,5 @@ Filled in by the lead as each step finishes, and committed each time, not at the
     bare prompt; the page never scrolled sideways; the session ended on its summary.
   - **Review page:** passed. It still shows 109 cards marked CHECK.
   - **Live site after the push:** see below.
-- **Issues opened:**
-- **Merged as:**
+- **Issues opened:** none.
+- **Merged as:** 1e38a69 (2026-12-26)

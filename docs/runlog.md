@@ -784,3 +784,19 @@ new until Jim reports back from practising.
   answers text back. Don't edit `transfer` lists meanwhile. The GitHub purge ticket is unchanged.
 - Next: import her answers (`node review-import.mjs <file>`, then `--write`), check the app
   shows the sentences, close #13. This chat has run five slices: start a fresh /lead chat.
+
+## 2026-12-26: Transfer sentences shown before the native check (sixth /lead chat)
+- Jim said to treat the 109 new sentences as good for now (the reviewer approved all 150
+  anchors last time; he will do the check with her later) and to keep their flags.
+  **Decision 0023:** Transfer shows a sentence whether or not it is flagged; the flag now only
+  marks it for the review page. Replaces that point of decision 0022. SPEC.md §4 and §6 updated.
+- **Slice t-04 merged as 1e38a69** (#13 stays open until her answers are imported). Test-writer:
+  replaced the 6 old-rule tests with 10 of the new rule, all failing first. Builder:
+  js/session.js, one line removed. Reviewer: PASS, round 1. Lead: Chrome at 412×915, a
+  Transfer-only session of dar, trazer and querer: 30 of 30 forms showed a full sentence with
+  its English, none the bare prompt; the review page still shows 109 CHECK cards.
+  `node --test` 492/492, `node validate.mjs` OK. No new issues. anchors.json unchanged.
+- Waiting on Jim (DECISIONS-FOR-JIM.md): the reviewer's answers, whenever he does the check with
+  her; whether the repo should be private. Don't edit `transfer` lists meanwhile. The GitHub
+  purge ticket is unchanged.
+- Next: import her answers when they come, then close #13. Stage 3 must not be started.

@@ -55,8 +55,9 @@ exported his progress; the live files were compared with the merged code and mat
 tests. The `stage-2` branch is deleted: slice branches start from `main` again. Report:
 docs/evidence/stage-2.md. **Stage 2 was closed by Jim on 2026-12-22.**
 Jim confirmed the lead's Stage 2 readings on 2026-12-22. The Transfer sentences (#13): T-01, T-02 and T-03 merged 2026-12-24. The 109
-new sentences are in anchors.json, unchecked and so hidden from learners; they wait for the native reviewer's
-answers (DECISIONS-FOR-JIM.md), which the lead imports with review-import.mjs; then #13 can close;
+new sentences are in anchors.json and, since slice T-04 (2026-12-26, decision 0023), shown in practice
+although still flagged unchecked; 492 tests. The flags stay for the native reviewer's page; her
+answers (DECISIONS-FOR-JIM.md) are imported by the lead with review-import.mjs; then #13 can close;
 leftovers #66, #67, #70 (all priority later). Stage 3 is not designed
 and must not be started. Browser checks are done by the lead with headless Chrome driven by a
 script kept outside the repo. The GitHub Support purge request was sent 2026-12-19 (one
