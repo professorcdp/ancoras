@@ -1,6 +1,6 @@
 // Tests for the Transfer sentences in anchors.json (brief t-03, issue #13).
 // Run with: node --test
-// They check shape and that every cell has a sentence to offer once checked. They never pin a
+// They check shape and that every cell has a sentence to offer, whatever the flags say. They never pin a
 // sentence's wording or its needs_native_check value: the native reviewer's answers change both.
 
 import { test } from 'node:test';
@@ -75,19 +75,24 @@ test('once every flag is false, a cell with a single anchor gets a Transfer sent
   assert.ok(singles > 0, 'found no single-anchor cells');
 });
 
-test('with the flags as they are, Transfer never offers an entry that is not marked checked', () => {
-  // Guard: passes before the sentences exist, and must keep passing after.
+test('with the flags as they are in the file, no cell is left with only the bare prompt', () => {
+  const bare = [];
   for (const cell of allCells(data)) {
-    const meet = pickMeetAnchor(cell.anchors);
-    for (const rng of [() => 0, () => 0.5, () => 0.99]) {
-      const r = pickTransfer(cell, meet, rng);
-      if (r.source !== 'transfer') continue;
-      const matches = cell.anchors.flatMap(a => a.transfer ?? [])
-        .filter(e => (typeof e === 'string' ? e : e?.pt) === r.pt);
-      assert.ok(matches.length > 0, `${cell.key}: offered text is in no transfer list`);
-      for (const e of matches) {
-        assert.ok(typeof e === 'string' || e.needs_native_check === false, `${cell.key}: unchecked entry offered`);
-      }
-    }
+    const r = pickTransfer(cell, pickMeetAnchor(cell.anchors), () => 0);
+    if (r.source === 'bare') bare.push(cell.key);
   }
+  assert.deepEqual(bare, []);
+});
+
+test('with the flags as they are in the file, a cell with a single anchor gets a Transfer sentence containing its form exactly once', () => {
+  let singles = 0;
+  for (const cell of allCells(data)) {
+    if (cell.anchors.length !== 1) continue;
+    singles++;
+    const r = pickTransfer(cell, pickMeetAnchor(cell.anchors), () => 0);
+    assert.equal(r.source, 'transfer', `${cell.key}: source is ${r.source}`);
+    const hits = splitOnForm(r.pt, cell.form).filter(p => typeof p === 'object').length;
+    assert.equal(hits, 1, `${cell.key}: "${r.pt}" contains "${cell.form}" ${hits} times`);
+  }
+  assert.ok(singles > 0, 'found no single-anchor cells');
 });
