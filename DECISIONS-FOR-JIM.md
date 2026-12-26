@@ -28,7 +28,8 @@ the 109 new cards); she taps Copy answers and sends him the text.
 - B: not yet.
 **Recommended:** import soon after the answers arrive, and don't edit the `transfer` lists in
 anchors.json meanwhile (her answers are matched to sentences by position).
-**Meanwhile:** nothing is blocked; the bare prompts stay.
+**Meanwhile:** nothing is blocked. Since 2026-12-26 the sentences are shown in practice before
+her check (decision 0023); their flags stay so her page still opens on the 109 new cards.
 
 ### Should the ancoras repo be private?
 **Asked:** 2026-12-24, after slice T-03
@@ -47,6 +48,10 @@ imported, so her review page stays up.
 **Meanwhile:** the repo stays public; personal details and the reviewer's name stay out of it.
 
 ## Answered
+
+### Show the 109 new sentences before the reviewer has checked them?
+**Answered:** 2026-12-26: yes, and keep the flags (option A). Jim will do the check with her
+later. Recorded in decision 0023; built as slice docs/briefs/t-04-show-unchecked-transfer.md.
 
 ### Have you finished reading the 109 draft sentences?
 **Answered:** 2026-12-24: yes, "fine as they are", and go ahead with T-03. The list is in

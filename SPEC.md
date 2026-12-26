@@ -63,7 +63,7 @@ Anchor fields:
 | `targets` | List of `{verb, tense, person, form}`. Every `form` appears verbatim in `pt`. |
 | `established` | `true` for fixed expressions and proverbs |
 | `needs_native_check` | `true` for composed sentences not yet verified by a native speaker |
-| `transfer` | Extra gap-fill sentences for step 5 (empty until #13). An entry is a string or `{pt, en}`; an entry marked `needs_native_check: true` is never shown to learners (decision 0022). |
+| `transfer` | Extra gap-fill sentences for step 5. An entry is a string or `{pt, en}`. An entry marked `needs_native_check: true` has not been checked by a native speaker yet; it is shown to learners all the same (decision 0023), and the flag only marks it for the review page. |
 
 Current contents: 15 verbs, 150 anchors, all 142 cells covered (decision 0013).
 
@@ -128,8 +128,8 @@ and not counted toward the form's level or its misses (decisions 0015, 0022).
 What each step feeds (§8): Meet makes a form "Met"; Recall and Echo, right on the first try,
 "In a phrase" (judged on that form inside the typed phrase); Transfer, right on the first
 try, "On its own" and the days behind "Holding"; scored Discriminate taps, the run behind
-"Contrast-proof". A Transfer sentence that is still marked `needs_native_check` is not
-shown: the bare prompt is used until it is checked.
+"Contrast-proof". A Transfer sentence that is still marked `needs_native_check` is shown
+all the same (decision 0023, replacing that point of decision 0022).
 
 ## 7. Grading
 

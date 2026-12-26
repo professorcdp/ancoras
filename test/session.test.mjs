@@ -987,33 +987,60 @@ test('guardrail: the progress and the cells passed in are not changed', () => {
   assert.equal(JSON.stringify(progress), progressBefore);
 });
 
-// ---- t-01: an unchecked Transfer sentence is never shown (#13) ----
+// ---- t-04: an unchecked Transfer sentence is shown like any other (#13, decision 0023) ----
 
-test('pickTransfer: an entry marked needs_native_check is never returned, so the bare prompt is used', () => {
+test('pickTransfer: an entry marked needs_native_check is returned, not the bare prompt', () => {
   const meet = { id: 'm', pt: 'Vim cá.', transfer: [{ pt: 'Vim sozinho.', en: 'I came alone.', needs_native_check: true }] };
-  assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet] }, meet), { source: 'bare' });
+  assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet] }, meet),
+    { source: 'transfer', pt: 'Vim sozinho.', en: 'I came alone.' });
 });
 
-test('pickTransfer: skips an unchecked entry and returns the checked one after it (same list)', () => {
+test('pickTransfer: an unchecked entry first in the list is returned ahead of a checked one after it (list order decides)', () => {
   const meet = { id: 'm', pt: 'Vim cá.', transfer: [
     { pt: 'Vim sozinho.', en: 'I came alone.', needs_native_check: true },
     { pt: 'Vim de comboio.', en: 'I came by train.', needs_native_check: false },
   ] };
   assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet] }, meet),
-    { source: 'transfer', pt: 'Vim de comboio.', en: 'I came by train.' });
+    { source: 'transfer', pt: 'Vim sozinho.', en: 'I came alone.' });
 });
 
-test('pickTransfer: an unchecked entry on the Meet anchor loses to a checked one on another anchor of the cell', () => {
+test('pickTransfer: an unchecked entry on the Meet anchor is returned ahead of a checked one on another anchor of the cell', () => {
   const meet = { id: 'm', pt: 'Vim cá.', transfer: [{ pt: 'Vim sozinho.', en: 'I came alone.', needs_native_check: true }] };
   const other = { id: 'o', pt: 'Ele veio.', transfer: [{ pt: 'Vim de comboio.', en: 'I came by train.' }] };
   assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet, other] }, meet),
-    { source: 'transfer', pt: 'Vim de comboio.', en: 'I came by train.' });
+    { source: 'transfer', pt: 'Vim sozinho.', en: 'I came alone.' });
 });
 
-test('pickTransfer: unchecked entries on every anchor of the cell give the bare prompt', () => {
+test('pickTransfer: unchecked entries on every anchor of the cell still give a sentence, the Meet anchor first', () => {
   const meet = { id: 'm', pt: 'Vim cá.', transfer: [{ pt: 'Vim sozinho.', en: 'x', needs_native_check: true }] };
   const other = { id: 'o', pt: 'Ele veio.', transfer: [{ pt: 'Vim de comboio.', en: 'y', needs_native_check: true }] };
-  assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet, other] }, meet), { source: 'bare' });
+  assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet, other] }, meet),
+    { source: 'transfer', pt: 'Vim sozinho.', en: 'x' });
+});
+
+test('pickTransfer: an unchecked entry on another anchor is used when the Meet anchor has no usable entry', () => {
+  const meet = { id: 'm', pt: 'Vim cá.', transfer: [{ pt: 'Ele veio.', en: 'He came.', needs_native_check: true }] };
+  const other = { id: 'o', pt: 'Ele veio.', transfer: [{ pt: 'Vim de comboio.', en: 'y', needs_native_check: true }] };
+  assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet, other] }, meet),
+    { source: 'transfer', pt: 'Vim de comboio.', en: 'y' });
+});
+
+test('pickTransfer: an unchecked entry without the form is still skipped, flagged or not', () => {
+  const meet = { id: 'm', pt: 'Vim cá.', transfer: [
+    { pt: 'Ele veio sozinho.', en: 'a', needs_native_check: true },
+    { pt: 'Ele veio de comboio.', en: 'b', needs_native_check: false },
+    { pt: 'Vim de carro.', en: 'c', needs_native_check: true },
+  ] };
+  assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet] }, meet),
+    { source: 'transfer', pt: 'Vim de carro.', en: 'c' });
+  const none = { id: 'n', pt: 'Vim cá.', transfer: [{ pt: 'Ele veio.', en: 'a', needs_native_check: true }] };
+  assert.deepEqual(pickTransfer({ form: 'vim', anchors: [none] }, none), { source: 'bare' });
+});
+
+test('pickTransfer: the result has exactly the keys source, pt, en (the flag is not passed on)', () => {
+  const meet = { id: 'm', pt: 'Vim cá.', transfer: [{ pt: 'Vim sozinho.', en: 'I came alone.', needs_native_check: true }] };
+  const r = pickTransfer({ form: 'vim', anchors: [meet] }, meet);
+  assert.deepEqual(Object.keys(r).sort(), ['en', 'pt', 'source']);
 });
 
 test('pickTransfer: needs_native_check false, a missing field and a plain string are still returned', () => {
@@ -1028,9 +1055,10 @@ test('pickTransfer: needs_native_check false, a missing field and a plain string
   assert.deepEqual(run('Vim sozinho.'), { source: 'transfer', pt: 'Vim sozinho.', en: undefined });
 });
 
-test('pickTransfer: a truthy needs_native_check that is not true (such as "true", 1, "false") is also treated as unchecked', () => {
+test('pickTransfer: a flag that is not exactly true or false ("true", 1, "false", "yes", {}) does not hide the entry', () => {
   for (const flag of ['true', 1, 'false', 'yes', {}]) {
     const meet = { id: 'm', pt: 'Vim cá.', transfer: [{ pt: 'Vim sozinho.', en: 'x', needs_native_check: flag }] };
-    assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet] }, meet), { source: 'bare' }, `flag ${JSON.stringify(flag)}`);
+    assert.deepEqual(pickTransfer({ form: 'vim', anchors: [meet] }, meet),
+      { source: 'transfer', pt: 'Vim sozinho.', en: 'x' }, `flag ${JSON.stringify(flag)}`);
   }
 });
