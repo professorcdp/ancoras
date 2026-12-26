@@ -97,6 +97,8 @@ anchors' `transfer` lists. New Portuguese is unchecked: the review page and revi
 are extended so the native reviewer checks these the same way, and an unchecked transfer
 sentence is never shown to learners (the bare prompt stays until it is checked). Runs
 alongside; not needed for the stage exit.
+**Changed 2026-12-26 by decision 0023:** unchecked Transfer sentences are now shown; the flag
+only marks them for the review page.
 
 ### Advisor's defaults (built as given; Jim has not confirmed them)
 The run of 3 for level 5; "4 of 5 forms" for a foothold; 14 days and 8 forms for the trouble
