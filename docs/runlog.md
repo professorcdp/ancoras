@@ -800,3 +800,5 @@ new until Jim reports back from practising.
   her; whether the repo should be private. Don't edit `transfer` lists meanwhile. The GitHub
   purge ticket is unchanged.
 - Next: import her answers when they come, then close #13. Stage 3 must not be started.
+- Later the same day Jim answered the repo question: keep it public for now. Moved to Answered
+  in DECISIONS-FOR-JIM.md. Only the reviewer's answers are still open there.

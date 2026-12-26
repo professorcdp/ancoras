@@ -31,23 +31,13 @@ anchors.json meanwhile (her answers are matched to sentences by position).
 **Meanwhile:** nothing is blocked. Since 2026-12-26 the sentences are shown in practice before
 her check (decision 0023); their flags stay so her page still opens on the 109 new cards.
 
-### Should the ancoras repo be private?
-**Asked:** 2026-12-24, after slice T-03
-**Why it matters:** the repo was made public only because the professorcdp organization is on
-GitHub's free plan, which won't publish a site from a private repo (decision 0012). Jim's
-paid plan is on his personal account and doesn't cover the organization. Making the repo
-private with nothing else changed would take the app and the review page offline.
-**Options:**
-- A: upgrade professorcdp to the Team plan (Jim does this on GitHub's website), then the lead
-  makes the repo private and checks the site and review page still load. Same address.
-- B: move the repo back to Jim's personal account. No extra cost, but the address changes
-  (losing the business name), and learners' saved progress doesn't carry over.
-- C: keep it public, as now.
-**Recommended:** A if Jim wants it private; in any case not until the reviewer's answers are
-imported, so her review page stays up.
-**Meanwhile:** the repo stays public; personal details and the reviewer's name stay out of it.
-
 ## Answered
+
+### Should the ancoras repo be private?
+**Answered:** 2026-12-26: keep it public for now (option C). Private repos are free on the
+organization's plan; only publishing a site from one needs the Team plan, or hosting the site
+elsewhere at a new address. Jim can raise it again any time. Personal details and the
+reviewer's name stay out of the repo.
 
 ### Show the 109 new sentences before the reviewer has checked them?
 **Answered:** 2026-12-26: yes, and keep the flags (option A). Jim will do the check with her
