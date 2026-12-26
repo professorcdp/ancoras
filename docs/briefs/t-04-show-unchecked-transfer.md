@@ -145,6 +145,7 @@ Filled in by the lead as each step finishes, and committed each time, not at the
     (e.g. "____ o livro ao meu irmão." / "I gave the book to my brother."); none showed the
     bare prompt; the page never scrolled sideways; the session ended on its summary.
   - **Review page:** passed. It still shows 109 cards marked CHECK.
-  - **Live site after the push:** see below.
+  - **Live site after the push:** passed. About 40 seconds after the push, the live
+    js/session.js was byte-for-byte the same as the merged file.
 - **Issues opened:** none.
 - **Merged as:** 1e38a69 (2026-12-26)
