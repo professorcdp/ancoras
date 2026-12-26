@@ -133,7 +133,11 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   in `pickTransfer` is gone. Lead ran `node --test`: 492 tests, 492 pass, 0 fail;
   `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". Test files
   unchanged since the tests commit; anchors.json unchanged, 109 flags still true.
-- **Reviewer verdict:** (the round if reworked, and any findings)
+- **Reviewer verdict:** PASS, round 1, no blocking items; all 10 judging points met. The
+  reviewer ran `node --test` (492/492) and `node validate.mjs` (OK). One other finding: the
+  start commit 5f4e466 also changed SPEC.md, DECISIONS-FOR-JIM.md and decisions 0022 and 0023,
+  which the brief's file lists don't name. Those are the lead's own records of decision 0023,
+  made on purpose; no issue opened.
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
 - **Merged as:**
