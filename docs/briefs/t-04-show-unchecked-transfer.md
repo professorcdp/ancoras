@@ -129,7 +129,10 @@ Filled in by the lead as each step finishes, and committed each time, not at the
   (8 and 2), and left every other test alone (lead read the diff's test names). Lead ran
   `node --test`: 492 tests, 482 pass, 10 fail, all 10 the new ones, each because `pickTransfer`
   still skips a flagged entry (bare prompt or a later sentence comes back).
-- **Code commit:** (and the passing output, trimmed)
+- **Code commit:** d3db27c. The builder changed js/session.js only: the one `continue` line
+  in `pickTransfer` is gone. Lead ran `node --test`: 492 tests, 492 pass, 0 fail;
+  `node validate.mjs`: "anchors.json OK: 15 verbs, 150 anchors, 142 cells covered". Test files
+  unchanged since the tests commit; anchors.json unchanged, 109 flags still true.
 - **Reviewer verdict:** (the round if reworked, and any findings)
 - **Checked by the lead, not the reviewer:** (each lead-only step and its evidence)
 - **Issues opened:**
